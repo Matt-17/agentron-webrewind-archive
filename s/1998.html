@@ -1,0 +1,116 @@
+<HTML>
+<HEAD>
+<TITLE>AGENTRON.com - The Agent Channel</TITLE>
+<META NAME="generator" CONTENT="Microsoft FrontPage 98">
+<STYLE TYPE="text/css">
+<!--
+BODY   { font-family: Verdana, Arial; font-size: 10pt; background-color: #FFFFFF; margin-top: 0px; margin-left: 0px; }
+A      { color: #0033CC; }
+A:hover { color: #FF3300; }            /* IE4 only. Netscape 4 ignores this. */
+.title { font-family: Arial Black, Arial; font-size: 26pt; color: #003366; }
+.sub   { font-family: Verdana; font-size: 9pt; color: #666666; }
+.box   { font-family: Verdana; font-size: 9pt; background-color: #EEEEFF; border: 1px solid #6666CC; padding: 8px; }
+.sniff { font-family: Verdana; font-size: 9pt; background-color: #FFFFCC; border-bottom: 1px solid #CCCC66; padding: 6px; }
+/* CSS-P: absolutely positioned layout. Very modern! */
+#logo  { position: absolute; left: 20px;  top: 50px;  width: 470px; }
+#side  { position: absolute; left: 20px;  top: 150px; width: 170px; }
+#main  { position: absolute; left: 210px; top: 150px; width: 400px; }
+#chan  { position: absolute; left: 630px; top: 150px; width: 150px; }
+#more  { display: none; }
+-->
+</STYLE>
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+// Browser detection - IE4 gets the full Dynamic HTML experience
+var isIE4 = (navigator.appName == "Microsoft Internet Explorer" && parseInt(navigator.appVersion) >= 4);
+var isNS4 = (navigator.appName == "Netscape" && parseInt(navigator.appVersion) >= 4);
+
+function expand() {
+  if (document.all) {
+    // IE4 Dynamic HTML
+    document.all["more"].style.display = "block";
+    document.all["btn"].innerText = "Show less";
+  } else if (document.layers) {
+    // Netscape 4 layers
+    document.layers["more"].visibility = "show";
+  } else {
+    document.forms["f"].msg.value = "Dynamic HTML requires Internet Explorer 4.0";
+  }
+}
+//-->
+</SCRIPT>
+</HEAD>
+<BODY>
+
+<DIV CLASS="sniff">
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+if (isIE4) {
+  document.write("<B>Welcome, Internet Explorer 4 user!</B> You are getting the full Dynamic HTML experience.");
+} else {
+  document.write("<B>We detected " + navigator.appName + ".</B> This site is best viewed with <A HREF='#'>Microsoft Internet Explorer 4.0</A>. Some features may not work in your browser.");
+}
+//-->
+</SCRIPT>
+</DIV>
+
+<DIV ID="logo">
+<SPAN CLASS="title">AGENTRON<FONT COLOR="#FF6600">.com</FONT></SPAN><BR>
+<SPAN CLASS="sub">New look! Make AGENTRON.com your home page and never miss an agent.</SPAN>
+</DIV>
+
+<DIV ID="side">
+<DIV CLASS="box">
+<B>Site Map</B><BR>
+&#149; <a href="1998.html">Home</a><BR>
+&#149; <a href="notfound.html#agentron-98">AGENTRON 98</a><BR>
+&#149; <a href="notfound.html#agent-channel">Agent Channel</a><BR>
+&#149; <a href="notfound.html#y2k-consulting">Y2K Consulting</a><BR>
+&#149; <a href="notfound.html#about-us">About Us</a><BR>
+&#149; <a href="notfound.html#jobs">Jobs</a> <IMG SRC="../img/hot.gif" WIDTH=42 HEIGHT=18 ALIGN=ABSMIDDLE>
+</DIV><BR>
+<DIV CLASS="box">
+<B>Is your PC ready for the Year 2000?</B><BR>
+Our Y2K agent checks your system for date bugs. Only $29.95.
+</DIV>
+</DIV>
+
+<DIV ID="main">
+<FONT FACE="Verdana" SIZE=4 COLOR="#003366"><B>Agents that come to you.</B></FONT>
+<P>
+AGENTRON 98 uses <B>push technology</B> to deliver the information you care about
+straight to your desktop. No more searching. No more surfing. Just news, stock quotes
+and weather, delivered every 15 minutes.
+<P>
+<FORM NAME="f" onSubmit="return false">
+<INPUT TYPE=BUTTON VALUE="Show more" ID="btn" onClick="expand()">
+<INPUT TYPE=TEXT NAME="msg" SIZE=44 VALUE="" STYLE="border:0px; font-family:Verdana; font-size:9pt; color:#CC0000">
+</FORM>
+<DIV ID="more">
+<UL>
+<LI>Subscribe to the AGENTRON Active Channel
+<LI>Screensaver mode shows news when your PC is idle
+<LI>Works with Windows 98 and the Active Desktop
+</UL>
+</DIV>
+<P>
+<CENTER>
+<TABLE BORDER=0 CELLPADDING=8 CELLSPACING=0 BGCOLOR="#003366">
+<TR><TD ALIGN=CENTER><FONT FACE="Verdana" SIZE=2 COLOR="#FFFFFF"><B>FREE DOWNLOAD</B><BR>AGENTRON 98 for Windows 95/98/NT<BR>4.2 MB</FONT></TD></TR>
+</TABLE>
+</CENTER>
+<P>
+<FONT SIZE=1 COLOR="#666666">Copyright &copy; 1998 AGENTRON Software, Inc..
+AGENTRON is a registered trademark. Windows is a trademark of its owner.</FONT>
+</DIV>
+
+<DIV ID="chan">
+<DIV CLASS="box" STYLE="text-align:center">
+<B>Add the AGENTRON Channel</B><BR><BR>
+<TABLE BORDER=2 CELLPADDING=4 BGCOLOR="#FFFFFF"><TR><TD ALIGN=CENTER><FONT FACE="Verdana" SIZE=1><B>ADD ACTIVE<BR>CHANNEL</B></FONT></TD></TR></TABLE>
+<BR><FONT SIZE=1>Requires IE4 and the Active Desktop.</FONT>
+</DIV>
+</DIV>
+
+</BODY>
+</HTML>
