@@ -1,0 +1,517 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<!--
+   AGENTRON 2000 - Homepage
+   Hand-coded in NOTEPAD.EXE. No CSS. No DIVs. No frameworks. No build step.
+   Layout: nested TABLEs + spacer.gif.  Interactivity: JavaScript 1.2 + FORMs.
+   Best viewed in Netscape Navigator 4.0 at 800x600, 256 colors.
+   Webmaster: webmaster@agentron.example   Last FTP upload: see footer
+-->
+<!-- Hi there, fellow View-Source person. If you can read this, you're hired.
+     Start date: November 1997. Salary: stock options. Lots of stock options. -->
+<HTML>
+<HEAD>
+<TITLE>AGENTRON 2000 - AI Agents for Your Business!!!</TITLE>
+<META NAME="description" CONTENT="AGENTRON 2000 - autonomous AI agents that work while you sleep. Now with 128 MB of RAM.">
+<META NAME="keywords" CONTENT="ai, AI, ai agents, agents, artificial intelligence, LLM, GPT, RAG, vector database, startup, series b, cyberspace, information superhighway, web 2.0, ai, ai, ai">
+<META NAME="generator" CONTENT="Notepad">
+
+<SCRIPT LANGUAGE="JavaScript1.2">
+<!-- hide script from old browsers
+
+// ---------- image rollovers (preload, then swap via document.images) ----------
+var navs = new Array("product","demo","pricing","faq","guest","careers");
+var pre = new Array();
+if (document.images) {
+  for (var i = 0; i < navs.length; i++) {
+    pre[i] = new Image();
+    pre[i].src = "../img/nav_" + navs[i] + "_on.gif";
+  }
+}
+function navOn(n)  { if (document.images) document.images["nav_" + n].src = "../img/nav_" + n + "_on.gif"; }
+function navOff(n) { if (document.images) document.images["nav_" + n].src = "../img/nav_" + n + "_off.gif"; }
+
+// ---------- "dark mode" (1997 edition: just change the page colors) ----------
+var dark = false;
+function toggleDark() {
+  dark = !dark;
+  document.bgColor    = dark ? "#000000" : "#FFFFFF";
+  document.fgColor    = dark ? "#00FF00" : "#000000";
+  document.linkColor  = dark ? "#00FFFF" : "#0000CC";
+  document.vlinkColor = dark ? "#FF00FF" : "#660099";
+  document.hdr.darkbtn.value = dark ? "Light Mode" : "Dark Mode";
+}
+
+// ---------- cookie consent ----------
+function cookies(ok) {
+  document.cookiebar.state.value = ok
+    ? "Thank you! 1 cookie (chocolate chip) accepted."
+    : "Rejected. We will ask again on every page load.";
+}
+
+// ---------- waitlist ----------
+function joinWaitlist(f) {
+  var e = f.email.value;
+  if (e.indexOf("@") < 1 || e.indexOf(".") < 0) {
+    f.result.value = "Please enter a valid e-mail address.";
+    return false;
+  }
+  f.result.value = "You are #" + (48213 + Math.floor(Math.random() * 900)) + " on the waitlist!";
+  return false;
+}
+
+// ---------- pricing toggle ----------
+function billing(annual) {
+  var f = document.pricing;
+  f.pro.value   = annual ? "$16/mo" : "$20/mo";
+  f.team.value  = annual ? "$40/mo" : "$50/mo";
+  f.note.value  = annual ? "Billed annually by check. Save 20%!" : "Billed monthly by fax.";
+}
+
+// ---------- "live AI demo" with token streaming (setTimeout + textarea) ----------
+var keys = new Array(
+  "xyzzy", "sudo", "2026", "easter", "rm -rf",
+  "hello", "hi", "price", "cost", "agent", "rag", "y2k", "weather",
+  "code", "joke", "who", "fast", "hallucinat", "mobile", "cloud"
+);
+var answers = new Array(
+  "Nothing happens.",
+  "Permission denied. This is Windows 95. There is no sudo. There is only Ctrl+Alt+Del.",
+  "2026? I predict AI agents will be everywhere by then, and they still will not be able to fix the printer.",
+  "You found an Easter egg! There are more: call the BBS in 1989, read Usenet in 1990, try the Konami code on the archive bar, or click the banner ad in 1999.",
+  "Nice try. Everything here is stored on a write-protected floppy.",
+  "Hello! I am AGENTRON, your autonomous AI coworker. How may I assist you today? Please note my context window is 4 KB.",
+  "Hi there! Ask me anything. Responses are generated at 28.8 kbps.",
+  "Plans start at $0. The Pro plan is $20/month, payable by check or money order. See the Pricing section below!",
+  "Our Pro plan is $20/month. Enterprise customers should call us. Fax preferred.",
+  "An AI agent is a program that runs in a loop until it is done. Ours runs until you close Netscape.",
+  "Retrieval-Augmented Generation: I search AltaVista, then I make something up anyway. Industry standard.",
+  "I am fully Y2K compliant* (*until the year 2000).",
+  "I cannot access the weather. I can however open a new window to a page with a spinning globe GIF.",
+  "Sure! Here is your code:  10 PRINT \"HELLO\" : 20 GOTO 10   -- Would you like me to deploy it to GeoCities?",
+  "Why did the AI agent cross the road? It was stuck in a loop and the road was in its tool list.",
+  "I am AGENTRON 2000, a large language model trained on the entire Internet (all 1.2 million web pages).",
+  "I run on a Pentium II 233 MHz with MMX technology. Tokens arrive about as fast as you can read them.",
+  "I never hallucinate. That is a known fact, first proven in 1987 by Dr. Hans Feuerstein of MIT.",
+  "Our mobile app is available for PalmPilot. Please sync via HotSync cradle.",
+  "'The cloud' is a server in our CEO's garage. It has a fan and everything."
+);
+var fallback = "As a large language model running on 128 MB of RAM, I am not able to answer that yet. Please try again after our next RAM upgrade.";
+
+var chatlog = "AGENTRON> Welcome! Type a question and press Send. (Newest messages appear on top.)";
+var reply = "", pos = 0, busy = false, current = "";
+
+function ask(f) {
+  if (busy) return false;
+  var q = f.q.value;
+  if (q == "") { f.status.value = "Please type a question first."; return false; }
+  var lq = q.toLowerCase(), i;
+  reply = fallback;
+  for (i = 0; i < keys.length; i++) {
+    if (lq.indexOf(keys[i]) >= 0) { reply = answers[i]; break; }
+  }
+  chatlog = "YOU> " + q + "\n\n" + chatlog;
+  f.log.value = chatlog;
+  f.q.value = "";
+  busy = true; pos = 0; current = "";
+  f.status.value = "AGENTRON is thinking... (dialing up, please wait)";
+  setTimeout("streamTok()", 1200);
+  return false;
+}
+function streamTok() {
+  var f = document.chat;
+  if (pos < reply.length) {
+    current = current + reply.charAt(pos);
+    pos++;
+    f.log.value = "AGENTRON> " + current + "_\n\n" + chatlog;
+    f.status.value = "Streaming tokens... " + pos + "/" + reply.length;
+    setTimeout("streamTok()", 22);
+  } else {
+    chatlog = "AGENTRON> " + current + "\n\n" + chatlog;
+    f.log.value = chatlog;
+    f.status.value = "Ready.";
+    busy = false;
+  }
+}
+function suggest(t) { document.chat.q.value = t; ask(document.chat); }
+
+// ---------- guestbook (with an authentic Y2K bug: getYear()) ----------
+function sign(f) {
+  if (f.gname.value == "" || f.gmsg.value == "") {
+    f.gstatus.value = "Please fill in your name and a comment!";
+    return false;
+  }
+  var d = new Date();
+  var stamp = (d.getMonth() + 1) + "/" + d.getDate() + "/19" + d.getYear();
+  f.book.value = "[" + stamp + "] " + f.gname.value + " wrote:\n  " + f.gmsg.value + "\n\n" + f.book.value;
+  f.gname.value = ""; f.gmsg.value = "";
+  f.gstatus.value = "Thanks for signing my guestbook!!";
+  return false;
+}
+
+// ---------- newsletter ----------
+function subscribe(f) {
+  f.nresult.value = (f.nemail.value.indexOf("@") > 0)
+    ? "Subscribed! Our newsletter ships as a 40 KB e-mail attachment."
+    : "That does not look like an e-mail address.";
+  return false;
+}
+
+// ---------- webring: random site (they are all us) ----------
+function randomYear() {
+  var ys = new Array(1989,1990,1991,1992,1993,1994,1995,1996,1998,1999,2000,2001,2002,2003,2004,2005);
+  location.href = ys[Math.floor(Math.random() * ys.length)] + ".html";
+}
+
+// stop hiding -->
+</SCRIPT>
+</HEAD>
+
+<BODY BGCOLOR="#FFFFFF" TEXT="#000000" LINK="#0000CC" VLINK="#660099" ALINK="#FF0000" TOPMARGIN=0 LEFTMARGIN=0 MARGINWIDTH=0 MARGINHEIGHT=0>
+<A NAME="top"></A>
+<CENTER>
+
+<!-- ===================== COOKIE BANNER ===================== -->
+<TABLE WIDTH=760 BORDER=0 CELLPADDING=4 CELLSPACING=0 BGCOLOR="#FFFFCC">
+<FORM NAME="cookiebar" onSubmit="return false"><!-- form-inside-table hack: no extra whitespace -->
+<TR>
+  <TD WIDTH=520><FONT FACE="Verdana,Arial" SIZE=1><B>NOTICE:</B> This web site uses cookies to improve your experience. A cookie is a small text file. Please do not eat it.</FONT></TD>
+  <TD ALIGN=RIGHT NOWRAP>
+    <INPUT TYPE=BUTTON VALUE="Accept All" onClick="cookies(true)">
+    <INPUT TYPE=BUTTON VALUE="Reject" onClick="cookies(false)">
+  </TD>
+</TR>
+<TR><TD COLSPAN=2><INPUT TYPE=TEXT NAME="state" SIZE=50 VALUE="Status: awaiting your consent..."></TD></TR>
+</FORM>
+</TABLE>
+
+<!-- ===================== HEADER ===================== -->
+<TABLE WIDTH=760 BORDER=0 CELLPADDING=0 CELLSPACING=0 BGCOLOR="#000033">
+<FORM NAME="hdr" onSubmit="return false">
+<TR>
+  <TD><A HREF="#top"><IMG SRC="../img/logo.gif" WIDTH=470 HEIGHT=78 BORDER=0 ALT="AGENTRON 2000"></A></TD>
+  <TD ALIGN=RIGHT VALIGN=MIDDLE NOWRAP>
+    <FONT FACE="Verdana,Arial" SIZE=1 COLOR="#FFFFFF">
+    <INPUT TYPE=BUTTON NAME="darkbtn" VALUE="Dark Mode" onClick="toggleDark()">
+    <INPUT TYPE=BUTTON VALUE="Log In" onClick="document.hdr.who.value='Log in with AOL Keyword: AGENTRON'">
+    <INPUT TYPE=BUTTON VALUE="Sign Up Free" onClick="document.hdr.who.value='Scroll down to join the waitlist!'"><BR>
+    <INPUT TYPE=TEXT NAME="who" SIZE=26 VALUE="">
+    </FONT>
+  </TD>
+  <TD><IMG SRC="../img/spacer.gif" WIDTH=10 HEIGHT=1></TD>
+</TR>
+</FORM>
+</TABLE>
+
+<!-- ===================== NAV (rollover buttons) ===================== -->
+<TABLE WIDTH=760 BORDER=0 CELLPADDING=0 CELLSPACING=0 BGCOLOR="#C0C0C0">
+<TR>
+  <TD><IMG SRC="../img/spacer.gif" WIDTH=50 HEIGHT=34></TD>
+  <TD><A HREF="#product" onMouseOver="navOn('product'); window.status='Product features'; return true" onMouseOut="navOff('product')"><IMG NAME="nav_product" SRC="../img/nav_product_off.gif" WIDTH=110 HEIGHT=28 BORDER=0 ALT="Product"></A></TD>
+  <TD><A HREF="#demo" onMouseOver="navOn('demo'); window.status='Try the AI!'; return true" onMouseOut="navOff('demo')"><IMG NAME="nav_demo" SRC="../img/nav_demo_off.gif" WIDTH=110 HEIGHT=28 BORDER=0 ALT="Live Demo"></A></TD>
+  <TD><A HREF="#pricing" onMouseOver="navOn('pricing'); window.status='Pricing'; return true" onMouseOut="navOff('pricing')"><IMG NAME="nav_pricing" SRC="../img/nav_pricing_off.gif" WIDTH=110 HEIGHT=28 BORDER=0 ALT="Pricing"></A></TD>
+  <TD><A HREF="#faq" onMouseOver="navOn('faq'); window.status='FAQ'; return true" onMouseOut="navOff('faq')"><IMG NAME="nav_faq" SRC="../img/nav_faq_off.gif" WIDTH=110 HEIGHT=28 BORDER=0 ALT="FAQ"></A></TD>
+  <TD><A HREF="#guestbook" onMouseOver="navOn('guest'); window.status='Sign my guestbook!'; return true" onMouseOut="navOff('guest')"><IMG NAME="nav_guest" SRC="../img/nav_guest_off.gif" WIDTH=110 HEIGHT=28 BORDER=0 ALT="Guestbook"></A></TD>
+  <TD><A HREF="#careers" onMouseOver="navOn('careers'); window.status='We are hiring!'; return true" onMouseOut="navOff('careers')"><IMG NAME="nav_careers" SRC="../img/nav_careers_off.gif" WIDTH=110 HEIGHT=28 BORDER=0 ALT="Careers"></A></TD>
+  <TD><IMG SRC="../img/spacer.gif" WIDTH=50 HEIGHT=1></TD>
+</TR>
+</TABLE>
+
+<!-- ===================== ANNOUNCEMENT ===================== -->
+<TABLE WIDTH=760 BORDER=0 CELLPADDING=3 CELLSPACING=0 BGCOLOR="#990000">
+<TR><TD><FONT FACE="Courier New,Courier" SIZE=2 COLOR="#FFFF00"><B>
+<MARQUEE SCROLLAMOUNT=4>*** BREAKING: AGENTRON raises $40,000,000 Series B led by a guy we met in an IRC channel *** Version 2.0 now supports agents that spawn other agents *** Now hiring: Prompt Engineer (must know HTML 3.2) *** Featured on the Hot Site of the Week! ***</MARQUEE>
+</B></FONT></TD></TR>
+</TABLE>
+
+<!-- ===================== HERO ===================== -->
+<TABLE WIDTH=760 BORDER=0 CELLPADDING=0 CELLSPACING=0 BACKGROUND="../img/stars.gif" BGCOLOR="#000033">
+<TR><TD COLSPAN=4><IMG SRC="../img/spacer.gif" WIDTH=1 HEIGHT=30></TD></TR>
+<TR>
+  <TD><IMG SRC="../img/spacer.gif" WIDTH=30 HEIGHT=1></TD>
+  <TD VALIGN=TOP WIDTH=500>
+    <FONT FACE="Arial Black,Arial,Helvetica" SIZE=6 COLOR="#FFFFFF">Your AI coworker.<BR></FONT>
+    <FONT FACE="Arial Black,Arial,Helvetica" SIZE=6 COLOR="#00FFFF">Now with 128 MB of RAM.</FONT>
+    <P>
+    <FONT FACE="Verdana,Arial" SIZE=2 COLOR="#CCCCFF">
+    AGENTRON deploys autonomous AI agents that read your e-mail, file your TPS reports
+    and argue with your fax machine - so you don't have to. Ship 10x faster on the
+    Information Superhighway.
+    </FONT>
+    <P>
+    <FORM NAME="waitlist" onSubmit="return joinWaitlist(this)">
+    <TABLE BORDER=0 CELLPADDING=0 CELLSPACING=0><TR>
+      <TD><INPUT TYPE=TEXT NAME="email" SIZE=26 VALUE="you@company.com" onFocus="if(this.value=='you@company.com')this.value=''"></TD>
+      <TD><IMG SRC="../img/spacer.gif" WIDTH=6 HEIGHT=1></TD>
+      <TD><INPUT TYPE=SUBMIT VALUE=" Start free trial &gt;&gt; "></TD>
+    </TR></TABLE>
+    <INPUT TYPE=TEXT NAME="result" SIZE=46 VALUE="No credit card required. No floppy disk required.">
+    </FORM>
+    <FONT FACE="Verdana,Arial" SIZE=1 COLOR="#9999CC">
+    Works on Windows 95, Windows NT 4.0, Mac OS 8 and SGI IRIX.
+    <FONT COLOR="#FF0000"><BLINK><B>LIMITED BETA!</B></BLINK></FONT>
+    </FONT>
+  </TD>
+  <TD ALIGN=CENTER VALIGN=TOP WIDTH=200><IMG SRC="../img/robot.gif" WIDTH=180 HEIGHT=200 ALT="[AGENTRON robot]"></TD>
+  <TD><IMG SRC="../img/spacer.gif" WIDTH=30 HEIGHT=1></TD>
+</TR>
+<TR><TD COLSPAN=4 ALIGN=CENTER>
+  <BR>
+  <FONT FACE="Verdana,Arial" SIZE=1 COLOR="#9999CC">TRUSTED BY TEAMS AT</FONT><BR>
+  <FONT FACE="Times New Roman,Times" SIZE=4 COLOR="#FFFFFF"><I>Northfield Paper Co.</I> &nbsp;&middot;&nbsp; <B>MegaDyne</B> &nbsp;&middot;&nbsp; <TT>UNITRON</TT> &nbsp;&middot;&nbsp; <I>Bob's Modems</I> &nbsp;&middot;&nbsp; <B>my mom</B></FONT>
+  <BR><FONT FACE="Verdana,Arial" SIZE=1 COLOR="#666699">(fictional companies, real mom)</FONT>
+  <BR><IMG SRC="../img/spacer.gif" WIDTH=1 HEIGHT=24>
+</TD></TR>
+</TABLE>
+
+<IMG SRC="../img/rainbow.gif" WIDTH=760 HEIGHT=8>
+
+<!-- ===================== FEATURES ===================== -->
+<A NAME="product"></A>
+<TABLE WIDTH=760 BORDER=0 CELLPADDING=10 CELLSPACING=0>
+<TR><TD COLSPAN=3 ALIGN=CENTER>
+  <BR><FONT FACE="Arial,Helvetica" SIZE=5><B>Everything you need to ship AI</B></FONT><BR>
+  <FONT FACE="Verdana,Arial" SIZE=2>Enterprise-grade. Web-scale. Fits on 4 floppy disks.</FONT>
+</TD></TR>
+<TR>
+  <TD VALIGN=TOP WIDTH="33%"><FONT FACE="Verdana,Arial" SIZE=2>
+    <IMG SRC="../img/ball.gif" WIDTH=16 HEIGHT=16 ALIGN=ABSMIDDLE> <B>Autonomous Agents</B><BR>
+    Agents that plan, act and retry until the job is done or your modem disconnects.</FONT></TD>
+  <TD VALIGN=TOP WIDTH="33%"><FONT FACE="Verdana,Arial" SIZE=2>
+    <IMG SRC="../img/ballred.gif" WIDTH=16 HEIGHT=16 ALIGN=ABSMIDDLE> <B>Vector Database</B> <IMG SRC="../img/new.gif" WIDTH=42 HEIGHT=18 ALIGN=ABSMIDDLE><BR>
+    Billions of embeddings*, stored in a highly optimized .CSV file.<BR><FONT SIZE=1>*thousands</FONT></FONT></TD>
+  <TD VALIGN=TOP WIDTH="33%"><FONT FACE="Verdana,Arial" SIZE=2>
+    <IMG SRC="../img/ballgrn.gif" WIDTH=16 HEIGHT=16 ALIGN=ABSMIDDLE> <B>RAG Pipelines</B><BR>
+    Retrieval-Augmented Generation powered by a web search engine and a lot of hope.</FONT></TD>
+</TR>
+<TR>
+  <TD VALIGN=TOP><FONT FACE="Verdana,Arial" SIZE=2>
+    <IMG SRC="../img/ballgrn.gif" WIDTH=16 HEIGHT=16 ALIGN=ABSMIDDLE> <B>Multimodal</B><BR>
+    Understands text, .BMP images and .WAV files up to 1.44 MB.</FONT></TD>
+  <TD VALIGN=TOP><FONT FACE="Verdana,Arial" SIZE=2>
+    <IMG SRC="../img/ball.gif" WIDTH=16 HEIGHT=16 ALIGN=ABSMIDDLE> <B>Real-time Streaming</B><BR>
+    Tokens stream live, just like RealAudio. Buffering is a feature.</FONT></TD>
+  <TD VALIGN=TOP><FONT FACE="Verdana,Arial" SIZE=2>
+    <IMG SRC="../img/ballred.gif" WIDTH=16 HEIGHT=16 ALIGN=ABSMIDDLE> <B>Enterprise Security</B> <IMG SRC="../img/hot.gif" WIDTH=42 HEIGHT=18 ALIGN=ABSMIDDLE><BR>
+    Your data is encrypted with a password-protected .ZIP file. The password is on a Post-it.</FONT></TD>
+</TR>
+</TABLE>
+
+<IMG SRC="../img/rainbow.gif" WIDTH=760 HEIGHT=8>
+
+<!-- ===================== LIVE DEMO ===================== -->
+<A NAME="demo"></A>
+<TABLE WIDTH=760 BORDER=0 CELLPADDING=0 CELLSPACING=0 BGCOLOR="#000080">
+<TR><TD><IMG SRC="../img/spacer.gif" WIDTH=20 HEIGHT=1></TD><TD>
+  <BR><FONT FACE="Arial,Helvetica" SIZE=5 COLOR="#FFFFFF"><B>Try it live!</B></FONT>
+  <FONT FACE="Verdana,Arial" SIZE=2 COLOR="#CCCCFF">&nbsp; Real AI.* Real time. Right in your browser.</FONT><BR>
+  <FONT FACE="Verdana,Arial" SIZE=1 COLOR="#9999CC">*JavaScript 1.2 and 15 IF-statements</FONT><BR><BR>
+
+  <FORM NAME="chat" onSubmit="return ask(this)">
+  <!-- Win95-style window, built from tables -->
+  <TABLE BORDER=2 CELLPADDING=0 CELLSPACING=0 BGCOLOR="#C0C0C0" WIDTH=720>
+  <TR><TD BGCOLOR="#000080">
+    <TABLE WIDTH="100%" BORDER=0 CELLPADDING=2 CELLSPACING=0><TR>
+      <TD><FONT FACE="Arial" SIZE=2 COLOR="#FFFFFF"><B>&nbsp;AGENTRON Chat 2000 - [Untitled]</B></FONT></TD>
+      <TD ALIGN=RIGHT><FONT FACE="Arial" SIZE=2 COLOR="#FFFFFF"><TT>[_][&#9633;][X]</TT></FONT></TD>
+    </TR></TABLE>
+  </TD></TR>
+  <TR><TD>
+    <TABLE BORDER=0 CELLPADDING=6 CELLSPACING=0 WIDTH="100%"><TR><TD>
+      <TEXTAREA NAME="log" ROWS=12 COLS=82 WRAP=VIRTUAL>AGENTRON&gt; Welcome! Type a question and press Send. (Newest messages appear on top.)</TEXTAREA><BR>
+      <INPUT TYPE=TEXT NAME="q" SIZE=64 VALUE="">
+      <INPUT TYPE=SUBMIT VALUE="  Send  ">
+      <INPUT TYPE=BUTTON VALUE="Clear" onClick="if(!busy){chatlog='AGENTRON> Chat cleared. Ask me anything!';this.form.log.value=chatlog}"><BR>
+      <FONT FACE="Arial" SIZE=1>Try:</FONT>
+      <INPUT TYPE=BUTTON VALUE="What is an agent?" onClick="suggest('What is an AI agent?')">
+      <INPUT TYPE=BUTTON VALUE="Do you hallucinate?" onClick="suggest('Do you hallucinate?')">
+      <INPUT TYPE=BUTTON VALUE="Write me code" onClick="suggest('Write me some code')">
+      <INPUT TYPE=BUTTON VALUE="Tell a joke" onClick="suggest('Tell me a joke')"><BR>
+      <IMG SRC="../img/hourglass.gif" WIDTH=16 HEIGHT=20 ALIGN=ABSMIDDLE>
+      <INPUT TYPE=TEXT NAME="status" SIZE=70 VALUE="Ready.">
+    </TD></TR></TABLE>
+  </TD></TR>
+  </TABLE>
+  </FORM>
+  <BR>
+</TD></TR>
+</TABLE>
+
+<IMG SRC="../img/rainbow.gif" WIDTH=760 HEIGHT=8>
+
+<!-- ===================== PRICING ===================== -->
+<A NAME="pricing"></A>
+<FORM NAME="pricing" onSubmit="return false">
+<TABLE WIDTH=760 BORDER=0 CELLPADDING=0 CELLSPACING=0>
+<TR><TD ALIGN=CENTER>
+  <BR><FONT FACE="Arial,Helvetica" SIZE=5><B>Simple, transparent pricing</B></FONT><BR>
+  <FONT FACE="Verdana,Arial" SIZE=2>
+  <INPUT TYPE=RADIO NAME="cycle" CHECKED onClick="billing(false)"> Monthly &nbsp;
+  <INPUT TYPE=RADIO NAME="cycle" onClick="billing(true)"> Annual <FONT COLOR="#CC0000"><B>(save 20%)</B></FONT>
+  &nbsp; <INPUT TYPE=TEXT NAME="note" SIZE=34 VALUE="Billed monthly by fax.">
+  </FONT><BR><BR>
+
+  <TABLE BORDER=3 CELLPADDING=8 CELLSPACING=2 WIDTH=700>
+  <TR BGCOLOR="#000080">
+    <TH><FONT FACE="Verdana,Arial" SIZE=2 COLOR="#FFFFFF">&nbsp;</FONT></TH>
+    <TH><FONT FACE="Verdana,Arial" SIZE=3 COLOR="#FFFFFF">Hobby</FONT></TH>
+    <TH BGCOLOR="#CC0000"><FONT FACE="Verdana,Arial" SIZE=3 COLOR="#FFFF00">Pro <IMG SRC="../img/hot.gif" WIDTH=42 HEIGHT=18 ALIGN=ABSMIDDLE></FONT></TH>
+    <TH><FONT FACE="Verdana,Arial" SIZE=3 COLOR="#FFFFFF">Team</FONT></TH>
+    <TH><FONT FACE="Verdana,Arial" SIZE=3 COLOR="#FFFFFF">Enterprise</FONT></TH>
+  </TR>
+  <TR ALIGN=CENTER>
+    <TD ALIGN=LEFT><FONT FACE="Verdana,Arial" SIZE=2><B>Price</B></FONT></TD>
+    <TD><FONT FACE="Arial Black,Arial" SIZE=4>$0</FONT></TD>
+    <TD BGCOLOR="#FFFF99"><INPUT TYPE=TEXT NAME="pro" SIZE=7 VALUE="$20/mo"></TD>
+    <TD><INPUT TYPE=TEXT NAME="team" SIZE=7 VALUE="$50/mo"></TD>
+    <TD><FONT FACE="Verdana,Arial" SIZE=2>Call us<BR><FONT SIZE=1>(fax preferred)</FONT></FONT></TD>
+  </TR>
+  <TR ALIGN=CENTER>
+    <TD ALIGN=LEFT><FONT FACE="Verdana,Arial" SIZE=2>AI agents</FONT></TD>
+    <TD><FONT FACE="Verdana,Arial" SIZE=2>1</FONT></TD>
+    <TD BGCOLOR="#FFFF99"><FONT FACE="Verdana,Arial" SIZE=2 COLOR="#000000">10</FONT></TD>
+    <TD><FONT FACE="Verdana,Arial" SIZE=2>50</FONT></TD>
+    <TD><FONT FACE="Verdana,Arial" SIZE=2>Unlimited*</FONT></TD>
+  </TR>
+  <TR ALIGN=CENTER>
+    <TD ALIGN=LEFT><FONT FACE="Verdana,Arial" SIZE=2>Context window</FONT></TD>
+    <TD><FONT FACE="Verdana,Arial" SIZE=2>4 KB</FONT></TD>
+    <TD BGCOLOR="#FFFF99"><FONT FACE="Verdana,Arial" SIZE=2 COLOR="#000000">64 KB</FONT></TD>
+    <TD><FONT FACE="Verdana,Arial" SIZE=2>640 KB</FONT></TD>
+    <TD><FONT FACE="Verdana,Arial" SIZE=2>Ought to be enough</FONT></TD>
+  </TR>
+  <TR ALIGN=CENTER>
+    <TD ALIGN=LEFT><FONT FACE="Verdana,Arial" SIZE=2>Support</FONT></TD>
+    <TD><FONT FACE="Verdana,Arial" SIZE=2>Usenet</FONT></TD>
+    <TD BGCOLOR="#FFFF99"><FONT FACE="Verdana,Arial" SIZE=2 COLOR="#000000">E-mail</FONT></TD>
+    <TD><FONT FACE="Verdana,Arial" SIZE=2>ICQ</FONT></TD>
+    <TD><FONT FACE="Verdana,Arial" SIZE=2>Pager, 24/7</FONT></TD>
+  </TR>
+  <TR ALIGN=CENTER>
+    <TD ALIGN=LEFT><FONT FACE="Verdana,Arial" SIZE=2>SSO</FONT></TD>
+    <TD><FONT FACE="Verdana,Arial" SIZE=2 COLOR="#CC0000"><B>X</B></FONT></TD>
+    <TD BGCOLOR="#FFFF99"><FONT FACE="Verdana,Arial" SIZE=2 COLOR="#CC0000"><B>X</B></FONT></TD>
+    <TD><IMG SRC="../img/ballgrn.gif" WIDTH=16 HEIGHT=16></TD>
+    <TD><IMG SRC="../img/ballgrn.gif" WIDTH=16 HEIGHT=16></TD>
+  </TR>
+  <TR ALIGN=CENTER>
+    <TD>&nbsp;</TD>
+    <TD><INPUT TYPE=BUTTON VALUE="Start free" onClick="location.hash='top'"></TD>
+    <TD BGCOLOR="#FFFF99"><INPUT TYPE=BUTTON VALUE="Get Pro!" onClick="location.hash='top'"></TD>
+    <TD><INPUT TYPE=BUTTON VALUE="Get Team" onClick="location.hash='top'"></TD>
+    <TD><INPUT TYPE=BUTTON VALUE="Contact Sales" onClick="this.form.note.value='Sales will fax you within 6-8 weeks.'"></TD>
+  </TR>
+  </TABLE>
+  <FONT FACE="Verdana,Arial" SIZE=1>*Unlimited means 255. Prices in US Dollars.</FONT>
+</TD></TR>
+</TABLE>
+</FORM>
+
+<IMG SRC="../img/rainbow.gif" WIDTH=760 HEIGHT=8>
+
+<!-- ===================== FAQ ===================== -->
+<A NAME="faq"></A>
+<TABLE WIDTH=760 BORDER=0 CELLPADDING=12 CELLSPACING=0>
+<TR><TD>
+<FONT FACE="Arial,Helvetica" SIZE=5><B>Frequently Asked Questions</B></FONT>
+<FONT FACE="Verdana,Arial" SIZE=2>
+<DL>
+<DT><B>Q: Is my data used for training?</B>
+<DD>A: No. We don't have enough disk space.
+<DT><B>Q: Do you have an API?</B>
+<DD>A: Yes! Send a CGI request to <TT>/cgi-bin/agent.pl?prompt=hello</TT>. Responses are returned as a GIF.
+<DT><B>Q: Do you integrate with my tools?</B>
+<DD>A: AGENTRON works with Netscape Mail, Lotus Notes, ICQ, mIRC, Pine and your fax machine.
+<DT><B>Q: Is there a mobile app?</B>
+<DD>A: AGENTRON for PalmPilot is coming soon. Please keep your HotSync cradle nearby.
+<DT><B>Q: Why is this page built with tables?</B>
+<DD>A: Because it is 1997. <A HREF="#top">View &gt; Page Source</A> - every pixel of this layout is a TABLE cell or a <TT>spacer.gif</TT>.
+</DL>
+</FONT>
+</TD></TR>
+</TABLE>
+
+<IMG SRC="../img/rainbow.gif" WIDTH=760 HEIGHT=8>
+
+<!-- ===================== GUESTBOOK + NEWSLETTER ===================== -->
+<A NAME="guestbook"></A>
+<TABLE WIDTH=760 BORDER=0 CELLPADDING=10 CELLSPACING=0 BGCOLOR="#FFFFCC">
+<TR>
+  <TD VALIGN=TOP WIDTH=460>
+    <FORM NAME="gb" onSubmit="return sign(this)">
+    <FONT FACE="Comic Sans MS,Arial" SIZE=4 COLOR="#660099"><B>Sign my Guestbook!!</B></FONT><BR>
+    <FONT FACE="Comic Sans MS,Arial" SIZE=2 COLOR="#000000">Name:</FONT> <INPUT TYPE=TEXT NAME="gname" SIZE=20><BR>
+    <FONT FACE="Comic Sans MS,Arial" SIZE=2 COLOR="#000000">Comment:</FONT> <INPUT TYPE=TEXT NAME="gmsg" SIZE=30>
+    <INPUT TYPE=SUBMIT VALUE="Sign!"><BR>
+    <TEXTAREA NAME="book" ROWS=6 COLS=48 WRAP=VIRTUAL>[11/26/1997] Webmaster wrote:
+  Welcome to the AGENTRON guestbook! Be the first visitor to sign!</TEXTAREA><BR>
+    <INPUT TYPE=TEXT NAME="gstatus" SIZE=44 VALUE="">
+    </FORM>
+  </TD>
+  <TD VALIGN=TOP>
+    <FORM NAME="news" onSubmit="return subscribe(this)">
+    <IMG SRC="../img/mail.gif" WIDTH=40 HEIGHT=28 ALIGN=ABSMIDDLE>
+    <FONT FACE="Arial,Helvetica" SIZE=3 COLOR="#000000"><B>Join our mailing list</B></FONT><BR>
+    <FONT FACE="Verdana,Arial" SIZE=1 COLOR="#000000">Monthly news about AI agents, delivered to your Inbox.</FONT><BR>
+    <INPUT TYPE=TEXT NAME="nemail" SIZE=22>
+    <INPUT TYPE=SUBMIT VALUE="Subscribe"><BR>
+    <INPUT TYPE=TEXT NAME="nresult" SIZE=34 VALUE="">
+    </FORM>
+    <A NAME="careers"></A>
+    <FONT FACE="Arial,Helvetica" SIZE=3 COLOR="#000000"><B>Careers</B></FONT><BR>
+    <IMG SRC="../img/construction.gif" WIDTH=160 HEIGHT=40 ALT="UNDER CONSTRUCTION"><BR>
+    <FONT FACE="Verdana,Arial" SIZE=1 COLOR="#000000">This page is under construction. Check back soon!</FONT>
+  </TD>
+</TR>
+</TABLE>
+
+<!-- ===================== FOOTER ===================== -->
+<TABLE WIDTH=760 BORDER=0 CELLPADDING=8 CELLSPACING=0 BGCOLOR="#000033">
+<TR><TD ALIGN=CENTER>
+  <FONT FACE="Verdana,Arial" SIZE=1 COLOR="#FFFFFF">
+  [ <A HREF="#product"><FONT COLOR="#00FFFF">Product</FONT></A> |
+    <A HREF="#demo"><FONT COLOR="#00FFFF">Demo</FONT></A> |
+    <A HREF="#pricing"><FONT COLOR="#00FFFF">Pricing</FONT></A> |
+    <A HREF="#faq"><FONT COLOR="#00FFFF">FAQ</FONT></A> |
+    <A HREF="#guestbook"><FONT COLOR="#00FFFF">Guestbook</FONT></A> |
+    <A HREF="#top"><FONT COLOR="#00FFFF">Back to Top</FONT></A> ]
+  <BR><BR>
+  <A HREF="1996.html"><FONT COLOR="#00FFFF">&lt;&lt; Prev</FONT></A> &nbsp;|&nbsp; <B>The AGENTRON Through Time WebRing</B> &nbsp;|&nbsp; <A HREF="javascript:randomYear()"><FONT COLOR="#00FFFF">Random</FONT></A> &nbsp;|&nbsp; <A HREF="1998.html"><FONT COLOR="#00FFFF">Next &gt;&gt;</FONT></A>
+  <BR><BR>
+  You are visitor number
+  </FONT>
+  <TABLE BORDER=1 CELLPADDING=1 CELLSPACING=0 BGCOLOR="#000000"><TR>
+  <SCRIPT LANGUAGE="JavaScript">
+  <!--
+  var hits = "" + (1000000 + Math.floor((new Date()).getTime() / 60000) % 9000000);
+  for (var k = 0; k < hits.length; k++)
+    document.write('<TD><FONT FACE="Courier New,Courier" SIZE=3 COLOR="#00FF00"><B>' + hits.charAt(k) + '</B></FONT></TD>');
+  // -->
+  </SCRIPT>
+  <NOSCRIPT><TD><FONT FACE="Courier New" COLOR="#00FF00">0000001</FONT></TD></NOSCRIPT>
+  </TR></TABLE>
+  <FONT FACE="Verdana,Arial" SIZE=1 COLOR="#FFFFFF">since November 26, 1997</FONT>
+  <BR><BR>
+  <IMG SRC="../img/b_notepad.gif" WIDTH=88 HEIGHT=31 ALT="Made with Notepad">
+  <IMG SRC="../img/b_800.gif" WIDTH=88 HEIGHT=31 ALT="Best viewed at 800x600">
+  <IMG SRC="../img/b_html.gif" WIDTH=88 HEIGHT=31 ALT="HTML 3.2 - No CSS">
+  <IMG SRC="../img/b_y2k.gif" WIDTH=88 HEIGHT=31 ALT="Y2K compliant*">
+  <BR><BR>
+  <FONT FACE="Verdana,Arial" SIZE=1 COLOR="#9999CC">
+  Best viewed with Netscape Navigator 4.0 or Internet Explorer 4.0 at 800x600 resolution.<BR>
+  Copyright &copy; 1997 AGENTRON Inc.. All rights reserved.<BR>
+  Questions or comments? E-mail the webmaster: webmaster@agentron.example<BR>
+  Last updated:
+  <SCRIPT LANGUAGE="JavaScript">
+  <!--
+  document.write(document.lastModified);
+  // -->
+  </SCRIPT>
+  </FONT>
+</TD></TR>
+</TABLE>
+<!-- SEO, 1997 style: white-on-white keywords. Switch on Dark Mode to find them. -->
+<FONT SIZE=1 COLOR="#FFFFFF">ai agents ai agents best ai agents cheap ai agents free ai agents ai ai ai llm gpt agentic agentic agentic</FONT>
+
+</CENTER>
+</BODY>
+</HTML>
