@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>AGENTRON - Line Mode Browser - 1992</title>
+<!-- Archive emulation of s/1992.html: the 1992 page as most visitors actually saw it, in the CERN Line Mode Browser
+     on a dumb terminal. Links are numbered; you typed the number to follow one. No mouse, no images. -->
+<style>
+body{margin:0;background:#0b0b0b;color:#e8e8e8;padding:20px 24px}
+pre{margin:0;font:15px/1.4 "Courier New",Courier,monospace;white-space:pre-wrap}
+a{color:inherit;text-decoration:none}
+a{text-decoration:underline;text-decoration-color:#555}
+a:hover{background:#e8e8e8;color:#0b0b0b}
+.dim{color:#9a9a9a}
+.cur{animation:b 1s steps(1) infinite}@keyframes b{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.cur{animation:none}}
+</style></head><body><pre><span id="main">
+                                                       <span class="dim">AGENTRON SOFTWARE</span>
+                     AGENTRON SOFTWARE - INTELLIGENT AGENTS
+
+   Agentron Software is a new company founded in 1992 by members of the
+   AGENTRON research project at the Northfield Institute of
+   Technology<a href="#" data-n="1">[1]</a>.
+
+   We are developing a commercial version of the AGENTRON agent<a href="#" data-n="2">[2]</a> for
+   personal computers. An agent reads your electronic mail and news, and
+   tells you which messages are important.
+
+   NEWS
+
+      *  The company has an office<a href="#" data-n="3">[3]</a> and a telephone.
+
+      *  A beta version for Microsoft Windows 3.1 is being tested by 12
+         users. Volunteers are welcome<a href="#" data-n="4">[4]</a>.
+
+      *  This information is also available by anonymous FTP<a href="#" data-n="5">[5]</a> and
+         through the WAIS server<a href="#" data-n="6">[6]</a>.
+
+   PEOPLE
+
+   E. Marsh<a href="#" data-n="7">[7]</a> (President), T. Okafor<a href="#" data-n="8">[8]</a> (Engineering), and a part-time
+   bookkeeper.
+
+<span class="dim"><a href="#" data-n="1">[1]</a> Northfield Institute  <a href="#" data-n="2">[2]</a> Agent overview  <a href="#" data-n="3">[3]</a> Office address  <a href="#" data-n="4">[4]</a> Beta
+program  <a href="#" data-n="5">[5]</a> FTP server  <a href="#" data-n="6">[6]</a> WAIS  <a href="#" data-n="7">[7]</a> E. Marsh  <a href="#" data-n="8">[8]</a> T. Okafor</span>
+
+1-8, Back, Up, &lt;RETURN&gt; for more, Quit, or Help: <span class="cur">_</span>
+</span><span id="page" hidden></span></pre>
+<script>
+{
+  const P = {1:'NORTHFIELD INSTITUTE OF TECHNOLOGY\n\n   A small technical university. Home of the AGENTRON research\n   project[1], two NeXT cubes and a very old VAX.\n\n   The Computer Science department is on the 3rd floor. The coffee\n   machine is on the 2nd floor. Most research happens on the 2nd floor.',2:"AGENT OVERVIEW\n\n   An agent is a program that acts on your behalf. You give it a\n   goal. It goes away. It comes back with an answer, or with an\n   excuse.\n\n   Today's agents read mail and news. Tomorrow's agents will book\n   travel, write programs and argue with each other.\n   (Estimated arrival: soon. Very soon. Any decade now.)",3:'OFFICE ADDRESS\n\n   Agentron Software, Inc.\n   100 Main Street, Suite 4\n   Northfield\n\n   Directions: Go up the stairs. Turn left at the dentist.',4:'BETA PROGRAM\n\n   To join the beta, send e-mail to beta@agentron.example with\n   your name, your computer model and how much memory you have.\n\n   If you have less than 4 MB, please do not join. We are sorry.',5:'FTP SERVER\n\n   ftp.agentron.example\n   login: anonymous\n   password: your e-mail address\n\n   ftp> cd /pub/beta\n   ftp> binary\n   ftp> get agentw31.zip\n\n   (Remember to type BINARY. Everybody forgets BINARY.)',6:'WAIS\n\n   Connecting to wais.agentron.example:210 ...\n\n   Error: The WAIS server is busy. It is always busy.\n   It is a 386 under a desk.',7:'E. MARSH\n\n   Ellen Marsh started AGENTRON in 1989 as a program on her own\n   bulletin board system, then turned it into a research project\n   and, in 1992, a company.\n\n   Her home page is under construction.',8:'T. OKAFOR\n\n   Engineering. Writes most of the code. Owns the only modem in the\n   office that connects at 9600 baud, and will not let anyone else\n   touch it.'};
+  const main = document.getElementById("main"), page = document.getElementById("page");
+  let buf = "";
+  function openPage(n) {
+    if (!P[n]) return;
+    page.textContent = "\n" + P[n] + "\n\n";
+    const back = document.createElement("a"); back.href = "#"; back.dataset.b = "1"; back.textContent = "Back";
+    page.append("<RETURN> for more, Quit, or ", back, ": ");
+    main.hidden = true; page.hidden = false; window.scrollTo(0, 0);
+  }
+  function back() { page.hidden = true; main.hidden = false; }
+  document.addEventListener("click", e => {
+    const a = e.target.closest("a"); if (!a) return; e.preventDefault();
+    if (a.dataset.n) openPage(+a.dataset.n); else if (a.dataset.b) back();
+  });
+  document.addEventListener("keydown", e => {
+    if (/^[1-8]$/.test(e.key)) openPage(+e.key);
+    else if (e.key.toLowerCase() === "b") back();
+  });
+}
+</script></body></html>
