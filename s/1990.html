@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>comp.ai - AGENTRON announcement - 1990</title>
+<!-- Archive emulation: not a web page. A Usenet article as shown by the "rn" newsreader on a VT100.
+     In November 1990 the World Wide Web ran on exactly one machine, at CERN. -->
+<style>
+body{margin:0;background:#fff;color:#111;padding:20px 24px}
+pre{margin:0;font:14px/1.35 "Courier New",Courier,monospace;white-space:pre-wrap}
+.bar{background:#111;color:#fff}
+.bar a{color:#ffb627;text-decoration:underline;padding:0 2px}
+.cur{animation:b 1s steps(1) infinite}@keyframes b{50%{opacity:0}}
+</style></head><body><pre id="a1"><span class="bar">Article 4711 (12 more) in comp.ai:                                    </span>
+From: marsh@cs.northfield.example (Ellen Marsh)
+Newsgroups: comp.ai,comp.ai.neural-nets,comp.text
+Subject: ANNOUNCE: AGENTRON - autonomous agents for text retrieval
+Message-ID: &lt;1990Nov12.143022.8812@cs.northfield.example&gt;
+Date: 12 Nov 90 14:30:22 GMT
+Organization: Northfield Institute of Technology, Dept. of Computer Science
+Lines: 31
+
+We are pleased to announce AGENTRON, a research project on small
+programs ("agents") that search networked information on a user's
+behalf and report back.
+
+An AGENTRON agent is given a goal, e.g.
+
+        FIND papers ABOUT "backpropagation" SINCE 1988
+
+and then visits FTP archives, WAIS servers and Usenet until it is
+satisfied. Results are mailed to the user.
+
+Current status:
+  - runs on Sun-3, VAX/Ultrix and NeXT
+  - searches 3 FTP sites (it is slow, but it never gets bored)
+  - source available by anonymous FTP from cs.northfield.example,
+    /pub/agentron/agentron-0.2.tar.Z  (212K)
+
+We are also watching an interesting "hypertext" proposal from CERN.
+If it catches on, agents could follow links between documents
+on different machines. We think it might catch on.
+
+Comments, flames and bug reports to the address below.
+A mailing list will be set up if more than 10 people are interested.
+
+--
+Ellen Marsh                    | "The network is the library.
+marsh@cs.northfield.example    |  We just need a librarian."
+...!uunet!northfield!cs!marsh  |
+<span class="bar">--MORE--(100%)  End of article 4711.  What next? [<a href="#" data-k="n">n</a><a href="#" data-k="p">p</a><a href="#" data-k="q">q</a>]                    </span></pre>
+<pre id="a2" hidden><span class="bar">Article 4712 (11 more) in comp.ai:                                    </span>
+From: grumpy@cs.otheruni.example (R. Skeptic)
+Newsgroups: comp.ai
+Subject: Re: ANNOUNCE: AGENTRON - autonomous agents for text retrieval
+Date: 12 Nov 90 16:02:41 GMT
+Lines: 14
+
+In article &lt;1990Nov12.143022.8812@cs.northfield.example&gt; marsh@cs.northfield.example writes:
+&gt;We are also watching an interesting "hypertext" proposal from CERN.
+&gt;If it catches on, agents could follow links between documents
+&gt;on different machines. We think it might catch on.
+
+It won't. Nobody is going to put their documents on a "web" for
+strangers to read. And nobody will trust a program to read their
+mail for them. Mark my words: in 30 years, everyone will still be
+reading their own e-mail, by hand, like adults.
+
+Also, your agent took 41 minutes to find one paper. I can walk
+to the library in 20.
+
+--
+R. Skeptic  "Expert systems are the future."
+<span class="bar">--MORE--(100%)  End of article 4712.  What next? [<a href="#" data-k="n">n</a><a href="#" data-k="p">p</a><a href="#" data-k="q">q</a>]                    </span></pre>
+<pre id="a3" hidden>
+Thanks for using rn. 11 articles unread in comp.ai.
+
+% <span class="cur">_</span>
+
+(press any key or tap to start rn again)</pre>
+<script>
+{
+  const views = ["a1", "a2", "a3"].map(id => document.getElementById(id));
+  let at = 0;
+  function showView(i) { at = i; views.forEach((v, j) => v.hidden = j !== i); window.scrollTo(0, 0); }
+  function press(k) {
+    if (at === 2) return showView(0);
+    if (k === "n" || k === " ") showView(Math.min(at + 1, 1));
+    else if (k === "p") showView(0);
+    else if (k === "q") showView(2);
+  }
+  document.addEventListener("keydown", e => press(e.key.toLowerCase()));
+  document.addEventListener("click", e => {
+    const a = e.target.closest("[data-k]");
+    if (a) { e.preventDefault(); press(a.dataset.k); } else if (at === 2) showView(0);
+  });
+}
+</script></body></html>
