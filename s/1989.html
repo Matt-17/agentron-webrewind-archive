@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>The Agent's Den BBS - 1989</title>
+<!-- Archive emulation: this is not a web page. It is a reconstruction of an 80x25 ANSI terminal screen
+     from a dial-up bulletin board system, captured from a terminal log. There was no World Wide Web in 1989. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&display=swap">
+<style>
+body{margin:0;background:#000;color:#AAAAAA;padding:24px 0}
+pre{width:max-content;margin:0 auto;font:18px/1.12 VT323,"Courier New",monospace;letter-spacing:.02em}
+.k{cursor:pointer}.k:hover{background:#0000AA}
+#out{min-height:7em}.off{opacity:.15;transition:opacity .4s}
+.blink{animation:b 1s steps(1) infinite}@keyframes b{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.k{cursor:pointer}.k:hover{background:#0000AA}
+#out{min-height:7em}.off{opacity:.15;transition:opacity .4s}
+.blink{animation:none}}
+</style></head><body><pre id="scr"><span style="color:#555">────────────────────────────────────────────────────────────────────────────────</span>
+   <span style="color:#55FFFF">   ▄▄     ▄▄▄▄▄  ▄▄▄▄▄  ▄▄   ▄ ▄▄▄▄▄▄▄ ▄  ▄▄▄▄▄     ▄▄▄▄▄   ▄▄▄▄▄  ▄▄   ▄</span>
+   <span style="color:#55FFFF">  ███▄   ██▀  ▀  ██▀▀▀  ███  █ ▀▀██▀▀▀ █  █▀  ▀     ██▀▀██  ██▀▀▀  ███  █</span>
+   <span style="color:#5555FF"> ▄█ ▀█   █  ▄▄▄  █████  ██▀█ █   ██       ▀███▄     ██   ██ █████  ██▀█ █</span>
+   <span style="color:#5555FF"> ██████  ██▄  █  ██▄▄▄  ██ ▀██   ██       ▄  ▄█     ██▄▄██  ██▄▄▄  ██ ▀██</span>
+   <span style="color:#0000AA">▀▀    ▀   ▀▀▀▀▀  ▀▀▀▀▀  ▀▀  ▀▀   ▀▀       ▀▀▀▀▀     ▀▀▀▀▀   ▀▀▀▀▀  ▀▀  ▀▀</span>
+   <span style="color:#0000AA"></span>
+<span style="color:#555">────────────────────────────────────────────────────────────────────────────────</span>
+<span style="color:#FFFFFF">  Node 1 of 1</span><span style="color:#555">  ·  </span><span style="color:#FFFF55">2400 baud</span><span style="color:#555">  ·  </span><span style="color:#AAAAAA">FidoNet 1:142/89</span><span style="color:#555">  ·  </span><span style="color:#55FF55">SysOp: E. Marsh</span>
+
+<span style="color:#FF5555">  *** </span><span style="color:#FFFF55">NEW IN FILES:</span><span style="color:#FFFFFF"> AGENTRON.ZIP v0.1 - an agent that reads echomail for you!</span><span style="color:#FF5555"> ***</span>
+<span style="color:#AAAAAA">      Runs on MS-DOS 3.3, 640K RAM. Needs a Hayes-compatible modem.</span>
+
+<span class="k" data-k="M">     <span style="color:#5555FF">[</span><span style="color:#FFFF55">M</span><span style="color:#5555FF">]</span> <span style="color:#FFFFFF">Message areas     </span><span style="color:#555">142 new</span></span>
+<span class="k" data-k="F">     <span style="color:#5555FF">[</span><span style="color:#FFFF55">F</span><span style="color:#5555FF">]</span> <span style="color:#FFFFFF">File areas        </span><span style="color:#555">AGENTRON.ZIP  58K</span></span>
+<span class="k" data-k="D">     <span style="color:#5555FF">[</span><span style="color:#FFFF55">D</span><span style="color:#5555FF">]</span> <span style="color:#FFFFFF">Doors             </span><span style="color:#555">TradeWars 2002 · LORD</span></span>
+<span class="k" data-k="A">     <span style="color:#5555FF">[</span><span style="color:#FFFF55">A</span><span style="color:#5555FF">]</span> <span style="color:#FFFFFF">Ask the Agent     </span><span style="color:#555">beta! 1 user at a time</span></span>
+<span class="k" data-k="B">     <span style="color:#5555FF">[</span><span style="color:#FFFF55">B</span><span style="color:#5555FF">]</span> <span style="color:#FFFFFF">Bulletins         </span><span style="color:#555">3 new</span></span>
+<span class="k" data-k="G">     <span style="color:#5555FF">[</span><span style="color:#FFFF55">G</span><span style="color:#5555FF">]</span> <span style="color:#FFFFFF">Goodbye           </span><span style="color:#555">log off</span></span>
+
+<span style="color:#AAAAAA">  Time left today: </span><span style="color:#FFFFFF">47 min</span><span style="color:#AAAAAA">   Calls today: </span><span style="color:#FFFFFF">12</span><span style="color:#AAAAAA">   You are caller </span><span style="color:#FFFFFF">#1,989</span>
+<span style="color:#555">────────────────────────────────────────────────────────────────────────────────</span>
+<span style="color:#55FF55">  Main Menu </span><span style="color:#AAAAAA">(M,F,D,A,B,G,?) </span><span style="color:#FFFFFF"><span class="blink">▌</span></span></pre><pre id="out"></pre>
+<script>
+{
+const C = {y:"#FFFF55", w:"#FFFFFF", g:"#55FF55", c:"#55FFFF", r:"#FF5555", k:"#AAAAAA", m:"#FF55FF"};
+const R = {
+  M: [["c","Message area 1: General Chat (142 new)"],["k","  #1 From: SysOp  Subj: Has anyone tried AGENTRON yet?"],["k","  #2 From: SysOp  Subj: Re: Has anyone tried AGENTRON yet?"],["k","  #3 From: SysOp  Subj: Re: Re: Anyone??"],["y","All 142 new messages are from the SysOp."]],
+  F: [["c","File area 1: Utilities"],["w","  AGENTRON.ZIP    58K  An agent that reads echomail for you    3 downloads"],["w","  PKZ110.EXE      94K  PKZIP 1.10 (you need this first)       412 downloads"],["w","  MODEMFIX.ZIP    12K  Fixes everything (does not)             88 downloads"],["k","Download protocol? [X]modem [Z]modem: estimated time at 2400 baud: 4 min 12 sec"]],
+  D: [["c","Loading door: TradeWars 2002..."],["r","You have 0 turns left today. The SysOp's little brother used them all."],["k","Returning to Main Menu."]],
+  A: [["g","AGENTRON v0.1> Hello. I am an agent. I fit in 58 kilobytes."],["g","AGENTRON v0.1> I can read echomail. I cannot read your mind. Yet."],["g","AGENTRON v0.1> Ask me again in 1997. I hear I get a website."]],
+  B: [["y","Bulletin #1: The BBS will be offline Sunday afternoon. Mom needs the phone."],["y","Bulletin #2: Please stop uploading LARRY.ZIP. You know what you did."],["y","Bulletin #3: AGENTRON is now 'shareware'. If you like it, mail $5 to the SysOp."]],
+  "?": [["w","Press a letter from the menu, or tap a menu line. G hangs up."]]
+};
+const out = document.getElementById("out"), scr = document.getElementById("scr");
+let hung = false;
+function say(rows) {
+  out.innerHTML = "";
+  for (const [col, txt] of rows) { const s = document.createElement("span"); s.style.color = C[col]; s.textContent = txt + "\n"; out.appendChild(s); }
+}
+function press(k) {
+  k = k.toUpperCase();
+  if (hung) { hung = false; scr.classList.remove("off"); say([["k","ATDT 555-0189"],["w","CONNECT 2400"],["c","Welcome back to The Agent's Den!"]]); return; }
+  if (k === "G") { hung = true; scr.classList.add("off"); say([["c","Thanks for calling The Agent's Den! Call again soon."],["k",""],["w","NO CARRIER"],["k",""],["k","(press any key or tap to redial)"]]); return; }
+  if (R[k]) say(R[k]);
+}
+document.addEventListener("keydown", e => { if (e.key.length === 1) press(e.key); });
+document.addEventListener("click", e => { const k = e.target.closest(".k"); if (k) press(k.dataset.k); else if (hung) press("x"); });
+}
+</script></body></html>
