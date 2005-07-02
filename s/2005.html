@@ -1,0 +1,59 @@
+<html>
+<head>
+<title>agentron.example - This domain may be for sale!</title>
+<style type="text/css">
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #FFFFFF; }
+#top { background: #2F4F7F; color: #FFFFFF; padding: 30px 0; text-align: center; }
+#top h1 { margin: 0; font-size: 28px; font-weight: normal; }
+#top p { margin: 6px 0 0 0; font-size: 12px; color: #C9D6EA; }
+#wrap { width: 760px; margin: 0 auto; padding: 20px 0; }
+.col { float: left; width: 360px; margin-right: 20px; }
+h3 { font-size: 13px; color: #777777; border-bottom: 1px solid #DDDDDD; padding-bottom: 4px; }
+a { color: #0033CC; font-size: 15px; line-height: 30px; }
+.search { clear: both; text-align: center; padding: 30px 0; font-size: 12px; color: #666666; }
+.foot { text-align: center; font-size: 10px; color: #999999; }
+</style>
+<script type="text/javascript">
+function search() {
+  var q = document.getElementById("q").value.toLowerCase();
+  var r = document.getElementById("r");
+  if (q.indexOf("agent") >= 0 || q.indexOf("ai") >= 0)
+    r.innerHTML = "<b>Did you mean: AI agents?</b> Nobody searches for that. Try again in about twenty years.";
+  else if (q == "")
+    r.innerHTML = "Please enter a search term.";
+  else
+    r.innerHTML = "No results for <b>" + q.replace(/</g, "&lt;") + "</b>. Have you considered refinancing your mortgage?";
+}
+</script>
+</head>
+<body>
+<div id="top">
+  <h1>agentron.example</h1>
+  <p>This domain may be for sale. Inquire now!</p>
+</div>
+<div id="wrap">
+  <div class="col">
+    <h3>Related Searches</h3>
+    <a href="notfound.html#ai-software">AI Software</a><br />
+    <a href="notfound.html#intelligent-agents">Intelligent Agents</a><br />
+    <a href="notfound.html#free-e-mail-accounts">Free E-mail Accounts</a><br />
+    <a href="notfound.html#cheap-web-hosting">Cheap Web Hosting</a><br />
+    <a href="notfound.html#online-degrees">Online Degrees</a>
+  </div>
+  <div class="col">
+    <h3>Popular Categories</h3>
+    <a href="notfound.html#refinance-your-mortgage">Refinance Your Mortgage</a><br />
+    <a href="notfound.html#ringtones">Ringtones</a><br />
+    <a href="notfound.html#digital-cameras">Digital Cameras</a><br />
+    <a href="notfound.html#travel-deals">Travel Deals</a><br />
+    <a href="notfound.html#bankruptcy-lawyers">Bankruptcy Lawyers</a>
+  </div>
+  <div class="search">
+    Search: <input type="text" size="30" id="q" /> <input type="button" value="Search" onclick="search()" /><br /><br />
+    <div id="r" style="color:#333333; font-size:14px; min-height:20px"></div><br />
+    Looking for AGENTRON? The company is no longer in business.
+  </div>
+  <div class="foot">Copyright 2005. This page is provided courtesy of ParkedPages.</div>
+</div>
+</body>
+</html>
