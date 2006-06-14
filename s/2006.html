@@ -1,0 +1,81 @@
+<html>
+<head>
+<title>agentron.example - Domain Auction - Bid now!</title>
+<style type="text/css">
+body { margin: 0; font-family: Verdana, Arial, sans-serif; font-size: 12px; background: #EEF2F7; color: #222222; }
+#top { background: #1D3D6B; border-bottom: 4px solid #F7A400; color: #FFFFFF; padding: 14px 0; }
+#top div { width: 760px; margin: 0 auto; }
+#top b { font-size: 20px; letter-spacing: -1px; }
+#top span { float: right; font-size: 11px; color: #A9BEDB; padding-top: 6px; }
+#wrap { width: 760px; margin: 18px auto; }
+#lot { background: #FFFFFF; border: 1px solid #C5D0DE; padding: 18px 20px; }
+#lot h1 { margin: 0 0 4px 0; font-size: 30px; font-family: Arial, sans-serif; color: #1D3D6B; }
+.sub { color: #777777; margin-bottom: 14px; }
+.box { float: left; width: 330px; }
+.bid { float: right; width: 340px; background: #FFF8E1; border: 1px solid #F2D27A; padding: 12px; }
+.price { font-size: 26px; font-weight: bold; color: #C04000; font-family: Arial, sans-serif; }
+.ends { color: #C00000; font-weight: bold; }
+table.hist { width: 100%; border-collapse: collapse; margin-top: 8px; }
+table.hist td { border-bottom: 1px dotted #DDC890; padding: 3px 2px; font-size: 11px; }
+.btn { background: #F7A400; border: 1px solid #C07E00; color: #FFFFFF; font-weight: bold; padding: 4px 12px; cursor: pointer; }
+.facts td { padding: 3px 10px 3px 0; font-size: 11px; vertical-align: top; }
+.facts td.k { color: #777777; white-space: nowrap; }
+.clear { clear: both; }
+h3 { font-size: 12px; color: #1D3D6B; border-bottom: 1px solid #C5D0DE; padding-bottom: 3px; margin: 22px 0 6px 0; }
+.ads a { color: #0033CC; margin-right: 18px; line-height: 22px; }
+.foot { text-align: center; font-size: 10px; color: #8899AA; margin-top: 18px; }
+#msg { font-size: 11px; color: #336600; margin-top: 6px; min-height: 14px; }
+</style>
+<script type="text/javascript">
+var bid = 1250;
+function placeBid() {
+  var v = parseInt(document.getElementById("amt").value.replace(/[^0-9]/g, ""), 10);
+  var m = document.getElementById("msg");
+  if (!v || v <= bid) { m.style.color = "#C00000"; m.innerHTML = "Your bid must be higher than $" + bid + "."; return; }
+  m.style.color = "#336600";
+  m.innerHTML = "Thank you! Your bid of $" + v + " has been placed. (You have been outbid by web2guy.)";
+}
+</script>
+</head>
+<body>
+<div id="top"><div><span>Buy &middot; Sell &middot; Park &middot; Appraise</span><b>DomainAuction</b> &nbsp;premium domains since 2004</div></div>
+<div id="wrap">
+  <div id="lot">
+    <h1>agentron.example</h1>
+    <div class="sub">Premium expired domain &middot; Listed by a domain investor &middot; Category: Technology / Software</div>
+    <div class="box">
+      <table class="facts">
+        <tr><td class="k">Registered:</td><td>1993 (one of the oldest .example domains!)</td></tr>
+        <tr><td class="k">Type-in traffic:</td><td>1,200 visitors per month</td></tr>
+        <tr><td class="k">Previous use:</td><td>Software company (ceased operations 2003)</td></tr>
+        <tr><td class="k">Backlinks:</td><td>4,711 (mostly from 1999)</td></tr>
+        <tr><td class="k">Appraisal:</td><td>$3,000 - $5,000</td></tr>
+        <tr><td class="k">Ideal for:</td><td>Web 2.0 startup, AJAX, social networking, podcasts, blog</td></tr>
+      </table>
+    </div>
+    <div class="bid">
+      Current bid: <span class="price">$1,250</span> &nbsp;(7 bids)<br />
+      Auction ends in: <span class="ends">2d 04h 17m</span><br /><br />
+      Your bid: $ <input type="text" id="amt" size="8" value="1300" /> <input type="button" class="btn" value="Place Bid" onclick="placeBid()" />
+      <div id="msg"></div>
+      <table class="hist">
+        <tr><td>web2guy</td><td>$1,250</td><td>Jun 13, 2006</td></tr>
+        <tr><td>flipper_99</td><td>$1,100</td><td>Jun 12, 2006</td></tr>
+        <tr><td>synergy_ventures</td><td>$900</td><td>Jun 10, 2006</td></tr>
+        <tr><td>domainking</td><td>$500</td><td>Jun 2, 2006</td></tr>
+      </table>
+    </div>
+    <div class="clear"></div>
+    <h3>Sponsored Listings</h3>
+    <div class="ads">
+      <a href="notfound.html#myspace-layouts">MySpace Layouts</a>
+      <a href="notfound.html#free-ipod-nano">Free iPod nano</a>
+      <a href="notfound.html#ringtones">Ringtones</a>
+      <a href="notfound.html#web-2-0-logo-generator">Web 2.0 Logo Generator</a>
+      <a href="notfound.html#podcast-hosting">Podcast Hosting</a>
+    </div>
+  </div>
+  <div class="foot">&copy; 2006 DomainAuction. All bids are binding. Looking for AGENTRON? The company is no longer in business.</div>
+</div>
+</body>
+</html>
