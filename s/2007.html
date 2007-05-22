@@ -1,0 +1,97 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Agentr (beta) - share your to-dos. let your friends do them.</title>
+<style type="text/css">
+body { margin: 0; background: #E9F3FA; font: 13px/1.5 "Lucida Grande", "Lucida Sans Unicode", Verdana, sans-serif; color: #333; }
+#head { background: #9BD03B; background: linear-gradient(#B4E352, #7CB82F); border-bottom: 1px solid #5E8F1E; }
+#head .in { width: 880px; margin: 0 auto; height: 92px; position: relative; }
+#logo { position: absolute; left: 0; top: 10px; font: bold 54px/1 "Trebuchet MS", Arial, sans-serif; letter-spacing: -3px; color: #fff; text-shadow: 0 1px 0 #4F7E14; }
+#logo .refl { position: absolute; left: 0; top: 52px; transform: scaleY(-1); opacity: .25; -webkit-mask-image: linear-gradient(transparent 40%, #000); mask-image: linear-gradient(transparent 40%, #000); }
+#beta { position: absolute; left: 196px; top: 4px; width: 54px; height: 54px; line-height: 54px; text-align: center; color: #fff; font: bold 13px/54px Arial, sans-serif; background: #FF5A00; border-radius: 50%; transform: rotate(14deg); box-shadow: 0 0 0 4px #FF8A3D; }
+#nav { position: absolute; right: 0; top: 36px; }
+#nav a { color: #fff; font-weight: bold; text-decoration: none; margin-left: 18px; text-shadow: 0 1px 0 #4F7E14; }
+#wrap { width: 880px; margin: 0 auto; padding: 28px 0; }
+.hero { background: #fff; border: 1px solid #C9DCEA; border-radius: 12px; padding: 26px 30px; overflow: hidden; }
+.hero h1 { margin: 0 0 6px; font: bold 34px/1.15 "Trebuchet MS", Arial, sans-serif; letter-spacing: -1px; color: #2E5B87; }
+.hero h1 em { font-style: normal; color: #FF5A00; }
+.hero p { font-size: 15px; color: #555; margin: 0 0 18px; }
+.left { float: left; width: 470px; }
+.shot { float: right; width: 320px; height: 200px; border: 1px solid #C9DCEA; border-radius: 8px; background: linear-gradient(#F7FBFE, #E4F0F8); padding: 12px; font-size: 11px; position: relative; }
+.shot .item { background: #fff; border: 1px solid #D5E5F1; border-radius: 5px; padding: 6px 8px; margin-bottom: 7px; }
+.shot .item b { color: #2E5B87; }
+.shot .item i { float: right; font-style: normal; color: #7CB82F; font-weight: bold; }
+.signup { display: inline-block; padding: 12px 30px; font: bold 20px "Trebuchet MS", Arial, sans-serif; color: #fff; text-decoration: none; border-radius: 22px; border: 1px solid #4F7E14; background: linear-gradient(#B4E352, #6EA826 50%, #5E9620 51%, #7CB82F); text-shadow: 0 -1px 0 #4F7E14; box-shadow: 0 2px 4px rgba(0,0,0,.2); cursor: pointer; }
+.small { font-size: 11px; color: #888; margin-top: 8px; }
+.cols { overflow: hidden; margin-top: 24px; }
+.col { float: left; width: 280px; margin-right: 20px; }
+.col:last-child { margin-right: 0; }
+.col h3 { font: bold 16px "Trebuchet MS", Arial, sans-serif; color: #2E5B87; margin: 0 0 4px; }
+.cloud { background: #fff; border: 1px solid #C9DCEA; border-radius: 12px; padding: 14px 18px; margin-top: 24px; line-height: 2; }
+.cloud h3 { font: bold 13px Arial, sans-serif; color: #999; margin: 0; text-transform: uppercase; letter-spacing: 1px; }
+.cloud a { color: #2E5B87; text-decoration: none; margin-right: 8px; }
+.badges { margin-top: 24px; text-align: center; font-size: 11px; }
+.badges span { display: inline-block; border: 1px solid #999; margin: 0 3px; font: bold 9px/1 Verdana, sans-serif; }
+.badges span b { display: inline-block; padding: 3px 4px; background: #666; color: #fff; }
+.badges span i { display: inline-block; padding: 3px 4px; font-style: normal; }
+.rss { background: #F78422; color: #fff; padding: 1px 5px; border-radius: 3px; font-weight: bold; font-size: 10px; }
+#foot { text-align: center; color: #8AA3B8; font-size: 11px; padding-bottom: 30px; }
+#foot a { color: #5C86AC; }
+#invite { display: none; margin-top: 10px; font-size: 12px; color: #2E5B87; }
+</style>
+<script type="text/javascript">
+function signup() {
+  var i = document.getElementById("invite");
+  i.style.display = "block";
+  i.innerHTML = "Thanks! You are <b>#48,211</b> on the waiting list. Know someone with an invite? (We have 3 left.)";
+  return false;
+}
+</script>
+</head>
+<body>
+<div id="head"><div class="in">
+  <div id="logo">agentr<div class="refl">agentr</div></div>
+  <div id="beta">beta!</div>
+  <div id="nav"><a href="notfound.html#tour">Tour</a><a href="notfound.html#blog">Blog</a><a href="notfound.html#api">API</a><a href="notfound.html#login">Log in</a></div>
+</div></div>
+<div id="wrap">
+  <div class="hero">
+    <div class="left">
+      <h1>Share your to-dos.<br /><em>Let your friends do them.</em></h1>
+      <p>Agentr is the social to-do list for the read/write web. Post a task, tag it,
+      and your network picks it up. It's like having an agent, only it's your friends,
+      and they don't get paid.</p>
+      <a class="signup" href="#" onclick="return signup()">Sign up - it's free!</a>
+      <div id="invite"></div>
+      <div class="small">Invite-only beta. No credit card. No download. No business model.</div>
+    </div>
+    <div class="shot">
+      <div class="item"><i>done!</i><b>kevin</b> needs someone to water his plants &middot; <a href="#">plants</a> <a href="#">help</a></div>
+      <div class="item"><i>2 friends on it</i><b>sarah_k</b> wants a ride to the airport friday</div>
+      <div class="item"><b>mike</b> needs someone to read 400 e-mails for him</div>
+      <div class="item"><i>nobody yet</i><b>ellen</b>: "I built a program for this in 1989."</div>
+    </div>
+  </div>
+  <div class="cols">
+    <div class="col"><h3>Tag it</h3>Organize everything with tags, not folders. Folders are so 2003.</div>
+    <div class="col"><h3>Share it</h3>Embed your to-do list on your blog, your MySpace or your Facebook profile.</div>
+    <div class="col"><h3>Mash it up</h3>Our REST API and RSS feeds let you mash Agentr up with Google Maps. Why? Why not.</div>
+  </div>
+  <div class="cloud">
+    <h3>Popular tags</h3>
+    <a href="#" style="font-size:22px">web2.0</a> <a href="#" style="font-size:13px">airport</a> <a href="#" style="font-size:26px">ajax</a>
+    <a href="#" style="font-size:12px">laundry</a> <a href="#" style="font-size:18px">social</a> <a href="#" style="font-size:14px">moving</a>
+    <a href="#" style="font-size:24px">mashup</a> <a href="#" style="font-size:11px">taxes</a> <a href="#" style="font-size:20px">folksonomy</a>
+    <a href="#" style="font-size:12px">groceries</a> <a href="#" style="font-size:17px">rss</a> <a href="#" style="font-size:15px">beta</a>
+    <a href="#" style="font-size:13px">long-tail</a> <a href="#" style="font-size:19px">synergy</a> <a href="#" style="font-size:11px">dog</a>
+  </div>
+  <div class="badges">
+    <span><b>XHTML</b><i>1.0</i></span> <span><b>CSS</b><i>valid</i></span> <span><b>RSS</b><i>feed</i></span> <span><b>Ruby on</b><i>Rails</i></span>
+    &nbsp; <span class="rss">RSS</span> &nbsp; Digg this! &middot; Add to del.icio.us
+  </div>
+</div>
+<div id="foot">&copy; 2007 Agentr, Inc. &middot; <a href="notfound.html#about">About</a> &middot; <a href="notfound.html#jobs">Jobs (we're hiring!)</a> &middot; <a href="notfound.html#privacy">Privacy</a><br />
+Agentr runs on agentron.example. We dropped the "on". It's a Web 2.0 thing.</div>
+</body>
+</html>
