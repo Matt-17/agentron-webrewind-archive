@@ -1,0 +1,106 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Agentr 2.0 - Your friends. Your errands. Your stream.</title>
+<style type="text/css">
+body { margin: 0; background: #DDEBF5; font: 13px/1.5 "Lucida Grande", "Lucida Sans Unicode", Verdana, sans-serif; color: #333; }
+#bar { background: linear-gradient(#3B5A7A, #24405E); color: #fff; }
+#bar .in { width: 900px; margin: 0 auto; height: 52px; display: flex; align-items: center; gap: 18px; }
+#bar .logo { font: bold 30px "Trebuchet MS", Arial, sans-serif; letter-spacing: -2px; }
+#bar .logo sup { font: bold 11px Arial; letter-spacing: 0; background: #FF5A00; padding: 1px 4px; border-radius: 3px; }
+#bar a { color: #CFE0F0; text-decoration: none; font-size: 12px; }
+#bar .fb { margin-left: auto; background: #3B5998; border: 1px solid #29447E; color: #fff; padding: 4px 10px; font: bold 11px "Lucida Grande", Verdana; border-radius: 3px; }
+#notice { background: #FFF6BF; border-bottom: 1px solid #E8D67A; text-align: center; font-size: 12px; padding: 6px; }
+#wrap { width: 900px; margin: 18px auto; display: flex; gap: 18px; }
+#main { flex: 1; }
+#side { width: 260px; }
+.box { background: #fff; border: 1px solid #C2D6E6; border-radius: 8px; padding: 12px 14px; margin-bottom: 14px; }
+.box h3 { margin: 0 0 8px; font: bold 13px "Lucida Grande", Verdana; color: #24405E; }
+.post { display: flex; gap: 10px; align-items: flex-start; }
+.post textarea { flex: 1; height: 44px; font: 13px "Lucida Grande", Verdana; border: 1px solid #A9C2D8; border-radius: 4px; padding: 5px; }
+.post button { font: bold 13px "Lucida Grande", Verdana; color: #fff; background: linear-gradient(#8CC63F, #5E9620); border: 1px solid #4F7E14; border-radius: 4px; padding: 8px 14px; cursor: pointer; }
+.av { width: 36px; height: 36px; border-radius: 4px; flex: none; }
+.ev { display: flex; gap: 10px; padding: 9px 0; border-bottom: 1px solid #E8F0F6; }
+.ev:last-child { border: 0; }
+.ev b { color: #24405E; }
+.ev .t { color: #999; font-size: 11px; }
+.ev .act { font-size: 11px; color: #5C86AC; }
+.tw { font-size: 12px; }
+.tw p { margin: 0 0 8px; padding-bottom: 8px; border-bottom: 1px dotted #C2D6E6; }
+.tw p:last-child { border: 0; }
+.tw i { color: #999; font-style: normal; font-size: 11px; }
+.fan { font-size: 12px; }
+.fan .faces { display: flex; gap: 4px; flex-wrap: wrap; margin: 6px 0; }
+.fan .faces span { width: 30px; height: 30px; background: #C9D7E6; }
+.iph { text-align: center; font-size: 12px; }
+.iph .dev { display: inline-block; width: 60px; height: 110px; background: #111; border-radius: 12px; border: 2px solid #999; position: relative; margin: 4px 0 8px; }
+.iph .dev::after { content: "agentr"; position: absolute; left: 5px; right: 5px; top: 16px; bottom: 18px; background: #7CB82F; color: #fff; font: bold 11px/76px Arial; }
+#foot { text-align: center; color: #7F9AB2; font-size: 11px; padding: 10px 0 30px; }
+#foot a { color: #5C86AC; }
+</style>
+<script type="text/javascript">
+function share() {
+  var t = document.getElementById("todo"), s = document.getElementById("stream");
+  if (!t.value) return false;
+  var d = document.createElement("div");
+  d.className = "ev";
+  d.innerHTML = '<span class="av" style="background:#FFB627"></span><div><b>you</b> ' +
+    t.value.replace(/</g, "&lt;") + '<br /><span class="t">just now</span> &middot; <span class="act">0 friends on it</span></div>';
+  s.insertBefore(d, s.firstChild);
+  t.value = "";
+  return false;
+}
+</script>
+</head>
+<body>
+<div id="bar"><div class="in">
+  <span class="logo">agentr<sup>2.0</sup></span>
+  <a href="#">Stream</a><a href="#">Friends</a><a href="#">Tags</a><a href="notfound.html#widgets">Widgets</a>
+  <span class="fb">f &nbsp;Connect with Facebook</span>
+</div></div>
+<div id="notice"><b>Agentr is recession-proof.</b> Our users have always worked for free. Thank you, 1.2 million members!</div>
+<div id="wrap">
+  <div id="main">
+    <div class="box">
+      <h3>What do you need done?</h3>
+      <form class="post" onsubmit="return share()">
+        <span class="av" style="background:#FFB627"></span>
+        <textarea id="todo" placeholder="e.g. Someone please return my library books"></textarea>
+        <button type="submit">Share</button>
+      </form>
+    </div>
+    <div class="box">
+      <h3>Your friends' stream</h3>
+      <div id="stream">
+        <div class="ev"><span class="av" style="background:#6EA6D8"></span><div><b>kevin</b> asked 3 friends to pick up his dry cleaning<br /><span class="t">2 minutes ago via mobile web</span> &middot; <span class="act">1 friend on it</span></div></div>
+        <div class="ev"><span class="av" style="background:#E07A9A"></span><div><b>sarah_k</b> completed <b>mike</b>'s task "help me move a couch"<br /><span class="t">14 minutes ago</span> &middot; <span class="act">+20 karma</span></div></div>
+        <div class="ev"><span class="av" style="background:#8CC63F"></span><div><b>mike</b> needs someone to explain what a credit default swap is<br /><span class="t">1 hour ago</span> &middot; <span class="act">nobody knows</span></div></div>
+        <div class="ev"><span class="av" style="background:#9B8BD0"></span><div><b>dana</b> added the <b>Agentr</b> widget to her Facebook profile<br /><span class="t">3 hours ago</span></div></div>
+        <div class="ev"><span class="av" style="background:#C9D7E6"></span><div><b>ellen</b> is still waiting for someone to read her e-mail<br /><span class="t">since 1989</span> &middot; <span class="act">0 friends on it</span></div></div>
+      </div>
+    </div>
+  </div>
+  <div id="side">
+    <div class="box tw">
+      <h3>@agentr on Twitter</h3>
+      <p>Fail whale sighting. Back in 10 minutes. We're sorry! <i>about 1 hour ago</i></p>
+      <p>We just passed 1 million to-dos. Nobody has done any of them. <i>3 days ago</i></p>
+      <p>Agentr for iPhone works in Safari! Just add it to your home screen. <i>July 11</i></p>
+    </div>
+    <div class="box fan">
+      <h3>Agentr on Facebook</h3>
+      <b>48,211</b> people are fans of Agentr
+      <div class="faces"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <a href="notfound.html#become-a-fan">Become a Fan</a>
+    </div>
+    <div class="box iph">
+      <h3>Agentr on your iPhone</h3>
+      <div class="dev"></div><br />
+      Go to <b>m.agentron.example</b> in Safari.<br />An app? Maybe. Apple says there's a store now.
+    </div>
+  </div>
+</div>
+<div id="foot">&copy; 2008 Agentr, Inc. &middot; <a href="notfound.html#blog">Blog</a> &middot; <a href="notfound.html#api">API</a> &middot; <a href="notfound.html#jobs">Jobs (hiring freeze)</a> &middot; <a href="notfound.html#privacy">Privacy</a></div>
+</body>
+</html>
