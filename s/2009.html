@@ -1,0 +1,73 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Agentr for iPhone - There's an app for that. Almost.</title>
+<style type="text/css">
+body { margin: 0; background: #111; font: 14px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif; color: #ddd; }
+#top { width: 940px; margin: 0 auto; height: 60px; display: flex; align-items: center; gap: 22px; }
+#top .logo { font: bold 28px "Helvetica Neue", Arial; letter-spacing: -2px; color: #fff; margin-right: auto; }
+#top .logo span { color: #8CC63F; }
+#top a { color: #999; text-decoration: none; font-size: 13px; }
+#hero { background: radial-gradient(ellipse at 30% 40%, #3A3F45, #111 70%); border-top: 1px solid #222; border-bottom: 1px solid #222; }
+#hero .in { width: 940px; margin: 0 auto; display: flex; align-items: center; gap: 60px; padding: 46px 0 40px; }
+.phone { flex: none; width: 190px; height: 360px; border-radius: 30px; background: linear-gradient(135deg, #444, #111 40%, #000); box-shadow: 0 0 0 3px #888, 0 20px 50px rgba(0,0,0,.8); position: relative; }
+.phone::before { content: ""; position: absolute; left: 78px; top: 22px; width: 34px; height: 5px; border-radius: 3px; background: #333; }
+.phone::after { content: ""; position: absolute; left: 80px; bottom: 14px; width: 30px; height: 30px; border-radius: 50%; border: 2px solid #333; }
+.scr { position: absolute; left: 12px; right: 12px; top: 52px; bottom: 58px; background: #F2F5F8; overflow: hidden; font-size: 9px; color: #333; }
+.scr .nav { height: 22px; background: linear-gradient(#B1BCCB, #6D84A2); color: #fff; font: bold 11px/22px Helvetica, Arial; text-align: center; text-shadow: 0 -1px 0 #4A5C76; }
+.scr .row { background: #fff; border-bottom: 1px solid #DDE3E8; padding: 6px 8px; }
+.scr .row b { color: #24405E; }
+.scr .row i { float: right; font-style: normal; color: #8CC63F; font-weight: bold; }
+h1 { margin: 0 0 10px; font: bold 46px/1.05 "Helvetica Neue", Arial; letter-spacing: -2px; color: #fff; }
+h1 span { color: #8CC63F; }
+.lead { font-size: 18px; color: #aaa; margin: 0 0 24px; max-width: 560px; }
+.store { display: inline-flex; align-items: center; gap: 10px; background: #000; border: 1px solid #666; border-radius: 9px; padding: 8px 16px; color: #fff; text-decoration: none; opacity: .5; cursor: not-allowed; }
+.store small { display: block; font-size: 10px; color: #aaa; }
+.store b { font-size: 18px; font-weight: normal; }
+.review { margin-top: 12px; font-size: 12px; color: #777; }
+#more { width: 940px; margin: 30px auto; display: flex; gap: 30px; }
+#more div { flex: 1; }
+#more h3 { color: #fff; font-size: 16px; margin: 0 0 6px; }
+#more p { margin: 0; font-size: 13px; color: #999; }
+#more .wave { border: 1px dashed #555; border-radius: 8px; padding: 10px 12px; }
+#more button { margin-top: 8px; font: bold 12px Helvetica, Arial; background: linear-gradient(#5AA0E6, #2B6FC4); color: #fff; border: 1px solid #1F5AA6; border-radius: 4px; padding: 5px 12px; cursor: pointer; }
+#foot { text-align: center; color: #555; font-size: 11px; padding: 20px 0 30px; border-top: 1px solid #222; }
+#foot a { color: #777; }
+</style>
+<script type="text/javascript">
+var left = 8;
+function wave() {
+  var b = document.getElementById("wv");
+  if (left > 0) { left--; b.innerHTML = "Requested! " + left + " invites left"; }
+  else { b.innerHTML = "Sorry, all gone. Nobody knows what Wave is for anyway."; }
+}
+</script>
+</head>
+<body>
+<div id="top"><span class="logo">agent<span>r</span></span><a href="notfound.html#web">Web</a><a href="notfound.html#iphone">iPhone</a><a href="notfound.html#twitter">Twitter</a><a href="notfound.html#blog">Blog</a></div>
+<div id="hero"><div class="in">
+  <div class="phone"><div class="scr">
+    <div class="nav">Agentr</div>
+    <div class="row"><i>on it</i><b>kevin</b> needs milk</div>
+    <div class="row"><b>sarah_k</b> lost her cat. again.</div>
+    <div class="row"><i>done</i><b>mike</b>: airport run</div>
+    <div class="row"><b>dana</b> wants a better job</div>
+    <div class="row"><b>ellen</b>: read my e-mail</div>
+  </div></div>
+  <div>
+    <h1>There's an app<br />for <span>that.</span></h1>
+    <p class="lead">Agentr for iPhone puts your friends' errands in your pocket.
+    Real-time. Push notifications. Location-aware. Shake to accept a task.</p>
+    <span class="store"><span style="width:22px;height:22px;border-radius:5px;background:linear-gradient(#B4E352,#5E9620)"></span><span><small>Coming soon to the</small><b>App Store</b></span></span>
+    <div class="review">Status: in review since August 14. We have resubmitted it 4 times.</div>
+  </div>
+</div></div>
+<div id="more">
+  <div><h3>The real-time web</h3><p>Every task is now a tweet. Every tweet is now a task. Follow <b>@agentr</b> and nothing will ever get done again.</p></div>
+  <div><h3>Now on Windows 7</h3><p>Agentr works in all modern browsers: Firefox 3.5, Safari 4, Chrome 3 and Internet Explorer 8. IE6 users, we need to talk.</p></div>
+  <div class="wave"><h3>Google Wave invites</h3><p>We have 8 invites to give away to our most active users.</p><button type="button" id="wv" onclick="wave()">Request an invite</button></div>
+</div>
+<div id="foot">&copy; 2009 Agentr, Inc. &middot; <a href="notfound.html#about">About</a> &middot; <a href="notfound.html#press">Press</a> &middot; <a href="notfound.html#privacy">Privacy</a> &middot; iPhone is a trademark of its owner.</div>
+</body>
+</html>
