@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentr Runners - Errands, delivered in 60 minutes</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.6 "Lato", "Helvetica Neue", Helvetica, Arial, sans-serif; color: #34495e; background: #fff; }
+nav { height: 70px; display: flex; align-items: center; gap: 28px; padding: 0 60px; border-bottom: 1px solid #ecf0f1; }
+nav .logo { font: 900 28px "Helvetica Neue", Arial; letter-spacing: -1.5px; color: #1abc9c; margin-right: auto; }
+nav a { color: #7f8c8d; text-decoration: none; font-size: 15px; }
+nav a.b { color: #fff; background: #1abc9c; padding: 8px 18px; border-radius: 4px; }
+.hero { position: relative; height: 470px; display: flex; align-items: center; padding: 0 60px; color: #fff; overflow: hidden;
+  background: linear-gradient(90deg, rgba(22,160,133,.92) 0 46%, rgba(22,160,133,.2) 70%), linear-gradient(160deg, #d9b38c, #8c6a4f 40%, #4a3a33); }
+.hero::after { content: "photo: smiling runner hands a paper bag to a smiling customer in a sunny loft"; position: absolute; right: 60px; bottom: 20px; font-size: 11px; opacity: .55; font-style: italic; }
+.hero h1 { font: 900 54px/1.05 "Helvetica Neue", Arial; letter-spacing: -2px; margin: 0 0 12px; max-width: 560px; }
+.hero p { font-size: 21px; margin: 0 0 28px; opacity: .92; }
+.btn { display: inline-block; font: bold 17px "Helvetica Neue", Arial; padding: 15px 30px; border-radius: 6px; text-decoration: none; cursor: pointer; border: 0; }
+.btn.p { background: #fff; color: #16a085; box-shadow: 0 4px 0 #0e6655; }
+.btn.s { color: #fff; border: 2px solid rgba(255,255,255,.7); margin-left: 12px; }
+.feat { display: flex; justify-content: center; gap: 60px; padding: 70px 60px 50px; text-align: center; }
+.feat > div { width: 260px; }
+.ic { width: 110px; height: 110px; margin: 0 auto 18px; border-radius: 50%; position: relative; overflow: hidden; display: grid; place-items: center; color: #fff; font: bold 44px Arial; }
+.ic::before { content: ""; position: absolute; left: 50%; top: 50%; width: 200%; height: 60px; background: rgba(0,0,0,.18); transform-origin: 0 0; transform: rotate(45deg) translateY(-30px); }
+.ic span { position: relative; text-shadow: none; }
+.c1 { background: #1abc9c; } .c2 { background: #e67e22; } .c3 { background: #9b59b6; }
+.feat h3 { margin: 0 0 6px; font-size: 21px; color: #2c3e50; }
+.feat p { margin: 0; color: #7f8c8d; font-size: 15px; }
+.stats { background: #2c3e50; color: #fff; display: flex; justify-content: center; gap: 90px; padding: 40px 0; text-align: center; }
+.stats b { display: block; font: 900 44px "Helvetica Neue", Arial; letter-spacing: -1px; color: #1abc9c; }
+.stats span { font-size: 14px; color: #bdc3c7; text-transform: uppercase; letter-spacing: 2px; }
+.ios { text-align: center; padding: 50px 60px; }
+.ios h2 { margin: 0 0 6px; font-size: 30px; color: #2c3e50; letter-spacing: -1px; }
+.ios p { color: #7f8c8d; margin: 0; }
+footer { text-align: center; padding: 24px; font-size: 12px; color: #95a5a6; border-top: 1px solid #ecf0f1; }
+#req { display: none; margin-top: 16px; font-size: 15px; background: rgba(0,0,0,.2); padding: 10px 14px; border-radius: 4px; max-width: 520px; }
+</style>
+</head>
+<body>
+<nav><span class="logo">agentr</span><a href="notfound.html#how-it-works">How it works</a><a href="notfound.html#become-a-runner">Become a Runner</a><a href="notfound.html#cities">Cities</a><a class="b" href="notfound.html#sign-in">Sign in</a></nav>
+<div class="hero">
+  <div>
+    <h1>Errands, delivered in 60 minutes.</h1>
+    <p>It's like Uber, but for errands.</p>
+    <a class="btn p" href="#" onclick="document.getElementById('req').style.display='block';return false">Request a Runner</a><a class="btn s" href="notfound.html#become-a-runner">Earn up to $25/hour*</a>
+    <div id="req">Finding a runner near you&hellip; Surge pricing is in effect (2.4x). It's raining.</div>
+  </div>
+</div>
+<div class="feat">
+  <div><div class="ic c1"><span>&#10003;</span></div><h3>Tap</h3><p>Tell us what you need. Groceries, dry cleaning, standing in line for the new iPhone.</p></div>
+  <div><div class="ic c2"><span>&#9889;</span></div><h3>Track</h3><p>Watch your runner move on a map in real time. Stare at the little dot. It's oddly calming.</p></div>
+  <div><div class="ic c3"><span>&#9733;</span></div><h3>Rate</h3><p>Five stars, or your runner is deactivated. That's the sharing economy.</p></div>
+</div>
+<div class="stats"><div><b>1,200</b><span>Runners</span></div><div><b>6</b><span>Cities</span></div><div><b>4.8&#9733;</b><span>Average rating</span></div><div><b>0</b><span>Profit</span></div></div>
+<div class="ios"><h2>Redesigned for iOS 7.</h2><p>Flatter. Thinner. Fewer gradients. We kept one for nostalgia.</p></div>
+<footer>&copy; 2013 Agentr, Inc. &middot; *Runners are independent contractors. Earnings not guaranteed. Neither is anything else.</footer>
+</body>
+</html>
