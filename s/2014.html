@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentr - We're building the future of getting things done.</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font: 300 17px/1.6 "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif; color: #333; }
+header { position: fixed; top: 0; left: 0; right: 0; z-index: 5; height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 40px; color: #fff; }
+header .logo { font: 800 24px "Helvetica Neue", Arial; letter-spacing: -1px; }
+.burger { width: 30px; height: 22px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; }
+.burger i { height: 3px; background: #fff; border-radius: 2px; }
+#menu { display: none; position: fixed; inset: 0; z-index: 6; background: rgba(20,24,30,.96); color: #fff; flex-direction: column; align-items: center; justify-content: center; gap: 18px; font: 300 34px "Helvetica Neue", Arial; }
+#menu a { color: #fff; text-decoration: none; }
+#menu .x { position: absolute; top: 18px; right: 40px; font-size: 30px; cursor: pointer; }
+.hero { height: 100vh; min-height: 560px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #fff; position: relative; overflow: hidden;
+  background: linear-gradient(rgba(10,20,40,.55), rgba(10,20,40,.75)), linear-gradient(120deg, #3a6186, #89253e); background-size: 100% 100%, 300% 300%; animation: pan 24s ease-in-out infinite alternate; }
+@keyframes pan { from { background-position: 0 0, 0% 50%; } to { background-position: 0 0, 100% 50%; } }
+@media (prefers-reduced-motion: reduce) { .hero { animation: none; } }
+.hero small { position: absolute; left: 40px; bottom: 24px; font-size: 11px; opacity: .5; font-style: italic; }
+.hero h1 { font: 800 58px/1.05 "Helvetica Neue", Arial; letter-spacing: -2px; margin: 0 0 16px; max-width: 820px; }
+.hero p { font-size: 22px; margin: 0 0 34px; opacity: .85; }
+.ghost { display: inline-block; color: #fff; border: 2px solid #fff; border-radius: 40px; padding: 13px 34px; font: 600 15px "Helvetica Neue", Arial; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; }
+.down { position: absolute; bottom: 30px; font-size: 26px; opacity: .8; }
+.news { background: #FFD93D; text-align: center; padding: 16px; font-weight: 600; }
+.px { height: 360px; background-attachment: fixed; background-size: cover; display: flex; align-items: center; justify-content: center; color: #fff; font: 800 40px "Helvetica Neue", Arial; letter-spacing: -1px; text-shadow: 0 2px 20px rgba(0,0,0,.4); text-align: center; padding: 0 40px; }
+.px1 { background-image: linear-gradient(rgba(0,0,0,.3), rgba(0,0,0,.3)), linear-gradient(135deg, #f7971e, #ffd200); }
+.px2 { background-image: linear-gradient(rgba(0,0,0,.3), rgba(0,0,0,.3)), linear-gradient(135deg, #00b09b, #96c93d); }
+.sec { max-width: 980px; margin: 0 auto; padding: 70px 40px; }
+.sec h2 { font: 800 36px "Helvetica Neue", Arial; letter-spacing: -1px; margin: 0 0 8px; text-align: center; }
+.sec .lead { text-align: center; color: #888; margin: 0 0 40px; }
+.jobs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.job { border: 1px solid #e5e5e5; border-radius: 6px; padding: 18px 20px; }
+.job b { display: block; font: 700 18px "Helvetica Neue", Arial; color: #222; }
+.job span { font-size: 14px; color: #888; }
+.perks { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 34px; }
+.perks span { background: #f3f3f3; border-radius: 30px; padding: 7px 16px; font-size: 14px; }
+.press { background: #f7f7f7; text-align: center; padding: 34px 20px; color: #aaa; font: 700 22px "Georgia", serif; letter-spacing: 1px; }
+.press span { margin: 0 24px; }
+footer { text-align: center; padding: 30px; font-size: 13px; color: #999; }
+</style>
+</head>
+<body>
+<header><span class="logo">agentr</span><span class="burger" onclick="document.getElementById('menu').style.display='flex'"><i></i><i></i><i></i></span></header>
+<div id="menu"><span class="x" onclick="document.getElementById('menu').style.display='none'">&times;</span><a href="#jobs" onclick="document.getElementById('menu').style.display='none'">Jobs</a><a href="notfound.html#about">About</a><a href="notfound.html#press">Press</a><a href="notfound.html#blog">Blog</a></div>
+<div class="hero">
+  <h1>We're building the future of getting things done.</h1>
+  <p>Agentr connects 40,000 runners with the people who need things done. Now in 22 cities.</p>
+  <a class="ghost" href="#jobs">Join the team</a>
+  <span class="down">&#8964;</span>
+  <small>Background video (agentr_hero_loop.mp4, 38 MB) was not archived.</small>
+</div>
+<div class="news">&#127881; Agentr raises $40M Series B to bring errands to everyone, everywhere, eventually.</div>
+<div class="px px1">Every errand tells a story.</div>
+<div class="sec" id="jobs">
+  <h2>We're hiring.</h2>
+  <p class="lead">Do you want to make a dent in the universe? Or at least in the laundry?</p>
+  <div class="jobs">
+    <div class="job"><b>Rockstar Full-Stack Ninja</b><span>Engineering &middot; Must know Node.js, Rails, Angular and Backbone, ideally at once</span></div>
+    <div class="job"><b>Growth Hacker</b><span>Marketing &middot; Hack the growth. Grow the hacks.</span></div>
+    <div class="job"><b>Head of Happiness</b><span>People &middot; Keep the kombucha tap running</span></div>
+    <div class="job"><b>Chief Evangelist</b><span>Marketing &middot; Tweet things like "excited to announce"</span></div>
+  </div>
+  <div class="perks"><span>Unlimited vacation (nobody takes it)</span><span>Ping pong table</span><span>Kombucha on tap</span><span>Standing desks</span><span>Free lunch, dinner, and breakfast so you never leave</span><span>We're a family</span></div>
+</div>
+<div class="px px2">Made with &#9829; in San Francisco.</div>
+<div class="press"><span>StartupWire</span><span>The Byte</span><span>Valley Daily</span><span>Your Mom</span></div>
+<footer>&copy; 2014 Agentr, Inc. &middot; Agentr was named one of the "Top 50 Startups to Watch" by a list of startups to watch.</footer>
+</body>
+</html>
