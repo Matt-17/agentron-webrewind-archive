@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3F51B5">
+<title>Agentr (Android app)</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #EEEEEE; font: 15px/1.5 Roboto, "Segoe UI", Arial, sans-serif; color: rgba(0,0,0,.87); }
+.bar { position: sticky; height: 56px; top: 0; z-index: 3; height: 56px; background: #3F51B5; color: #fff; display: flex; align-items: center; gap: 22px; padding: 0 16px; box-shadow: 0 2px 4px rgba(0,0,0,.25); font: 500 20px Roboto, Arial; }
+.bar .dots { margin-left: auto; font-size: 22px; }
+.wrap { max-width: 420px; margin: 0 auto; padding: 8px 8px 90px; }
+.card { background: #fff; border-radius: 2px; box-shadow: 0 1px 3px rgba(0,0,0,.2), 0 1px 1px rgba(0,0,0,.14); margin-bottom: 10px; overflow: hidden; }
+.media { height: 190px; background: linear-gradient(135deg, #5C6BC0, #283593); display: flex; align-items: center; justify-content: center; }
+.watch { width: 104px; height: 128px; border-radius: 26px; background: #111; box-shadow: 0 0 0 4px #9E9E9E, 0 10px 24px rgba(0,0,0,.5); position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; font: 500 12px Roboto, Arial; text-align: center; gap: 4px; }
+.watch::before, .watch::after { content: ""; position: absolute; left: 22px; right: 22px; height: 34px; background: #424242; z-index: -1; }
+.watch::before { top: -30px; border-radius: 8px 8px 0 0; } .watch::after { bottom: -30px; border-radius: 0 0 8px 8px; }
+.watch b { font-size: 26px; color: #8BC34A; }
+.ct { padding: 16px; }
+.ct h2 { margin: 0 0 6px; font: 400 24px Roboto, Arial; }
+.ct p { margin: 0; color: rgba(0,0,0,.6); }
+.act { padding: 8px; display: flex; gap: 6px; }
+.act a { font: 500 14px Roboto, Arial; color: #FF4081; text-transform: uppercase; text-decoration: none; padding: 8px; letter-spacing: .5px; }
+.list .it { display: flex; align-items: center; gap: 16px; padding: 12px 16px; border-bottom: 1px solid #EEE; }
+.list .it:last-child { border: 0; }
+.av { width: 40px; height: 40px; border-radius: 50%; flex: none; display: grid; place-items: center; color: #fff; font: 500 16px Roboto, Arial; }
+.list small { display: block; color: rgba(0,0,0,.54); font-size: 13px; }
+.fab { position: fixed; right: max(16px, calc(50% - 194px)); bottom: 20px; width: 56px; height: 56px; border-radius: 50%; background: #FF4081; color: #fff; display: grid; place-items: center; font-size: 28px; box-shadow: 0 6px 10px rgba(0,0,0,.3); cursor: pointer; border: 0; }
+#snack { position: fixed; left: 50%; bottom: -60px; transform: translateX(-50%); width: min(400px, 100%); background: #323232; color: #fff; padding: 14px 20px; font-size: 14px; transition: bottom .25s; }
+#snack.on { bottom: 0; }
+.stores { display: flex; gap: 8px; padding: 0 16px 16px; }
+.stores span { flex: 1; text-align: center; background: #212121; color: #fff; border-radius: 4px; padding: 8px 4px; font-size: 12px; }
+.foot { text-align: center; font-size: 12px; color: rgba(0,0,0,.4); margin-top: 16px; }
+</style>
+</head>
+<body>
+<div class="bar"><span>&#9776;</span><span>Agentr</span><span class="dots">&#8942;</span></div>
+<div class="wrap">
+  <div class="card">
+    <div class="media"><div class="watch"><b>&#10003;</b>Errand done.<br>Tap twice.</div></div>
+    <div class="ct"><h2>Agentr, now on your wrist</h2><p>Your errand is done. Your wrist taps you twice. You look at it. Your friends think you are rude. That's the future.</p></div>
+    <div class="act"><a href="notfound.html#watch">Learn more</a><a href="notfound.html#install">Install</a></div>
+  </div>
+  <div class="card list">
+    <div class="it"><span class="av" style="background:#009688">K</span><div>Kevin requested a runner<small>Dry cleaning &middot; 4 min ago</small></div></div>
+    <div class="it"><span class="av" style="background:#FF9800">S</span><div>Sarah rated her runner 5 stars<small>"Smiled at my dog" &middot; 1 h ago</small></div></div>
+    <div class="it"><span class="av" style="background:#9C27B0">E</span><div>Ellen asked: "Can it read my e-mail?"<small>Not yet &middot; since 1989</small></div></div>
+  </div>
+  <div class="card"><div class="ct"><h2>Material, everywhere</h2><p>We redesigned everything with paper, ink and shadows. Every button now floats. Some of them even do something.</p></div></div>
+  <p class="foot">&copy; 2015 Agentr, Inc. &middot; Watch not included.</p>
+</div>
+<button class="fab" type="button" onclick="var s=document.getElementById('snack');s.className='on';setTimeout(function(){s.className=''},2600)">+</button>
+<div id="snack">Errand added. Your watch will tap you. Twice.</div>
+</body>
+</html>

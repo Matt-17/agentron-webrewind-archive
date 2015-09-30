@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentr (iPhone app)</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #EFEFF4; font: 15px/1.35 "Helvetica Neue", Helvetica, Arial, sans-serif; color: #000; }
+.nav { position: sticky; top: 0; z-index: 2; height: 44px; background: rgba(248,248,248,.95); border-bottom: 1px solid #C8C7CC; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; font-size: 17px; }
+.nav b { font-weight: 600; }
+.nav span { color: #007AFF; }
+.seg { margin: 12px 14px; display: flex; border: 1px solid #007AFF; border-radius: 5px; overflow: hidden; font-size: 13px; }
+.seg span { flex: 1; text-align: center; padding: 5px; color: #007AFF; }
+.seg span.on { background: #007AFF; color: #fff; }
+.h { font-size: 13px; color: #6D6D72; text-transform: uppercase; padding: 14px 16px 6px; }
+.grp { background: #fff; border-top: 1px solid #C8C7CC; border-bottom: 1px solid #C8C7CC; }
+.row { display: flex; align-items: center; gap: 12px; padding: 10px 14px 10px 16px; position: relative; }
+.row + .row::before { content: ""; position: absolute; left: 64px; right: 0; top: 0; border-top: 1px solid #C8C7CC; }
+.av { width: 36px; height: 36px; border-radius: 50%; flex: none; display: grid; place-items: center; color: #fff; font-size: 15px; }
+.row div { flex: 1; }
+.row small { display: block; color: #8E8E93; font-size: 13px; }
+.row i { color: #C7C7CC; font-style: normal; font-size: 18px; }
+.ok { color: #4CD964 !important; font-weight: 600; font-size: 13px !important; }
+.tab { position: fixed; left: 0; right: 0; bottom: 0; height: 49px; background: rgba(248,248,248,.96); border-top: 1px solid #C8C7CC; display: flex; justify-content: space-around; align-items: center; font-size: 10px; color: #929292; text-align: center; }
+.tab span b { display: block; font-size: 20px; font-weight: normal; line-height: 24px; }
+.tab .on { color: #007AFF; }
+.pad { height: 60px; }
+</style>
+</head>
+<body>
+<div class="nav"><span>Edit</span><b>Agentr</b><span>+</span></div>
+<div class="seg"><span class="on">Stream</span><span>Nearby</span><span>Mine</span></div>
+<div class="h">Today</div>
+<div class="grp">
+  <div class="row"><span class="av" style="background:#5AC8FA">K</span><div>Kevin needs his dry cleaning<small>Runner on the way &middot; 4 min</small></div><i>&rsaquo;</i></div>
+  <div class="row"><span class="av" style="background:#FF9500">S</span><div>Sarah: groceries for the weekend<small>Delivered &middot; 5 stars</small></div><i>&rsaquo;</i></div>
+  <div class="row"><span class="av" style="background:#FF2D55">M</span><div>Mike: wait in line for a new phone<small>Line length: 4 blocks</small></div><i>&rsaquo;</i></div>
+  <div class="row"><span class="av" style="background:#8E8E93">E</span><div>Ellen: read my e-mail<small>No runner accepted &middot; since 1989</small></div><i>&rsaquo;</i></div>
+</div>
+<div class="h">Apple Watch</div>
+<div class="grp">
+  <div class="row"><span class="av" style="background:#000">&#8986;</span><div>Agentr for Apple Watch<small>Your wrist taps you when it's done</small></div><i class="ok">Installed</i></div>
+</div>
+<div class="pad"></div>
+<div class="tab"><span class="on"><b>&#9776;</b>Stream</span><span><b>&#9906;</b>Map</span><span><b>&#9733;</b>Favorites</span><span><b>&#9786;</b>Me</span></div>
+</body>
+</html>
