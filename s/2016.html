@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meet Agentr, your errand bot 🤖</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.55 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color: #1d2129; background: #fff; }
+nav { display: flex; align-items: center; gap: 26px; padding: 22px 60px; }
+nav .logo { font: 800 26px "Segoe UI", Arial; letter-spacing: -1px; color: #0084FF; margin-right: auto; }
+nav a { color: #4b4f56; text-decoration: none; font-size: 15px; }
+.main { display: flex; align-items: center; justify-content: center; gap: 80px; padding: 30px 60px 50px; }
+.copy { max-width: 470px; }
+.copy small { color: #0084FF; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; font-size: 13px; }
+h1 { font: 800 50px/1.08 "Segoe UI", Arial; letter-spacing: -1.5px; margin: 8px 0 16px; }
+.copy p { color: #4b4f56; font-size: 19px; margin: 0 0 26px; }
+.msgr { display: inline-flex; align-items: center; gap: 10px; background: #0084FF; color: #fff; text-decoration: none; font-weight: 700; padding: 14px 26px; border-radius: 30px; box-shadow: 0 6px 16px rgba(0,132,255,.35); }
+.msgr i { width: 22px; height: 22px; border-radius: 50%; background: #fff; position: relative; }
+.msgr i::after { content: "⚡"; position: absolute; inset: 0; color: #0084FF; font-size: 13px; text-align: center; line-height: 22px; font-style: normal; }
+.note { margin-top: 14px; font-size: 13px; color: #90949c; }
+.chat { width: 340px; border-radius: 18px; box-shadow: 0 16px 50px rgba(0,0,0,.16); overflow: hidden; border: 1px solid #e5e5e5; }
+.ch { background: #f6f7f9; border-bottom: 1px solid #e5e5e5; padding: 12px 16px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+.ch span { width: 32px; height: 32px; border-radius: 50%; background: #0084FF; color: #fff; display: grid; place-items: center; font-size: 17px; }
+.ch small { display: block; font-weight: 400; color: #90949c; font-size: 12px; }
+.cb { padding: 14px; display: flex; flex-direction: column; gap: 6px; min-height: 330px; background: #fff; }
+.b { max-width: 78%; padding: 8px 12px; border-radius: 18px; font-size: 14px; line-height: 1.35; }
+.bot { background: #f1f0f0; align-self: flex-start; }
+.me { background: #0084FF; color: #fff; align-self: flex-end; }
+.qr { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+.qr span { border: 1px solid #0084FF; color: #0084FF; border-radius: 16px; padding: 4px 11px; font-size: 13px; cursor: pointer; }
+.typing { align-self: flex-start; background: #f1f0f0; border-radius: 18px; padding: 10px 14px; display: flex; gap: 4px; }
+.typing i { width: 7px; height: 7px; border-radius: 50%; background: #90949c; animation: t 1.2s infinite; }
+.typing i:nth-child(2) { animation-delay: .2s; } .typing i:nth-child(3) { animation-delay: .4s; }
+@keyframes t { 50% { opacity: .3; } }
+@media (prefers-reduced-motion: reduce) { .typing i { animation: none; } }
+.strip { background: #f6f7f9; display: flex; justify-content: center; gap: 70px; padding: 30px; text-align: center; font-size: 14px; color: #4b4f56; }
+.strip b { display: block; font-size: 30px; color: #1d2129; }
+footer { text-align: center; font-size: 12px; color: #90949c; padding: 22px; }
+</style>
+</head>
+<body>
+<nav><span class="logo">agentr</span><a href="notfound.html#how">How it works</a><a href="notfound.html#developers">Bots for Business</a><a href="notfound.html#blog">Medium</a></nav>
+<div class="main">
+  <div class="copy">
+    <small>Apps are dead. Long live conversations.</small>
+    <h1>Just chat with Agentr. 🤖</h1>
+    <p>No more apps. Agentr now lives inside Facebook Messenger. Tell our AI what you need and it gets done. Powered by artificial intelligence and 400 people in a call center.</p>
+    <a class="msgr" href="notfound.html#messenger"><i></i>Send to Messenger</a>
+    <p class="note">Also on Slack, Kik, Telegram, Skype and Allo. Our iPhone app has been retired. You're welcome.</p>
+  </div>
+  <div class="chat">
+    <div class="ch"><span>🤖</span><div>Agentr Bot<small>Typically replies instantly</small></div></div>
+    <div class="cb">
+      <div class="b bot">Hi Ellen! 👋 I'm Agentr, your personal AI assistant. What can I do for you today?</div>
+      <div class="qr"><span>🛒 Groceries</span><span>👔 Dry cleaning</span><span>🍕 Order pizza</span></div>
+      <div class="b me">Can you read my e-mail?</div>
+      <div class="b bot">Sorry, I didn't get that. 🤔 Did you mean:</div>
+      <div class="qr"><span>🍕 Order pizza</span></div>
+      <div class="b me">no</div>
+      <div class="b bot">Great! 🍕 Your pizza is on the way.</div>
+      <div class="typing"><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</div>
+<div class="strip"><div><b>2.1M</b>conversations</div><div><b>94%</b>understood*</div><div><b>11,000</b>pizzas nobody ordered</div></div>
+<footer>&copy; 2016 Agentr, Inc. &middot; *Of messages that said "pizza". &middot; Agentr is not affiliated with Facebook. Facebook is affiliated with everything.</footer>
+</body>
+</html>
