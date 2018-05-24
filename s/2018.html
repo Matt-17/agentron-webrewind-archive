@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agentr - We've updated our Privacy Policy</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.5 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color: #222; background: #fff; }
+.top { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 1px solid #eee; }
+.top b { font: 800 22px -apple-system, "Segoe UI", Arial; letter-spacing: -1px; color: #ff5a5f; }
+.page { padding: 20px 18px; filter: blur(2px); opacity: .5; }
+.page h1 { font-size: 28px; line-height: 1.15; margin: 0 0 10px; }
+.page .img { height: 150px; border-radius: 10px; background: linear-gradient(135deg, #ffb199, #ff5a5f); margin: 14px 0; }
+.wall { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: flex; align-items: flex-end; }
+.box { background: #fff; width: 100%; max-height: 92%; overflow: auto; border-radius: 14px 14px 0 0; padding: 20px 18px 18px; box-shadow: 0 -6px 30px rgba(0,0,0,.25); }
+.box h2 { margin: 0 0 8px; font-size: 20px; }
+.box p { margin: 0 0 12px; font-size: 13px; color: #555; }
+.box a { color: #ff5a5f; }
+.part { font-size: 12px; color: #777; border: 1px solid #eee; border-radius: 8px; padding: 8px 10px; margin-bottom: 14px; max-height: 92px; overflow: hidden; position: relative; }
+.part::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 30px; background: linear-gradient(transparent, #fff); }
+.acc { display: block; width: 100%; border: 0; background: #ff5a5f; color: #fff; font: 700 16px -apple-system, "Segoe UI", Arial; padding: 14px; border-radius: 8px; cursor: pointer; }
+.more { display: block; text-align: center; margin-top: 12px; font-size: 11px; color: #bbb !important; text-decoration: none; }
+#pane { display: none; }
+#pane.on { display: block; }
+.tg { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #f0f0f0; font-size: 13px; }
+.sw { width: 40px; height: 24px; border-radius: 12px; background: #4cd964; position: relative; flex: none; }
+.sw::after { content: ""; position: absolute; right: 2px; top: 2px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.3); }
+.sw.lock { opacity: .5; }
+</style>
+</head>
+<body>
+<div class="top"><b>agentr</b><span>☰</span></div>
+<div class="page">
+  <h1>Errands, now with 100% more trust.</h1>
+  <p>An important message about a security incident, our commitment to your privacy, and the word "blockchain".</p>
+  <div class="img"></div>
+  <p>Agentr is back to what we do best: errands. And data.</p>
+</div>
+<div class="wall">
+  <div class="box">
+    <h2>We've updated our Privacy Policy</h2>
+    <p>Your trust is our top priority. That's why, following a recent security incident in which an unauthorized party may have accessed some of your name, address, phone number, payment details and errand history, we have updated our <a href="notfound.html#privacy">Privacy Policy</a> and <a href="notfound.html#terms">Terms of Service</a>.</p>
+    <p>Eligible users can enroll in 12 months of free credit monitoring. Section 14 now includes a binding arbitration clause and a class action waiver. By continuing to use Agentr, you agree to all of it.</p>
+    <div class="part">We may share your information with our trusted partners: AdTechCloud, Audience Pyramid, BidBidBid, ClickHarbor, DataFarm Inc., Ellen's E-Mail Reader (pending), FingerPrinting Solutions, Lookalike Systems, Retarget Rocket, ShadowProfile.ai, Tyler, and 731 others</div>
+    <button class="acc" type="button" onclick="this.textContent='Thanks! ❤️ Your data is in good hands. Many hands.'">I agree</button>
+    <a class="more" href="#" onclick="document.getElementById('pane').className='on';this.style.display='none';return false">read the 46-page Terms of Service</a>
+    <div id="pane">
+      <p style="margin-top:10px">1. Acceptance of Terms. By breathing near a device running Agentr, you accept these Terms. 2. Changes. We may change these Terms at any time without notice. 3. Your Data. Your data is yours. We just keep it, use it and share it. (continued on pages 2-46)</p>
+      <div class="tg">Opt out of data sharing (California residents only) <span class="sw lock"></span></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
