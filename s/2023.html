@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentrGPT ✨ Your errands, now with AI</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.6 "Inter", -apple-system, "Segoe UI", Arial, sans-serif; color: #ececf1; background: #202123; }
+nav { display: flex; align-items: center; gap: 22px; padding: 16px 40px; border-bottom: 1px solid #2f3033; font-size: 14px; }
+nav .logo { font-weight: 800; font-size: 19px; margin-right: auto; }
+nav .logo span { background: linear-gradient(90deg, #a78bfa, #f472b6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+nav a { color: #acacbe; text-decoration: none; }
+.hero { text-align: center; padding: 50px 40px 24px; }
+.pill { display: inline-block; font-size: 12px; border: 1px solid #444654; border-radius: 20px; padding: 4px 12px; color: #c5c5d2; }
+h1 { font: 800 50px/1.08 "Inter", -apple-system, "Segoe UI", Arial; letter-spacing: -2px; margin: 14px 0 12px; }
+.hero p { color: #acacbe; max-width: 620px; margin: 0 auto; font-size: 17px; }
+.chat { max-width: 720px; margin: 30px auto 0; background: #343541; border-radius: 12px; overflow: hidden; }
+.m { display: flex; gap: 14px; padding: 16px 20px; }
+.m.ai { background: #444654; }
+.m i { width: 28px; height: 28px; flex: none; border-radius: 4px; background: #5436da; display: grid; place-items: center; font-style: normal; font-size: 14px; }
+.m.ai i { background: linear-gradient(135deg, #a78bfa, #f472b6); }
+.in { display: flex; gap: 10px; padding: 14px 20px; background: #40414f; }
+.in input { flex: 1; background: none; border: 0; color: #fff; font: inherit; outline: none; }
+.in button { background: #a78bfa; border: 0; color: #fff; border-radius: 6px; padding: 6px 14px; font: 600 14px "Inter", Arial; cursor: pointer; }
+.wait { text-align: center; color: #8e8ea0; font-size: 13px; padding: 26px; }
+.wait b { color: #fff; }
+footer { text-align: center; font-size: 11px; color: #6e6e80; padding: 0 40px 28px; }
+</style>
+</head>
+<body>
+<nav><span class="logo">Agentr<span>GPT</span> ✨</span><a href="notfound.html#prompts">Prompt library</a><a href="notfound.html#pricing">Pricing</a><a href="notfound.html#waitlist">Join waitlist</a></nav>
+<div class="hero">
+  <span class="pill">✨ We're back. Now with AI. Powered by GPT-4.</span>
+  <h1>Your errands.<br>Now with AI.</h1>
+  <p>AgentrGPT is your AI-powered errand copilot. Describe your errand in plain English and our large language model will write a detailed, step-by-step plan for doing it yourself.</p>
+</div>
+<div class="chat">
+  <div class="m"><i>E</i><div>Can you read my e-mail?</div></div>
+  <div class="m ai"><i>✨</i><div>As an AI language model, I can't access your inbox. But here are 7 tips for managing your e-mail more effectively:<br>1. Set aside dedicated time to read your e-mail.<br>2. Read your e-mail. &hellip;</div></div>
+  <div class="m"><i>E</i><div>I asked for this in 1989.</div></div>
+  <div class="m ai"><i>✨</i><div>Great question! In 1989, the World Wide Web had not yet been invented. Is there anything else I can help you with today? 😊</div></div>
+  <form class="in" onsubmit="this.querySelector('input').value='';this.querySelector('input').placeholder='You have reached your limit of 3 messages. Upgrade to AgentrGPT Plus for $20/month.';return false"><input placeholder="Send a message…" aria-label="Message"><button>➤</button></form>
+</div>
+<p class="wait">Join <b>211,048</b> people on the waitlist for AgentrGPT Plus. Our runners are now prompt engineers.</p>
+<footer>&copy; 2023 Agentr AI, Inc. &middot; AgentrGPT may produce inaccurate information about people, places, facts or errands. AgentrGPT is a thin wrapper and we are proud of it.</footer>
+</body>
+</html>
