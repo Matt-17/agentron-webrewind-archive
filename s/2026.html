@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentron — AI agents for your team</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;800&display=swap">
+<style>
+:root{--ink:#0d0f12;--mute:#5d6672;--line:#e4e7eb;--amber:#ffb627;--bg:#fbfbfa}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Inter Tight",system-ui,sans-serif}
+nav{display:flex;align-items:center;justify-content:space-between;padding:20px max(5vw,20px);border-bottom:1px solid var(--line)}
+.logo{font-weight:800;letter-spacing:-.02em;font-size:20px}.logo span{color:var(--amber)}
+nav a{color:var(--mute);text-decoration:none;margin-left:22px;font-size:15px}
+.hero{padding:clamp(48px,9vw,110px) max(5vw,20px) 40px;max-width:1100px;margin:0 auto}
+.pill{display:inline-block;font-size:13px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--mute);background:#fff}
+h1{font-size:clamp(40px,7vw,76px);line-height:1.02;letter-spacing:-.035em;margin:18px 0 16px;font-weight:800;text-wrap:balance}
+h1 em{font-style:normal;color:var(--mute)}
+.sub{font-size:clamp(17px,2vw,20px);color:var(--mute);max-width:620px;margin:0 0 28px}
+form{display:flex;gap:10px;flex-wrap:wrap;max-width:520px}
+input{flex:1 1 240px;font:16px inherit;font-family:inherit;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#fff;min-height:48px}
+button{font:600 16px "Inter Tight",system-ui,sans-serif;padding:14px 22px;border:0;border-radius:12px;background:var(--ink);color:#fff;min-height:48px;cursor:pointer}
+input:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+#res{font-size:14px;color:var(--mute);margin-top:10px;min-height:1.5em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;max-width:1100px;margin:30px auto 0;padding:0 max(5vw,20px)}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
+.card b{display:block;font-size:18px;margin-bottom:6px}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.then{font-size:12px;color:#9aa3ad;margin-top:10px;font-family:ui-monospace,monospace}
+footer{max-width:1100px;margin:60px auto 0;padding:28px max(5vw,20px) 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+<!-- Hidden capture. Unlocked with the Konami code. Same company, same promise, modern stack. -->
+<nav><div class="logo">agentron<span>.</span></div><div><a href="notfound.html#product">Product</a><a href="notfound.html#pricing">Pricing</a><a href="notfound.html#docs">Docs</a></div></nav>
+<section class="hero">
+  <span class="pill">Back after 23 years</span>
+  <h1>Your AI coworker. <em>Now with 128&nbsp;GB of RAM.</em></h1>
+  <p class="sub">Agents that read your inbox, file your reports and argue with your tools, so you don't have to. We promised this in 1989. It took the rest of the world a while to catch up.</p>
+  <form id="f"><input type="email" id="e" placeholder="you@company.com" aria-label="Work e-mail" required><button>Join the waitlist</button></form>
+  <div id="res"></div>
+</section>
+<div class="grid">
+  <div class="card"><b>Autonomous agents</b><p>Plan, act and retry until the job is done.</p><div class="then">1997: until your modem disconnects</div></div>
+  <div class="card"><b>Retrieval that works</b><p>Grounded answers from your own documents.</p><div class="then">1997: AltaVista and a lot of hope</div></div>
+  <div class="card"><b>Real-time streaming</b><p>Tokens appear as fast as you can read them.</p><div class="then">1997: setTimeout, 22 ms per character</div></div>
+  <div class="card"><b>Enterprise security</b><p>SSO, audit logs and data that stays yours.</p><div class="then">1997: a password-protected .ZIP</div></div>
+</div>
+<footer>Agentron. Est. 1989 on a dial-up BBS. Bankrupt 2003. Back in 2026, because some ideas are just early.</footer>
+<script>
+{
+  const f = document.getElementById("f"), res = document.getElementById("res");
+  f.addEventListener("submit", e => {
+    e.preventDefault();
+    res.textContent = `You're #${(48213 + Math.floor(Math.random() * 900)).toLocaleString()} on the waitlist. Same as 1997, honestly.`;
+  });
+}
+</script>
+</body>
+</html>
