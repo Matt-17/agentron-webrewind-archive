@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AGENTRON, archived</title>
+<style>
+/*
+VOICE    an archivist's instrument: quiet, exact, out of the way of the exhibit
+IDEA     the classic web-archive capture toolbar sitting on top of a dead company's homepage;
+         "Back then" puts each capture on the computer, system and browser of its year
+PICTURE  the archived page itself, or the page inside its era's monitor, under a monthly capture sparkline
+COLOUR   white toolbar, black sparkline, one red capture marker, link blue, dark date cell
+TYPE     plain Arial, small, like every archive toolbar since 2001
+*/
+:root{color-scheme:light;--blue:#0645ad;--red:#d40000;--line:#c9c9c9}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:#ececec;font:11px/1.3 Arial,Helvetica,sans-serif;color:#222;overflow:hidden}
+button{font:inherit;color:inherit}
+
+/* ---------- archive toolbar ---------- */
+.wb{flex:none;position:relative;z-index:2;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:0 14px;background:#fff;border-bottom:1px solid #a8a8a8;box-shadow:0 1px 4px rgba(0,0,0,.18);padding:6px 10px 5px}
+.wb[hidden]{display:none}
+.logo{display:flex;flex-direction:column;justify-content:center;padding-right:14px;border-right:1px solid #e2e2e2;cursor:default;user-select:none;-webkit-user-select:none}
+.logo small{font-size:9px;letter-spacing:.2em;color:#777;white-space:nowrap}
+.logo span{font:bold 27px/1 "Arial Narrow",Arial,sans-serif;letter-spacing:-.04em;color:#1a1a1a;white-space:nowrap}
+.logo b{color:#b4140c;font-style:italic;padding-right:2px}
+
+.mid{display:grid;grid-template-columns:150px minmax(0,1fr);grid-template-rows:auto 1fr;gap:4px 10px}
+.urlrow{grid-column:1/-1;display:flex;gap:4px;margin:0}
+.urlrow input{flex:1;font:13px Arial,Helvetica,sans-serif;padding:3px 6px;border:1px solid #9a9a9a;border-radius:2px;color:#222;background:#fff}
+.urlrow input:focus{outline:2px solid #7aa7e0;outline-offset:-1px}
+.go{font:bold 12px Arial,Helvetica,sans-serif;padding:0 13px;border:1px solid #9a9a9a;border-radius:2px;background:linear-gradient(#fdfdfd,#dcdcdc);cursor:pointer}
+.go:hover{background:linear-gradient(#fff,#e8e8e8)}
+.caps{display:flex;flex-direction:column;justify-content:center;gap:2px;white-space:nowrap}
+.caps .n{color:var(--blue);font-weight:bold;font-size:12px}
+.caps .range{color:#555;overflow:hidden;text-overflow:ellipsis}
+.pre-tag{align-self:flex-start;margin-top:1px;font-size:10px;font-weight:bold;color:#5a4a00;background:#fff1a8;border:1px solid #e3cf5c;border-radius:2px;padding:0 4px}
+
+.spark{display:grid;grid-template-columns:repeat(17,minmax(0,1fr));border-left:1px solid #ddd;min-height:38px}
+.yr{all:unset;min-width:0;position:relative;display:grid;grid-template-rows:auto 1fr;border-right:1px solid #eee;cursor:pointer}
+.yr .l{font-size:9px;line-height:11px;color:#888;text-align:center}
+.yr .bars{display:flex;align-items:flex-end;justify-content:space-around;gap:1px;padding:0 2px 1px}
+.yr .bars i{flex:1;max-width:2px;background:#111}
+.yr.pre .bars i{background:#8b8b8b}
+.yr:hover{background:#eef4fc}
+.yr:focus-visible{outline:2px solid #7aa7e0;outline-offset:-2px}
+.yr.on{background:#fff6b0}
+.yr.on .l{color:#000;font-weight:bold}
+.yr .l .hid{visibility:hidden}
+.yr.on .l .hid,.yr:hover .l .hid{visibility:visible}
+.dense .yr .bars{gap:0;padding:0 1px 1px}
+.dense .yr .bars i{max-width:1px}
+.yr .mark{position:absolute;top:11px;bottom:0;width:2px;margin-left:-1px;background:var(--red)}
+
+.pick{display:grid;grid-template-columns:repeat(3,46px);grid-template-rows:auto 1fr auto;text-align:center;align-self:center}
+.pick>*{display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:bold;letter-spacing:.04em;padding:2px 0}
+.pick button{all:unset;display:flex;align-items:center;justify-content:center;color:#888;cursor:pointer;font-size:11px;font-weight:bold}
+.pick button:hover:not(:disabled){color:var(--blue);text-decoration:underline}
+.pick button:focus-visible{outline:2px solid #7aa7e0}
+.pick button:disabled{color:#d4d4d4;cursor:default}
+.pick .arr{font-size:13px;text-decoration:none!important}
+.pick .c{background:#2b2b2b;color:#fff}
+.pick #cm{border-radius:3px 3px 0 0}
+.pick #cy{border-radius:0 0 3px 3px}
+.pick #cd{font:bold 24px/1 Arial,Helvetica,sans-serif;padding:1px 0}
+
+.tools{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;gap:6px}
+.toprow{display:flex;align-items:center;gap:8px}
+.modelab{font-size:9px;letter-spacing:.2em;color:#777;white-space:nowrap}
+.mode{display:flex;border:1px solid #9a9a9a;border-radius:3px;overflow:hidden}
+.mode button{border:0;padding:3px 8px;background:linear-gradient(#fdfdfd,#e2e2e2);cursor:pointer;font-size:11px;white-space:nowrap;color:#333}
+.mode button+button{border-left:1px solid #9a9a9a}
+.mode button[aria-pressed="true"]{background:#2b2b2b;color:#fff;font-weight:bold;cursor:default}
+.mode button:focus-visible{outline:2px solid #7aa7e0;outline-offset:-2px}
+.icons{display:flex;gap:4px}
+.icons button{width:20px;height:20px;border:1px solid #bbb;border-radius:2px;background:#f6f6f6;color:#555;cursor:pointer;font-size:12px;line-height:1}
+.icons button:hover{background:#e9e9e9;color:#000}
+.aboutbtn{border:0;background:none;padding:0;color:var(--blue);cursor:pointer;white-space:nowrap;font-size:11px}
+.aboutbtn:hover{text-decoration:underline}
+.about{position:absolute;right:10px;top:calc(100% + 1px);width:360px;max-width:calc(100vw - 20px);background:#fff;border:1px solid #a8a8a8;box-shadow:0 3px 10px rgba(0,0,0,.2);padding:10px 12px 12px;font-size:12px;line-height:1.45}
+.about h3{margin:8px 0 2px;font-size:10px;letter-spacing:.12em;color:#777}
+.about h3:first-child{margin-top:0}
+.about p{margin:0}
+.about .fic{margin-top:4px;font-size:11px;color:#777}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.chips span{font-size:11px;border:1px solid #d5d5d5;background:#f6f6f6;border-radius:2px;padding:1px 6px;color:#333}
+.reopen{position:fixed;top:0;right:12px;z-index:3;border:1px solid #a8a8a8;border-top:0;border-radius:0 0 3px 3px;background:#fff;padding:3px 9px;font-size:11px;color:var(--blue);cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+
+/* ---------- stage ---------- */
+.stage{flex:1;position:relative;overflow:hidden;background:#ececec}
+.view{position:relative;flex:1;overflow:hidden}
+.view iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;color-scheme:light;background:#fff}
+.load{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);font-size:12px;color:#fff;background:rgba(0,0,0,.72);border-radius:3px;padding:7px 14px;pointer-events:none;opacity:0;transition:opacity .2s;z-index:5}
+.load.show{opacity:1}
+
+/* Today: the device collapses to the plain stage */
+.now .rig,.now .dev{position:absolute;inset:0}
+.now .dev.extra{display:none}
+.now .bezel,.now .screen,.now .win{position:absolute;inset:0;display:flex;flex-direction:column}
+.now .wtop,.now .wbot,.now .task,.now .deskx,.now .glass,.now .plate,.now .stand{display:none}
+
+/* ---------- Back then: the desk and the devices ---------- */
+.then .stage{background:radial-gradient(ellipse at 50% 25%,#555b63,#25282c 75%)}
+.then .rig{position:absolute;left:0;top:0;transform-origin:0 0;display:flex;align-items:flex-end;gap:70px}
+.then .dev{position:relative;flex:none;--b1:#ebe5d3;--b2:#d2c9b0;--b3:#b8ae94;--lab:#8d846e}
+.then .bezel{position:relative;padding:40px 44px 60px;border-radius:22px;background:linear-gradient(165deg,var(--b1),var(--b2));box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -4px 8px rgba(0,0,0,.16),0 22px 46px rgba(0,0,0,.5)}
+.then .screen{position:relative;display:flex;flex-direction:column;overflow:hidden;border-radius:12px/10px;background:#000;box-shadow:0 0 0 11px #161616,0 0 0 13px rgba(0,0,0,.25)}
+.then .win{position:relative;flex:1;display:flex;flex-direction:column;min-height:0}
+.then .glass{position:absolute;inset:0;pointer-events:none;border-radius:inherit;z-index:4;box-shadow:inset 0 0 50px rgba(0,0,0,.35);background:repeating-linear-gradient(0deg,rgba(0,0,0,.07) 0 1px,transparent 1px 3px),radial-gradient(ellipse at 28% 18%,rgba(255,255,255,.10),transparent 55%)}
+.then .plate{position:absolute;left:44px;right:44px;bottom:18px;height:22px;display:flex;align-items:center;justify-content:space-between;font:bold 11px Arial,sans-serif;letter-spacing:.24em;color:var(--lab)}
+.then .plate .inv{display:flex;flex-direction:column;align-items:center;gap:1px;padding:2px 6px;background:#f3efe2;border:1px solid #b9b2a0;border-radius:2px;color:#222;font:6px/1.1 Arial,sans-serif;letter-spacing:.04em;transform:rotate(-1.5deg);box-shadow:0 1px 1px rgba(0,0,0,.35)}
+.then .plate .inv b{font-weight:bold}
+.then .plate .inv i{width:70px;height:7px;background:repeating-linear-gradient(90deg,#222 0 1px,transparent 1px 2px,#222 2px 4px,transparent 4px 5px,#222 5px 6px,transparent 6px 8px)}
+.then .plate .led{display:flex;gap:10px;align-items:center}
+.then .plate .led::before{content:"";width:22px;height:9px;border-radius:2px;background:linear-gradient(var(--b2),var(--b3));box-shadow:inset 0 1px 1px rgba(0,0,0,.3)}
+.then .plate .led::after{content:"";width:7px;height:7px;border-radius:50%;background:#45e04a;box-shadow:0 0 6px #45e04a}
+.then .stand{display:flex;flex-direction:column;align-items:center}
+.then .stand::before{content:"";width:30%;height:30px;background:linear-gradient(var(--b2),var(--b3));clip-path:polygon(14% 0,86% 0,100% 100%,0 100%)}
+.then .stand::after{content:"";width:56%;height:16px;border-radius:6px 6px 10px 10px;background:linear-gradient(var(--b1),var(--b3));box-shadow:0 10px 18px rgba(0,0,0,.45)}
+.d-pc2{--b1:#ecebe6!important;--b2:#d4d2c9!important;--b3:#b3b0a5!important;--lab:#8e8b80!important}
+.then .d-pc2 .bezel{padding:42px 48px 62px}
+.d-vt{--b1:#e2dccb!important;--b2:#c9c1a9!important;--b3:#a99f86!important}
+.then .d-vt .bezel{padding:52px 60px 74px;border-radius:30px}
+.then .d-vt .screen{border-radius:34px/28px}
+.d-next{--b1:#3b3b3c!important;--b2:#1f1f20!important;--b3:#121213!important;--lab:#6a6a6a!important}
+.then .d-next .bezel{padding:40px 44px 66px;border-radius:18px;box-shadow:inset 0 2px 0 rgba(255,255,255,.14),inset 0 -5px 10px rgba(0,0,0,.5),0 22px 46px rgba(0,0,0,.55)}
+.then .d-next .screen{border-radius:16px/13px;box-shadow:0 0 0 10px #070707,0 0 0 12px rgba(255,255,255,.07)}
+.then .d-next .glass{box-shadow:inset 0 0 60px rgba(0,0,0,.45),inset 0 0 8px rgba(0,0,0,.6);background:repeating-linear-gradient(0deg,rgba(0,0,0,.05) 0 1px,transparent 1px 3px),radial-gradient(ellipse at 26% 14%,rgba(255,255,255,.13),transparent 50%)}
+
+/* ---------- operating systems and browsers ---------- */
+.screen .deskx{position:absolute;inset:0;pointer-events:none}
+.os-term .view{background:transparent}
+.os-term .win{padding:10px 8px}
+.telix{flex:none;display:flex;gap:0;font:15px/22px "Courier New",monospace;background:#0000aa;color:#55ffff;white-space:pre;overflow:hidden}
+.telix b{font-weight:normal;color:#fff}
+
+.gl{display:inline-block;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#bfe6ff,#2b6fd0 55%,#0b2c66);flex:none}
+
+/* NeXTSTEP, 1991 */
+.os-next{background:#555!important}
+.os-next .win{position:absolute;left:176px;top:26px;right:100px;bottom:34px;border:1px solid #000;box-shadow:3px 3px 0 rgba(0,0,0,.45)}
+.os-next .view{background:#fff}
+.nxt{flex:none;position:relative;height:22px;background:#000;color:#fff;font:bold 13px Helvetica,Arial,sans-serif;display:flex;align-items:center;justify-content:center}
+.nxt i{position:absolute;top:3px;width:15px;height:15px;background:#aaa;border:1px solid;border-color:#fff #333 #333 #fff;font:bold 11px/13px Helvetica,Arial;color:#000;text-align:center;font-style:normal}
+.nxt i:first-child{left:4px}.nxt i:last-child{right:4px}
+.nxr{flex:none;height:9px;display:grid;grid-template-columns:24px 1fr 24px;background:#aaa;border-top:1px solid #000}
+.nxr span{border-left:1px solid #555;border-right:1px solid #fff}
+.nxm{position:absolute;left:14px;top:14px;width:148px;background:#aaa;border:1px solid #000;font:13px Helvetica,Arial,sans-serif;color:#000}
+.nxm div{display:flex;justify-content:space-between;padding:2px 7px;border-top:1px solid #fff;border-bottom:1px solid #555}
+.nxm .h{background:#000;color:#fff;font-weight:bold;border:0}
+.nxm b{font-weight:normal}
+.nxm i{font-style:normal;color:#333}
+.nxd{position:absolute;right:12px;top:12px;display:grid;gap:4px}
+.nxd span{width:68px;height:68px;background:#aaa;border:1px solid;border-color:#fff #222 #222 #fff;display:grid;place-items:center}
+.nxd span:first-child::before{content:"";width:30px;height:30px;background:#111;transform:rotate(-24deg) skew(8deg,8deg);box-shadow:3px 3px 0 #444}
+.nxd span:nth-child(2)::before{content:"";width:30px;height:38px;background:#fff;border:1px solid #000;box-shadow:4px -4px 0 -1px #fff,4px -4px 0 0 #000}
+.nxd span:nth-child(3)::before{content:"WWW";font:bold 13px Helvetica,Arial;letter-spacing:-.04em}
+
+/* Windows 3.1 */
+.os-w31{background:#008080!important;font:bold 12px Arial,sans-serif;color:#000}
+.os-w31 .win{background:#c0c0c0}
+.t31{flex:none;display:flex;height:21px;background:#000080;color:#fff;border-bottom:1px solid #000}
+.t31 .ctl{width:21px;background:#c0c0c0;display:grid;place-items:center;border-right:1px solid #000}
+.t31 .ctl::before{content:"";width:13px;height:3px;background:#fff;box-shadow:0 0 0 1px #000}
+.t31 .tt{flex:1;text-align:center;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px}
+.t31 .mm{width:21px;background:#c0c0c0;color:#000;display:grid;place-items:center;font-size:8px;border-left:1px solid #000;box-shadow:inset -2px -2px #808080,inset 1px 1px #fff}
+.m31{flex:none;display:flex;background:#fff;border-bottom:1px solid #000;padding:1px 2px}
+.m31 span{padding:2px 7px;white-space:nowrap}
+
+/* Windows 95 / 98 */
+.os-w95,.os-w98{background:#008080!important;font:11px Tahoma,"MS Sans Serif",Arial,sans-serif;color:#000}
+.os-w95 .win,.os-w98 .win{background:#c0c0c0;padding:2px}
+.rz{box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #fff,inset -2px -2px #808080,inset 2px 2px #dfdfdf;background:#c0c0c0}
+.sk{box-shadow:inset 1px 1px #808080,inset -1px -1px #fff,inset 2px 2px #0a0a0a,inset -2px -2px #dfdfdf;background:#fff}
+.sl{box-shadow:inset 1px 1px #808080,inset -1px -1px #fff}
+.t9{flex:none;display:flex;align-items:center;gap:3px;height:18px;padding:0 2px 0 3px;background:#000080;color:#fff;font-weight:bold}
+.os-w98 .t9{background:linear-gradient(90deg,#000080,#1084d0)}
+.t9 .tt{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t9 .cb{width:16px;height:14px;display:grid;place-items:center;font:bold 9px/1 Arial,sans-serif;color:#000}
+.t9 .cb.x{margin-left:2px}
+.ai{width:14px;height:14px;flex:none;border-radius:2px;background:linear-gradient(#1c3f94,#06163f);position:relative;overflow:hidden}
+.ai::after{content:"";position:absolute;left:3px;top:3px;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#9cf 40%,transparent 70%)}
+.ai.ie,.ai.ff{border-radius:50%;background:radial-gradient(ellipse 38% 50% at 50% 50%,transparent 80%,rgba(255,255,255,.75) 82% 92%,transparent 94%),linear-gradient(transparent 46%,rgba(255,255,255,.75) 46% 54%,transparent 54%),radial-gradient(circle at 35% 30%,#bfe3ff,#2a7fd4 60%,#0f4f9a)}
+.ai.ie::after,.ai.ff::after{display:none}
+.mb{flex:none;display:flex;padding:1px 0}
+.mb span{padding:2px 6px;white-space:nowrap}
+.mb u{text-decoration:underline}
+.bar{flex:none;display:flex;align-items:stretch;gap:2px;padding:3px 3px;border-top:1px solid #fff;box-shadow:0 -1px #808080}
+.tb{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:42px;padding:2px 3px;font-size:10px;white-space:nowrap}
+.tb i{font-style:normal;font-size:17px;line-height:19px;color:#25407a}
+.tb.f{min-width:46px}
+.tb.sep{min-width:0;width:2px;padding:0;margin:2px 3px;box-shadow:inset 1px 0 #808080,inset -1px 0 #fff}
+.thr{margin-left:auto;flex:none;width:46px;display:grid;place-items:center;background:linear-gradient(#183d8c,#050b1f)}
+.thr .gl{width:26px;height:26px}
+.thr.ms{background:#fff}
+.loc{flex:none;display:flex;align-items:center;gap:5px;padding:3px 4px;border-top:1px solid #fff;box-shadow:0 -1px #808080}
+.fld{flex:1;height:20px;padding:3px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:11px Arial,sans-serif;color:#000}
+.drs{flex:none;display:flex;gap:2px;padding:3px 4px;border-top:1px solid #fff;box-shadow:0 -1px #808080}
+.drs span{padding:2px 6px;font-size:10px;white-space:nowrap}
+.sb{flex:none;display:flex;gap:2px;padding:2px 0 0;height:20px}
+.sb span{padding:2px 5px;white-space:nowrap;overflow:hidden}
+.sb span:first-child{flex:1}
+.tk{flex:none;display:flex;align-items:center;gap:3px;height:28px;padding:2px;background:#c0c0c0;box-shadow:inset 0 1px #dfdfdf,inset 0 2px #fff}
+.st{display:flex;align-items:center;gap:4px;padding:0 6px 0 4px;height:22px;font-weight:bold}
+.flag{width:15px;height:13px;background:conic-gradient(#2fa52f 0 25%,#f3c800 0 50%,#2a5bd7 0 75%,#e8341c 0);transform:skewY(-8deg);border:1px solid #c0c0c0}
+.tbn{flex:0 1 170px;height:22px;padding:0 6px;display:flex;align-items:center;gap:4px;white-space:nowrap;overflow:hidden;font-weight:bold;box-shadow:inset 1px 1px #0a0a0a,inset -1px -1px #fff,inset 2px 2px #808080;background:repeating-conic-gradient(#c0c0c0 0 25%,#fff 0 50%) 0 0/2px 2px}
+.tbn span{overflow:hidden;text-overflow:ellipsis}
+.tray{margin-left:auto;height:22px;padding:0 10px;display:flex;align-items:center;white-space:nowrap}
+
+/* Windows XP */
+.os-xp{background:#3a6ea5!important;font:11px Tahoma,Arial,sans-serif;color:#000}
+.os-xp .win{background:#ece9d8}
+.txp{flex:none;display:flex;align-items:center;gap:5px;height:28px;padding:0 5px 0 7px;border-radius:7px 7px 0 0;color:#fff;font:bold 13px "Trebuchet MS",Tahoma,sans-serif;text-shadow:1px 1px #0f1089;background:linear-gradient(#0997ff,#0053ee 8%,#0050ee 40%,#06f 88%,#06f 93%,#005bff 95%,#003dd7 96%,#003dd7)}
+.txp .tt{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.txp .cb{width:21px;height:21px;border:1px solid #fff;border-radius:3px;background:linear-gradient(#3c8cfe,#1453e0);display:grid;place-items:center;font:bold 11px Arial,sans-serif;text-shadow:none}
+.txp .cb.x{background:linear-gradient(#e97c64,#c33e1c)}
+.mxp{flex:none;display:flex;align-items:center;border-bottom:1px solid #d6d2c2}
+.mxp span{padding:3px 7px}
+.mxp .logo{margin-left:auto;width:38px;height:22px;background:#fff;border-left:1px solid #d6d2c2;display:grid;place-items:center}
+.bxp{flex:none;display:flex;align-items:center;gap:2px;padding:3px 4px;border-bottom:1px solid #d6d2c2}
+.xb{display:flex;align-items:center;gap:4px;padding:2px 5px;white-space:nowrap}
+.rd{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#fff;font:bold 12px Arial;background:radial-gradient(circle at 40% 30%,#b6ef9c,#3d9a2c 60%,#21661a)}
+.rd.g{filter:grayscale(1) brightness(1.15)}
+.sq{width:18px;height:18px;border-radius:3px;display:grid;place-items:center;font:bold 12px Arial;color:#fff}
+.xsep{width:1px;align-self:stretch;margin:2px 3px;background:#c5c1b0;box-shadow:1px 0 #fff}
+.axp{flex:none;display:flex;align-items:center;gap:5px;padding:3px 4px;border-bottom:1px solid #d6d2c2;color:#6d6d6d}
+.axp .fld{border:1px solid #7f9db9;background:#fff;height:21px;display:flex;align-items:center;gap:4px}
+.gob{display:flex;align-items:center;gap:3px;color:#000}
+.gob i{width:16px;height:16px;border-radius:3px;background:linear-gradient(#5fd35f,#269a26);color:#fff;font:bold 10px/16px Arial;text-align:center;font-style:normal}
+.sxp{flex:none;display:flex;height:22px;border-top:1px solid #d6d2c2}
+.sxp span{padding:4px 6px;white-space:nowrap;display:flex;align-items:center;gap:4px}
+.sxp span:first-child{flex:1}
+.sxp span+span{border-left:1px solid #d6d2c2;min-width:120px}
+.tkx{flex:none;display:flex;align-items:center;height:30px;color:#fff;background:linear-gradient(#1f2f86,#3165c4 3%,#3682e5 6%,#4490e6 10%,#3883e5 12%,#2b71e0 15%,#2663da 18%,#235bd6 20%,#2258d5 23%,#2157d6 38%,#245ddb 54%,#2562df 86%,#245fdc 89%,#2158d4 92%,#1d4ec0 95%,#1941a5 98%)}
+.tkx .st{height:30px;padding:0 18px 0 10px;border-radius:0 12px 12px 0;font:italic bold 17px "Trebuchet MS",Tahoma,sans-serif;text-shadow:1px 1px 2px #1a4012;background:linear-gradient(#3c8a3a,#4fb34b 12%,#3f9f3b 60%,#2f7d2d);box-shadow:inset -2px 0 3px rgba(0,0,0,.3)}
+.tkx .st .flag{border:0}
+.tkx .tbn{margin-left:8px;flex:0 1 180px;height:24px;border-radius:3px;background:#1e4fbf;box-shadow:inset 1px 1px 2px rgba(0,0,0,.5);font-weight:normal;color:#fff}
+.tkx .tray{height:30px;border-left:1px solid #0f3a8f;background:linear-gradient(#0c59b9,#139ee9 5%,#18b5f2 10%,#139beb 14%,#1290e8 19%,#0d8dea 63%,#0d9ff1 81%,#0f9eed 88%,#119be9 91%,#1392e2 94%,#137ed7 97%,#095bc9)}
+
+/* 2026 */
+
+/* flat panels, 2006 and later */
+.d-lcd{--b1:#e4e6e9!important;--b2:#b9bdc3!important;--b3:#8f949b!important;--lab:#7d828a!important}
+.then .d-lcd .bezel{padding:24px 24px 44px;border-radius:8px}
+.then .d-lcd .screen,.then .d-wide .screen,.then .d-laptop .screen{border-radius:0;box-shadow:0 0 0 3px #1a1a1a}
+.then .d-lcd .glass{background:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.4)}
+.then .d-lcd .plate{left:26px;right:26px;bottom:12px}
+.then .d-lcd .stand::before{width:9%;height:58px;clip-path:none;background:linear-gradient(90deg,#8f949b,#d6d9dc 50%,#8f949b)}
+.then .d-lcd .stand::after{width:40%;height:14px}
+.d-wide{--b1:#3a3b3f!important;--b2:#0b0b0c!important;--b3:#050505!important;--lab:#555!important}
+.then .d-wide .bezel{padding:22px 22px 40px;border-radius:10px;background:linear-gradient(160deg,#3a3b3f,#0b0b0c 45%,#151618)}
+.then .d-wide .bezel::after,.then .d-laptop .bezel::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(155deg,rgba(255,255,255,.13),transparent 32%);pointer-events:none}
+.then .d-wide .glass,.then .d-laptop .glass{background:linear-gradient(150deg,rgba(255,255,255,.06),transparent 40%);box-shadow:none}
+.then .d-wide .plate{justify-content:flex-end;bottom:12px}
+.then .d-wide .stand::before{width:11%;height:50px;clip-path:none;background:linear-gradient(90deg,#111,#3a3b3f 50%,#111)}
+.then .d-wide .stand::after{width:36%;height:12px;background:linear-gradient(#3a3b3f,#0b0b0c)}
+.then .d-laptop .bezel{padding:22px 24px 24px;border-radius:14px 14px 3px 3px;background:linear-gradient(#2d2e31,#141517)}
+.then .d-laptop .plate,.then .d-air .plate{display:none}
+.then .d-air .bezel{padding:20px 22px 30px;border-radius:14px 14px 3px 3px;background:#0e0e0f;box-shadow:0 0 0 2px #b9bcc1}
+.then .d-air .stand::before{width:108%;height:14px;clip-path:none;border-radius:2px 2px 18px 18px;background:linear-gradient(#e9eaec,#a9acb1);box-shadow:0 14px 22px rgba(0,0,0,.45)}
+.then .d-air .stand::after{width:14%;height:5px;margin-top:-14px;border-radius:0 0 8px 8px;background:#9a9da2;box-shadow:none}
+.then .d-pixel .stand,.then .d-pixel .plate{display:none}
+.then .d-pixel .bezel{padding:12px;border-radius:40px;background:#111;box-shadow:0 0 0 3px #4a4d52,0 22px 46px rgba(0,0,0,.55)}
+.then .d-pixel .screen{border-radius:30px;overflow:hidden;box-shadow:none}
+.then .d-pixel .glass{background:linear-gradient(125deg,rgba(255,255,255,.1),transparent 42%);box-shadow:none;border-radius:30px}
+.pxs{height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:#fff;color:#000;font:500 13px Roboto,Arial,sans-serif;position:relative}
+.pxs .cam{position:absolute;left:50%;top:9px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#0a0a0a}
+.cmu{height:52px;display:flex;align-items:center;gap:14px;padding:0 12px;background:#fff;border-bottom:1px solid #e0e0e0;color:#444;font:15px Roboto,Arial,sans-serif}
+.cmu .ad{flex:1;background:#f1f3f4;border-radius:20px;height:38px;display:flex;align-items:center;padding:0 16px;color:#202124;font-size:14px}
+.cmu .tabs{width:20px;height:20px;border:2px solid #444;border-radius:4px;display:grid;place-items:center;font-size:11px;font-weight:bold}
+.pxh{height:24px;background:#fff;display:grid;place-items:center}
+.pxh i{width:110px;height:4px;border-radius:2px;background:#555}
+.then .d-phonex .stand,.then .d-phonex .plate{display:none}
+.then .d-phonex .bezel{padding:16px;border-radius:58px;background:#0a0a0a;box-shadow:0 0 0 3px #c9ccd0,0 0 0 5px #8d9198,0 22px 46px rgba(0,0,0,.55)}
+.then .d-phonex .screen{border-radius:42px;overflow:hidden;box-shadow:none}
+.then .d-phonex .glass{background:linear-gradient(125deg,rgba(255,255,255,.1),transparent 42%);box-shadow:none;border-radius:42px}
+.c18t{height:32px;display:flex;align-items:stretch;background:#d9d9d9;color:#000}
+.c18t .fav{width:14px;height:14px;flex:none;border-radius:3px;background:#0084FF}
+.c18a{height:38px;display:flex;align-items:center;gap:14px;padding:0 12px;background:#f2f2f2;border-bottom:1px solid #ddd;font-size:15px;color:#333}
+.c18a .off{opacity:.35}
+.c18t{background:#dee1e6;padding-top:6px}
+.c18t .tab{display:flex;align-items:center;gap:8px;margin-left:8px;padding:0 12px;width:230px;background:#fff;border-radius:8px 8px 0 0;white-space:nowrap;overflow:hidden}
+.c18t .tab .x{margin-left:auto;font-size:10px;color:#666}
+.c18t .sft{height:auto;background:none;border:0;padding:0 4px 6px 10px}
+.c18t .plus{display:grid;place-items:center;width:30px;font-size:15px;color:#555}
+.c18a{background:#fff;border-bottom:1px solid #dadce0}
+.c18a .ad{flex:1;background:#f1f3f4;border-radius:15px;height:28px;display:flex;align-items:center;padding:0 14px;font-size:13px}
+.c18a .av{width:22px;height:22px;border-radius:50%;background:#8e6cbf}
+.ixs{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 26px 0 30px;background:#f7f7f7;font:600 14px -apple-system,"Helvetica Neue",Arial,sans-serif;color:#000;position:relative}
+.ixs .r{font-size:12px;letter-spacing:1px}
+.ixs .notch{position:absolute;left:50%;top:0;width:190px;height:30px;margin-left:-95px;background:#0a0a0a;border-radius:0 0 20px 20px}
+.ixu{background:#f7f7f7;text-align:center;font:13px -apple-system,"Helvetica Neue",Arial,sans-serif;color:#000;padding:0 0 8px}
+.ixb{height:44px;display:flex;align-items:center;justify-content:space-around;background:#f7f7f7;border-top:1px solid #ccc;color:#007aff;font-size:22px}
+.ixb .off{opacity:.3}
+.ixh{height:34px;background:#f7f7f7;display:grid;place-items:center}
+.ixh i{width:134px;height:5px;border-radius:3px;background:#000}
+.then .d-air .screen{border-radius:0;box-shadow:none}
+.then .d-air .glass{background:linear-gradient(150deg,rgba(255,255,255,.07),transparent 40%);box-shadow:none}
+.os-mac{background:linear-gradient(160deg,#5a7fb8,#2c3f63)!important;font:13px "Helvetica Neue",Helvetica,Arial,sans-serif}
+.os-mac .win{background:#fff;margin:22px 30px 54px;border-radius:5px 5px 0 0;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.sfm{position:absolute;left:0;right:0;top:0;height:22px;background:rgba(240,240,240,.92);display:flex;align-items:center;gap:16px;padding:0 12px;color:#000;font-size:13px;z-index:2}
+.sfm .apl{width:12px;height:13px;border-radius:50% 50% 45% 45%;background:#111}
+.sfm .r{margin-left:auto;display:flex;align-items:center;gap:12px}
+.sfm .wifi{width:14px;height:10px;background:radial-gradient(circle at 50% 100%,#111 0 2px,transparent 2.5px 4.5px,#111 4.5px 6px,transparent 6.5px 8.5px,#111 8.5px 10px,transparent 10.5px);clip-path:polygon(0 0,100% 0,50% 100%)}
+.sfm .batt{width:22px;height:10px;border:1px solid #111;border-radius:3px;position:relative;background:linear-gradient(90deg,#111 70%,transparent 70%) 1px 1px/calc(100% - 2px) calc(100% - 2px) no-repeat}
+.sfm .batt::after{content:"";position:absolute;right:-3px;top:2.5px;width:2px;height:4px;background:#111;border-radius:0 1px 1px 0}
+.bigsur .sfm{background:rgba(255,255,255,.55);backdrop-filter:blur(10px)}
+.bigsur .win{border-radius:10px 10px 0 0;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.2),0 22px 50px rgba(0,0,0,.5)}
+.bigsur .dock{border-radius:16px}
+.sft{height:38px;display:flex;align-items:center;gap:12px;padding:0 10px;background:linear-gradient(#ebebeb,#d4d4d4);border-bottom:1px solid #a8a8a8;border-radius:5px 5px 0 0;color:#555}
+.sft .tl{display:flex;gap:7px}.sft .tl i{width:12px;height:12px;border-radius:50%;background:#fc605c}.sft .tl i+i{background:#fdbc40}.sft .tl i+i+i{background:#34c84a}
+.sft .nb{border:1px solid #b5b5b5;border-radius:4px;background:#fbfbfb;padding:1px 8px;font-size:12px}
+.sft .ad{flex:1;max-width:560px;margin:0 auto;text-align:center;background:#fff;border:1px solid #b5b5b5;border-radius:4px;padding:3px;color:#333}
+.dock{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);display:flex;align-items:flex-start;gap:7px;padding:6px 10px 8px;background:rgba(255,255,255,.3);border:1px solid rgba(255,255,255,.45);border-radius:12px;backdrop-filter:blur(6px)}
+.dock i{position:relative;width:40px;height:40px;border-radius:10px;box-shadow:0 2px 4px rgba(0,0,0,.3);display:grid;place-items:center;font-style:normal;color:#fff;font:bold 20px/1 -apple-system,"Segoe UI Symbol",Arial,sans-serif}
+.dock u{position:absolute;bottom:-6px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#222}
+.dock .sep{width:1px;height:40px;background:rgba(0,0,0,.25);margin:0 2px}
+.dock .finder{background:linear-gradient(#8fd0ff,#3a9df0)}
+.dock .finder::before{content:"";width:28px;height:20px;margin-top:6px;border-radius:3px;background:linear-gradient(#e9f6ff,#bfe3ff);box-shadow:-6px -6px 0 -2px #d4eeff}
+.dock .web{background:#fff}
+.dock .web::before{content:"";width:32px;height:32px;border-radius:50%;background:radial-gradient(ellipse 38% 50% at 50% 50%,transparent 80%,rgba(255,255,255,.75) 82% 92%,transparent 94%),linear-gradient(transparent 46%,rgba(255,255,255,.75) 46% 54%,transparent 54%),radial-gradient(circle at 35% 30%,#bfe3ff,#2a7fd4 60%,#0f4f9a)}
+.dock .mail{background:linear-gradient(#5ac8fa,#1a73e8);font-size:24px}
+.dock .msg{background:linear-gradient(#6ee06e,#2fb83a)}
+.dock .msg::before{content:"";width:26px;height:20px;border-radius:50%;background:#fff}
+.dock .notes{background:linear-gradient(#ffd60a 0 11px,#fff 11px);color:#ccc;font-size:12px;letter-spacing:-1px}
+.dock .notes::before{content:"";width:28px;height:18px;margin-top:10px;background:repeating-linear-gradient(#fff 0 4px,#ddd 4px 5px)}
+.dock .set{background:linear-gradient(#bfbfc4,#8e8e93);color:#4a4a4e;font-size:28px}
+.dock .trash{background:rgba(255,255,255,.55);color:#666;font-size:22px}
+.then .d-laptop .stand::before{width:106%;height:16px;clip-path:none;border-radius:2px 2px 16px 16px;background:linear-gradient(#dcdee2,#9a9ea5);box-shadow:0 14px 22px rgba(0,0,0,.45)}
+.then .d-laptop .stand::after{width:13%;height:6px;margin-top:-16px;border-radius:0 0 8px 8px;background:#8a8e95;box-shadow:none}
+.then .d-phone .bezel{padding:96px 20px 100px;border-radius:52px;background:linear-gradient(160deg,#2a2a2a,#050505);box-shadow:0 0 0 5px #b9bec4,0 0 0 7px #7e838a,0 22px 46px rgba(0,0,0,.55)}
+.then .d-phone .bezel::before{content:"";position:absolute;left:50%;top:46px;width:60px;height:8px;margin-left:-30px;border-radius:4px;background:#1b1b1b;box-shadow:inset 0 1px 2px #000}
+.then .d-phone .screen{border-radius:2px;box-shadow:0 0 0 2px #000}
+.then .d-phone .glass{background:linear-gradient(125deg,rgba(255,255,255,.14),transparent 42%);box-shadow:none}
+.then .d-phone .plate{left:0;right:0;bottom:24px;height:54px;justify-content:center}
+.then .d-phone .home{width:54px;height:54px;border-radius:50%;background:radial-gradient(#1c1c1c,#080808);box-shadow:inset 0 0 0 2px #2c2c2c;display:grid;place-items:center}
+.then .d-phone .home::after{content:"";width:16px;height:16px;border:2px solid #555;border-radius:4px}
+.then .d-phone .stand,.then .d-phone6 .stand,.then .d-android .stand,.then .d-lumia .stand{display:none}
+.then .d-phone6 .bezel{padding:84px 16px 88px;border-radius:50px;background:linear-gradient(160deg,#3a3a3c,#0c0c0d);box-shadow:0 0 0 4px #c9ccd0,0 0 0 6px #8d9198,0 22px 46px rgba(0,0,0,.55)}
+.then .d-phone6 .bezel::before{content:"";position:absolute;left:50%;top:40px;width:50px;height:6px;margin-left:-25px;border-radius:3px;background:#1b1b1b}
+.then .d-phone6 .screen,.then .d-android .screen{border-radius:2px;box-shadow:0 0 0 2px #000}
+.then .d-phone6 .glass,.then .d-android .glass,.then .d-lumia .glass{background:linear-gradient(125deg,rgba(255,255,255,.12),transparent 42%);box-shadow:none}
+.then .d-phone6 .plate{left:0;right:0;bottom:16px;height:56px;justify-content:center}
+.then .d-phone6 .home{width:56px;height:56px;border-radius:50%;box-shadow:inset 0 0 0 2px #8d9198;background:#141414}
+.then .d-android .bezel{padding:56px 12px 56px;border-radius:26px;background:linear-gradient(160deg,#2b2b2d,#09090a)}
+.then .d-android .bezel::before{content:"";position:absolute;left:50%;top:22px;width:120px;height:12px;margin-left:-60px;border-radius:6px;background:radial-gradient(circle,#3a3a3a 1.3px,transparent 1.8px) 0 0/5px 5px}
+.then .d-android .plate{left:0;right:0;bottom:20px;height:16px;justify-content:center}
+.then .d-android .grill{width:120px;height:12px;border-radius:6px;background:radial-gradient(circle,#3a3a3a 1.3px,transparent 1.8px) 0 0/5px 5px}
+.then .d-lumia .bezel{padding:56px 14px 74px;border-radius:20px;background:linear-gradient(160deg,#ffe14d,#f0b400 60%,#d99e00);box-shadow:inset 0 2px 0 rgba(255,255,255,.5),0 22px 46px rgba(0,0,0,.55)}
+.then .d-lumia .screen{border-radius:0;box-shadow:0 0 0 10px #050505}
+.then .d-lumia .plate{left:24px;right:24px;bottom:18px;height:30px;justify-content:space-around;color:#fff;font-size:20px;letter-spacing:0}
+.os-ios8,.os-android,.os-wp{background:#000!important}
+.os-ios8 .win,.os-android .win{background:#fff}
+.os-wp .win{background:#000}
+.ios8-sb{flex:none;height:20px;background:#f8f8f8;color:#000;display:flex;align-items:center;justify-content:space-between;padding:0 6px;font:600 12px "Helvetica Neue",Helvetica,Arial,sans-serif}
+.and-sb{flex:none;height:24px;background:#303F9F;color:#fff;display:flex;align-items:center;justify-content:flex-end;gap:6px;padding:0 8px;font:500 13px Roboto,Arial,sans-serif}
+.and-nb{flex:none;height:48px;background:#000;color:#fff;display:flex;align-items:center;justify-content:space-around;font-size:20px}
+.wp-sb{flex:none;height:24px;background:#000;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 10px;font:13px "Segoe UI",Arial,sans-serif}
+
+/* Windows Vista, IE 7 */
+.os-vista{background:linear-gradient(135deg,#0b3d2e,#1a6b5a 40%,#0d2b4a)!important;font:12px "Segoe UI",Tahoma,sans-serif;color:#000}
+.os-vista .win{background:#fff}
+.tvs{flex:none;display:flex;align-items:center;gap:4px;height:24px;padding-left:10px;background:linear-gradient(#5a7b98,#203f5b);color:#fff;text-shadow:0 0 6px #000}
+.tvs .tt{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cbv{width:27px;height:18px;align-self:flex-start;display:grid;place-items:center;font-size:10px;border:1px solid rgba(0,0,0,.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);background:linear-gradient(rgba(255,255,255,.3),rgba(255,255,255,.06) 50%,rgba(0,0,0,.1) 51%)}
+.cbv.x{width:44px;background:linear-gradient(#eba48c,#c8462a 50%,#a3300f 51%,#c64c2a);border-radius:0 0 4px 0}
+.ie7a{flex:none;display:flex;align-items:center;gap:6px;height:36px;padding:0 6px;background:linear-gradient(#3e5f7d,#24435f)}
+.rb{width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 40% 30%,#c4e4ff,#2a6fd0 60%,#164890);color:#fff;display:grid;place-items:center;font-size:11px;box-shadow:0 0 0 1px rgba(0,0,0,.5),inset 0 1px 1px rgba(255,255,255,.6);flex:none}
+.rb.sm{width:24px;height:24px;filter:grayscale(.7) brightness(.9)}
+.ie7a .fld{background:#fff;border:1px solid #6d8aa5;height:23px;display:flex;align-items:center;gap:5px}
+.ie7a .srch{flex:0 0 210px;color:#888;font-style:italic}
+.ic7{color:#fff;font-size:13px}
+.ie7b{flex:none;display:flex;align-items:flex-end;gap:8px;height:30px;padding:0 8px;background:linear-gradient(#e3ecf6,#c4d6eb);border-bottom:1px solid #93a8c2}
+.ie7b .star{align-self:center;color:#c58a00;font-size:14px}
+.ie7b .tab{display:flex;align-items:center;gap:5px;background:#fff;border:1px solid #93a8c2;border-bottom:0;border-radius:4px 4px 0 0;padding:5px 12px;max-width:240px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ie7b .cmd{margin-left:auto;align-self:center;white-space:nowrap;color:#1e3f66}
+.sbv{flex:none;display:flex;height:22px;background:linear-gradient(#f1f5fa,#d9e4f1);border-top:1px solid #a9b8c9;font-size:11px}
+.sbv span{padding:4px 8px;white-space:nowrap}
+.sbv span:first-child{flex:1}
+.sbv span+span{border-left:1px solid #a9b8c9}
+.tkv{flex:none;display:flex;align-items:center;gap:8px;height:32px;padding:0 8px 0 3px;background:linear-gradient(#4d5864,#151a20 50%,#05070a);color:#fff;border-top:1px solid #6b7785}
+.orb{width:30px;height:30px;flex:none;border-radius:50%;background:radial-gradient(circle at 50% 35%,#d4f4ff,#2a8ad0 45%,#0a3f72 75%,#04182e);box-shadow:0 0 7px rgba(120,200,255,.7)}
+.tkv .tbn,.tk7 .tbn{background:linear-gradient(rgba(255,255,255,.28),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.3);border-radius:3px;box-shadow:none;color:#fff;font-weight:normal}
+.tkv .tray{color:#fff}
+
+/* Firefox 3 bookmarks bar */
+.rd.big{width:30px;height:30px;font-size:13px}
+.bmk{flex:none;display:flex;gap:16px;padding:3px 10px;border-bottom:1px solid #d6d2c2;font-size:11px;color:#333}
+
+/* Windows 7, Chrome */
+.os-w7{background:linear-gradient(135deg,#1c5a9c,#4fa2dc 50%,#1b4f88)!important;font:12px "Segoe UI",Tahoma,sans-serif;color:#000}
+.os-w7 .win{background:#fff}
+.chf{flex:none;position:relative;display:flex;align-items:flex-end;gap:4px;height:36px;padding-left:10px;background:linear-gradient(#bcd4ee,#a3c1e3)}
+.chf .tab{height:27px;display:flex;align-items:center;gap:7px;padding:0 16px;width:220px;background:linear-gradient(#fcfdfe,#eef3f9);border:1px solid #8aa5c4;border-bottom:0;border-radius:7px 7px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chf .fav{width:14px;height:14px;flex:none;border-radius:3px;background:linear-gradient(#B4E352,#5E9620)}
+.chf .new{width:24px;height:15px;margin:0 0 5px 2px;border:1px solid #8aa5c4;border-radius:3px;background:linear-gradient(#eef3f9,#cfdcec);transform:skewX(22deg)}
+.wb7{position:absolute;right:8px;top:0;display:flex}
+.w7b{width:27px;height:19px;display:grid;place-items:center;font-size:10px;color:#2a3d55;border:1px solid #6d86a8;border-top:0;margin-left:-1px;background:linear-gradient(#edf3fa,#c6d6ea)}
+.w7b:first-child{border-radius:0 0 0 5px}
+.w7b.x{width:46px;color:#fff;border-radius:0 0 5px 0;background:linear-gradient(#e9a790,#c8452a 50%,#b0381e 51%,#d2563a)}
+.cht{flex:none;display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;background:linear-gradient(#f5f8fc,#dfe7f2);border-bottom:1px solid #a9bcd4;color:#3f5a7a;font-size:15px}
+.cht .omni{flex:1;height:27px;background:#fff;border:1px solid #9fb2c9;border-radius:4px;display:flex;align-items:center;padding:0 9px;font:13px "Segoe UI",Arial,sans-serif;color:#222;white-space:nowrap;overflow:hidden}
+.tk7{flex:none;display:flex;align-items:center;gap:4px;height:40px;padding:0 8px 0 4px;background:linear-gradient(rgba(70,95,125,.93),rgba(22,34,52,.97));border-top:1px solid rgba(255,255,255,.3);color:#fff}
+.tk7 .orb{width:34px;height:34px;margin-right:6px}
+.pin{width:54px;height:36px;border-radius:3px;display:grid;place-items:center;border:1px solid transparent}
+.pin.on{background:linear-gradient(rgba(255,255,255,.32),rgba(255,255,255,.08));border-color:rgba(255,255,255,.4)}
+.pin i{width:24px;height:22px;display:block}
+.p-fold{background:linear-gradient(#ffe38a,#e0a92a);border-radius:2px 6px 2px 2px}
+.p-chrome{width:24px!important;height:24px!important;border-radius:50%;background:radial-gradient(ellipse 38% 50% at 50% 50%,transparent 80%,rgba(255,255,255,.75) 82% 92%,transparent 94%),linear-gradient(transparent 46%,rgba(255,255,255,.75) 46% 54%,transparent 54%),radial-gradient(circle at 35% 30%,#bfe3ff,#2a7fd4 60%,#0f4f9a)}
+.p-media{background:radial-gradient(circle,#fff 0 22%,transparent 23%),linear-gradient(#ffb347,#e2700f);border-radius:50%}
+.tray7{margin-left:auto;text-align:center;font-size:11px;line-height:15px}
+
+/* iPhone, Mobile Safari */
+.os-ios{background:#000!important;font:13px Helvetica,Arial,sans-serif}
+.os-ios .win{background:#fff}
+.ios-sb{flex:none;height:20px;background:#000;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 6px;font:bold 12px Helvetica,Arial,sans-serif}
+.ios-ub{flex:none;background:linear-gradient(#b8c3d1,#7389a6);padding:3px 6px 6px;border-bottom:1px solid #2d3642}
+.ios-ub .ti{color:#fff;font:bold 12px/16px Helvetica,Arial;text-align:center;text-shadow:0 -1px 0 #4a5c76;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ios-ub .row{display:flex;gap:5px}
+.ios-ub .u{flex:1;height:28px;background:#fff;border-radius:5px;border:1px solid #4a5c76;display:flex;align-items:center;padding:0 6px;font-size:13px;color:#333;white-space:nowrap;overflow:hidden}
+.ios-ub .s{flex:0 0 68px;height:28px;background:#fff;border-radius:14px;border:1px solid #4a5c76;color:#999;font-size:12px;display:flex;align-items:center;padding:0 9px}
+.ios-tb{flex:none;height:44px;background:linear-gradient(#b8c3d1,#7389a6);display:flex;align-items:center;justify-content:space-around;color:#fff;font-size:19px;text-shadow:0 -1px 0 #4a5c76;border-top:1px solid #2d3642}
+
+/* Windows 8, IE 10 */
+.os-w8{background:#1d1d1d!important;font:14px "Segoe UI",Arial,sans-serif;color:#fff}
+.os-w8 .win{background:#fff}
+.m8{flex:none;display:flex;align-items:center;gap:16px;height:66px;padding:0 24px;background:#1f1f1f;color:#fff}
+.m8 .rc{width:40px;height:40px;flex:none;border:2px solid #fff;border-radius:50%;display:grid;place-items:center;font-size:17px}
+.m8 .rc.off{opacity:.35}
+.m8 .ad{flex:1;height:40px;background:#fff;color:#000;display:flex;align-items:center;padding:0 12px;font-size:15px;white-space:nowrap;overflow:hidden}
+.m8 .ic{font-size:19px}
+
+@media (max-width:760px){
+  .wb{grid-template-columns:minmax(0,1fr) auto auto;gap:4px 8px;padding:5px 8px}
+  .logo{border:0;padding:0}.logo small{display:none}.logo span{font-size:21px}
+  .mid{grid-column:1/-1;grid-row:2;grid-template-columns:minmax(0,1fr)}
+  .caps{display:none}
+  .pick{grid-template-columns:repeat(3,36px)}.pick #cd{font-size:18px}
+  .icons{display:none}.tools{justify-content:center}
+  .mode button{padding:3px 6px}
+  .modelab{display:none}
+  .yr .l{font-size:8px}
+  .yr .bars{gap:0;padding:0 1px 1px}
+  .long{display:none}
+}
+@media (prefers-reduced-motion:reduce){.load{transition:none}}
+</style>
+</head>
+<body class="then">
+<header class="wb" id="wb">
+  <div class="logo" id="brand" title="WebRewind is a fictional archive, inspired by the Internet Archive's Wayback Machine. Not affiliated."><small>INTERNET TIME ARCHIVE</small><span>Web<b>Rewind</b></span></div>
+  <div class="mid">
+    <form class="urlrow" id="urlform">
+      <input id="url" spellcheck="false" autocomplete="off" aria-label="Archived URL (type a year to jump)">
+      <button class="go" type="submit">Go</button>
+    </form>
+    <div class="caps">
+      <span class="n" id="caps"></span>
+      <span class="range" id="range"></span>
+      <span class="pre-tag" id="pretag" hidden></span>
+    </div>
+    <div class="spark" id="tl" role="list" aria-label="Captures per year"></div>
+  </div>
+  <div class="pick" aria-label="Capture date">
+    <button id="pm" title="Previous capture"></button><div class="c" id="cm"></div><button id="nm" title="Next capture"></button>
+    <button class="arr" id="prev" aria-label="Previous capture">&#9664;</button><div class="c" id="cd"></div><button class="arr" id="next" aria-label="Next capture">&#9654;</button>
+    <button id="py" title="Previous capture"></button><div class="c" id="cy"></div><button id="ny" title="Next capture"></button>
+  </div>
+  <div class="tools">
+    <div class="toprow">
+      <span class="modelab" id="modelab">VIEW MODE</span>
+      <div class="mode" role="group" aria-labelledby="modelab">
+        <button id="m-now" aria-pressed="false" title="The archived page in your browser">Today</button><button id="m-then" aria-pressed="true" title="The archived page on a computer of its time">Back then</button>
+      </div>
+      <div class="icons"><button id="close" title="Hide this toolbar" aria-label="Hide this toolbar">&#10005;</button></div>
+    </div>
+    <button class="aboutbtn" id="aboutbtn" aria-expanded="false">About<span class="long"> this capture</span> &#9662;</button>
+  </div>
+  <div class="about" id="about" hidden>
+    <h3>COLLECTED BY</h3>
+    <p>WebRewind crawler &middot; Collection: <i>Dead dot-coms and what came after</i></p>
+    <p class="fic">AGENTRON, its people, products and figures are fictional. So are the other companies in this collection.</p>
+    <h3>TIMESTAMPS</h3>
+    <p id="ab-when"></p>
+    <h3>BACK THEN</h3>
+    <p id="ab-br"></p>
+    <div class="chips" id="chips"></div>
+  </div>
+</header>
+<button class="reopen" id="reopen" hidden>&#9662; Show WebRewind toolbar</button>
+<main class="stage" id="stage">
+  <div class="rig" id="rig">
+  <div class="dev" id="dev">
+    <div class="bezel">
+      <div class="screen" id="screen">
+        <div class="deskx" id="deskx"></div>
+        <div class="win" id="win">
+          <div class="wtop" id="wtop"></div>
+          <div class="view" id="view"><iframe id="f" title="Archived page"></iframe></div>
+          <div class="wbot" id="wbot"></div>
+        </div>
+        <div class="task" id="task"></div>
+        <div class="glass"></div>
+      </div>
+      <div class="plate" id="plate"></div>
+    </div>
+    <div class="stand"></div>
+  </div>
+  </div>
+  <div class="load" id="load">Retrieving capture&hellip;</div>
+</main>
+
+<script>
+{
+const SNAPS = [
+  {y:1989, date:"03 Mar 1989", w:920, bg:"#000000", url:"ATDT 555-0189 · The Agent's Den BBS", br:"Telix 3.12 · ANSI · 2400 baud", pre:"Pre-web · terminal log", t:"The Agent's Den BBS",
+   tech:["80×25 ANSI","CP437 block characters","16 DOS colours","No web yet"]},
+  {y:1990, date:"12 Nov 1990", w:760, bg:"#ffffff", url:"news:comp.ai · <1990Nov12.143022.8812@cs.northfield.example>", br:"rn newsreader · VT100", pre:"Pre-web · Usenet article", t:"comp.ai",
+   tech:["Plain text","RFC 1036 headers","Signature block","No web servers yet"]},
+  {y:1991, date:"14 Aug 1991", w:640, bg:"#ffffff", url:"http://info.cs.northfield.example/agentron/", br:"WorldWideWeb (NeXTSTEP) · 1120×832", t:"AGENTRON Project",
+   tech:["Pre-1.0 HTML","H1 · P · A · DL · ADDRESS","<NEXTID>","No images","No forms","No colours"]},
+  {y:1992, date:"21 Sep 1992", w:640, bg:"#ffffff", url:"http://info.cs.northfield.example/agentron/company.html", br:"CERN Line Mode Browser · dumb terminal", t:"Agentron Software",
+   tech:["Numbered links [1]","Type a number to follow","No mouse","No images"]},
+  {y:1993, date:"04 Oct 1993", w:640, bg:"#c0c0c0", url:"http://www.agentron.example/", br:"NCSA Mosaic 2.0 · Windows 3.1 · 640×480", t:"Agentron Software, Inc. Home Page",
+   tech:["Inline <IMG> — new!","Mosaic grey background","<HR>, <UL>, <DL>","No tables","No JavaScript"]},
+  {y:1994, date:"18 Nov 1994", w:640, bg:"#c0c0c0", url:"http://www.agentron.example/", br:"Mosaic Netscape 0.9 · Windows 3.1 · 640×480", t:"Agentron Software - Welcome!",
+   tech:["<CENTER>","<FONT SIZE=+3>","<BLINK>","<IMG ALIGN=LEFT>","Forms, nowhere to send them"]},
+  {y:1995, date:"09 Dec 1995", w:640, bg:"#c0c0c0", url:"http://www.agentron.example/", br:"Netscape Navigator 2.0 · Windows 95 · 640×480", t:"AGENTRON Software - Now on the World Wide Web!",
+   tech:["BGCOLOR + tiled BACKGROUND","<TABLE BORDER=5>","<BLINK>","JavaScript 1.0 (days old)","Animated GIFs"]},
+  {y:1996, date:"22 Aug 1996", w:800, bg:"#ffffff", url:"http://www.agentron.example/", br:"Netscape Navigator 3.0 · Windows 95 · 800×600", t:"AGENTRON Software - Intelligent Agents for the Internet",
+   tech:["<FRAMESET>","TARGET=\"main\"","Java <APPLET> (gone today)","<FONT FACE>","No-frames version"]},
+  {y:1997, date:"26 Nov 1997", w:800, bg:"#ffffff", url:"http://www.agentron.example/", br:"Netscape Communicator 4.0 · Windows 95 · 800×600", t:"AGENTRON 2000 - AI Agents for Your Business!!!",
+   tech:["HTML 3.2, no CSS","Table layout + spacer.gif","Rollovers via document.images","JavaScript 1.2","<MARQUEE>"]},
+  {y:1998, date:"02 Oct 1998", w:800, bg:"#ffffff", url:"http://www.agentron.example/", br:"Internet Explorer 4.0 · Windows 98 · 800×600", t:"AGENTRON.com - The Agent Channel",
+   tech:["CSS1 + CSS-P absolute layout","IE4-only DHTML","document.all (falsy today!)","Sniffing appName","Active Channels"]},
+  {y:1999, date:"30 Nov 1999", w:800, bg:"#ffffff", url:"http://www.agentron.example/index.asp", br:"Internet Explorer 5.0 · Windows 98 · 800×600", t:"agentron.com - e-Agents for the New Economy",
+   tech:["HTML 4.01 + CSS1","DHTML “Skip Intro”","Browser sniffing","Dreamweaver MM_swapImage","innerHTML","468×60 banner"]},
+  {y:2000, date:"07 Feb 2000", w:800, bg:"#000000", url:"http://www.agentron.example/", br:"Internet Explorer 5.5 + Flash 4 · Windows 98 SE · 1024×768", t:"AGENTRON.com :: e-Agents for Everyone :: As seen during the Big Game!",
+   tech:["100% Flash site","Flash missing today","HTML version as fallback","Super Bowl money"]},
+  {y:2001, date:"15 Oct 2001", w:1024, bg:"#e8e8e8", url:"http://www.agentron.example/news/pr_101501.html", br:"Internet Explorer 6.0 · Windows XP · 1024×768", t:"AGENTRON Corporation - Agent-enabled e-Business Infrastructure",
+   tech:["XHTML 1.0 Transitional","CSS-styled tables","DOM drop-down menus","PDF everything","Image not archived"]},
+  {y:2002, date:"19 Sep 2002", w:800, bg:"#ffffff", url:"http://www.agentron.example/", br:"Internet Explorer 6.0 · Windows XP · 1024×768", t:"AGENTRON - We're Still Here",
+   tech:["XHTML + CSS floats","Weblog link","OTC Bulletin Board"]},
+  {y:2003, date:"03 Feb 2003", w:640, bg:"#ffffff", url:"http://www.agentron.example/", br:"Internet Explorer 6.0 · Windows XP · 1024×768", t:"AGENTRON Corporation - Notice",
+   tech:["XHTML 1.0 Strict","Tableless CSS layout — finally","Chapter 7"]},
+  {y:2004, date:"11 Jan 2004", w:640, bg:"#ffffff", url:"http://www.agentron.example/", br:"Internet Explorer 6.0 · Windows XP · 1024×768", t:"Account Suspended",
+   tech:["Hosting suspended","Apache 1.3 footer"]},
+  {y:2005, date:"02 Jul 2005", w:800, bg:"#ffffff", url:"http://www.agentron.example/", br:"Firefox 1.0 · Windows XP · 1024×768", t:"agentron.example - This domain may be for sale!",
+   tech:["Domain parked","CSS floats","Link farm"]},
+  {y:2006, date:"14 Jun 2006", w:800, bg:"#EEF2F7", url:"http://www.agentron.example/", br:"Firefox 1.5 · Windows XP · 1280×1024", t:"agentron.example - Domain Auction - Bid now!",
+   tech:["Domain auction","Type-in traffic","Sponsored listings","MySpace era"]},
+  {y:2007, date:"22 May 2007", w:900, bg:"#E9F3FA", url:"http://www.agentron.example/", br:"Internet Explorer 7 · Windows Vista · 1280×1024", t:"Agentr (beta) - share your to-dos. let your friends do them.",
+   tech:["Web 2.0","beta! badge","Reflections + gradients","Tag cloud","AJAX","Ruby on Rails"]},
+  {y:2008, date:"25 Sep 2008", w:920, bg:"#DDEBF5", url:"http://www.agentron.example/", br:"Firefox 3 · Windows XP · 1280×1024", t:"Agentr 2.0 - Your friends. Your errands. Your stream.",
+   tech:["Activity stream","Facebook Connect","Twitter widget","Fail whale","iPhone web app"]},
+  {y:2009, date:"03 Nov 2009", w:960, bg:"#111111", url:"http://www.agentron.example/", br:"Google Chrome 3 · Windows 7 · 1440×900", t:"Agentr for iPhone - There's an app for that. Almost.",
+   tech:["“There's an app for that”","App Store review","Real-time web","Google Wave invites"]},
+  {y:2010, date:"28 Jul 2010", w:960, bg:"#E9EDF1", url:"http://www.agentron.example/", br:"Google Chrome 5 · Windows 7 · 1440×900, next to the iPhone 4 app", t:"Agentr - Now on iPhone. The website is mostly a link to the app.",
+   tech:["“Available on the App Store”","Text me a link","Read-only web stream","Retina display","Check-ins"]},
+  {y:2011, date:"17 Aug 2011", w:980, bg:"#E8EDF1", url:"http://www.agentron.example/deals/northfield", br:"Google Chrome 13 · Windows 7 · 1440×900", t:"Agentr Deals - Today's Deal: 70% off an assistant for an afternoon",
+   tech:["Daily deals","E-mail wall overlay","Like + “+1” buttons","Countdown timer"]},
+  {y:2012, date:"14 Nov 2012", w:980, bg:"#ffffff", url:"http://www.agentron.example/", br:"Internet Explorer 10 · Windows 8 · 1366×768", t:"Agentr · Errands, done.",
+   tech:["Bootstrap 2.2","Hero unit","“View details »”","© Company","Responsive (in theory)"]},
+  {y:2013, date:"09 Oct 2013", w:1200, bg:"#ffffff", url:"https://www.agentron.example/", br:"Google Chrome 30 · Windows 7 · 1920×1080", t:"Agentr Runners - Errands, delivered in 60 minutes",
+   tech:["Flat UI","Long shadows","“Uber for X”","Surge pricing","HTTPS"]},
+  {y:2014, date:"21 Jul 2014", w:1280, bg:"#ffffff", url:"https://www.agentron.example/", br:"Safari 7 · OS X Mavericks · MacBook Air 1440×900", t:"Agentr - We're building the future of getting things done.",
+   tech:["Parallax","Hamburger menu on desktop","Hero video","Ghost buttons","Series B"]},
+  {y:2015, date:"30 Sep 2015", w:420, bg:"#3F51B5", url:"https://www.agentron.example/", br:"iOS 9 app, Android 5 app and Windows Phone 8.1 app", t:"Agentr - Get the app",
+   tech:["Mobile first","Material Design","Apple Watch","Android Wear","Windows Phone (beta)"]},
+  {y:2016, date:"12 Apr 2016", w:1200, bg:"#ffffff", url:"https://www.agentron.example/", br:"Safari 9 · OS X El Capitan · MacBook Air 1440×900", t:"Meet Agentr, your errand bot 🤖",
+   tech:["Chatbots","Messenger Platform","“Apps are dead”","Emoji","Medium blog"]},
+  {y:2017, date:"14 Dec 2017", w:1200, bg:"#0b1023", url:"https://agentcoin.agentron.example/", br:"Safari 11 · macOS High Sierra · MacBook Pro 1440×900", t:"AgentCoin (AGC) Token Sale - The decentralized errand economy",
+   tech:["ICO","ERC-20","Whitepaper","Countdown","Telegram"]},
+  {y:2018, date:"25 May 2018", w:375, bg:"#ffffff", url:"https://www.agentron.example/", br:"Mobile Safari · iOS 11 · iPhone X 375×812", t:"Agentr - We've updated our Privacy Policy",
+   tech:["Data breach","Free credit monitoring","Arbitration clause","“Trusted partners”","Dark pattern"]},
+  {y:2019, date:"05 Nov 2019", w:1240, bg:"#ffffff", url:"https://www.agentron.example/enterprise", br:"Google Chrome 78 · macOS Catalina · MacBook Pro 1440×900", t:"Agentr Enterprise | Intelligent Errand Orchestration for the Digital Enterprise",
+   tech:["B2B pivot","Request a demo","Permissioned blockchain","Chat widget","Whitepaper"]},
+  {y:2020, date:"03 Apr 2020", w:1100, bg:"#ffffff", url:"https://www.agentron.example/", br:"Safari 13 · macOS Catalina · MacBook Air 1440×900", t:"Agentr - Here for you in these uncertain times",
+   tech:["COVID-19 banner","Contactless delivery","“Unprecedented times”","Promo code","CEO letter"]},
+  {y:2021, date:"18 Nov 2021", w:1100, bg:"#120b2e", url:"https://agentverse.agentron.example/", br:"Google Chrome 96 · macOS Monterey · MacBook Pro 1440×900", t:"Agentverse | 10,000 unique Agents on the Ethereum blockchain",
+   tech:["NFT drop","Connect Wallet","Discord","Roadmap","Metaverse"]},
+  {y:2022, date:"15 Nov 2022", w:390, bg:"#d8f3dc", url:"https://www.agentron.example/", br:"Mobile Safari on iPhone 13 and Chrome on Android 13", t:"agentr | links",
+   tech:["Link in bio","“Our Incredible Journey”","Layoff spreadsheet","Data export","Shutdown"]},
+  {y:2023, date:"30 Mar 2023", w:1100, bg:"#202123", url:"https://www.agentron.example/", br:"Google Chrome 111 · macOS Ventura · MacBook Air 1470×956", t:"AgentrGPT ✨ Your errands, now with AI",
+   tech:["GPT wrapper","Chat UI","✨ emoji","Waitlist","“As an AI language model”"]},
+  {y:2024, date:"22 Oct 2024", w:1100, bg:"#0a0a0a", url:"https://www.agentron.example/", br:"Google Chrome 130 · macOS Sequoia · MacBook Air 1470×956", t:"Agentr — Agentic AI for every workflow",
+   tech:["Agentic AI","Grid background","Gradient headline","Seed round (again)","Book a demo"]},
+  {y:2025, date:"26 Sep 2025", w:800, bg:"#f4f5f7", url:"http://www.agentron.example/", br:"Safari 26 · macOS Tahoe · MacBook Air 1470×956", t:"agentron.example has been sold",
+   tech:["Domain sale","SOLD","Blinking cursor","Something old"]},
+  {y:2026, date:"26 Nov 2026", w:800, bg:"#fbfbfa", url:"https://agentron.example/", br:"Safari 26 · macOS Tahoe · MacBook Air 1470×956", t:"Agentron — AI agents for your team",
+   tech:["Flexbox + Grid","clamp() type","Web fonts","No spacer.gif","Same headline as 1997"]}
+];
+const COUNTS = {1989:1,1990:1,1991:2,1992:3,1993:5,1994:9,1995:14,1996:22,1997:41,1998:63,1999:88,2000:96,2001:40,2002:12,2003:3,2004:2,2005:6,2006:4,2007:21,2008:38,2009:47,2010:12,2011:66,2012:58,2013:71,2014:84,2015:29,2016:52,2017:118,2018:77,2019:43,2020:64,2021:131,2022:22,2023:96,2024:58,2025:9,2026:17};
+const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+
+// The computer each capture is shown on in "Back then": device, screen size, system, browser
+const PCS = {
+  1989:{dev:"pc",   res:[920,620],  os:"term", app:"telix", plate:"EGA COLOR"},
+  1990:{dev:"vt",   res:[760,560],  os:"term", app:"none",  plate:"VIDEO TERMINAL", inv:"04711", fx:"invert(1) grayscale(1) sepia(.15) brightness(1.08)"},
+  1991:{dev:"next", res:[1120,832], os:"next", app:"www",   plate:"GRAYSCALE DISPLAY", inv:"02317", fx:"grayscale(1)"},
+  1992:{dev:"vt",   res:[760,560],  os:"term", app:"none",  plate:"VIDEO TERMINAL", inv:"04711", file:"1992_linemode", fx:"grayscale(1) sepia(1) hue-rotate(62deg) saturate(3.2) brightness(1.05)"},
+  1993:{dev:"pc",   res:[640,480],  os:"w31",  app:"mosaic", plate:"SVGA COLOR"},
+  1994:{dev:"pc",   res:[640,480],  os:"w31",  app:"ns09",   plate:"SVGA COLOR"},
+  1995:{dev:"pc",   res:[640,480],  os:"w95",  app:"ns2",    plate:"SVGA COLOR"},
+  1996:{dev:"pc",   res:[800,600],  os:"w95",  app:"ns3",    plate:"SVGA COLOR"},
+  1997:{dev:"pc",   res:[800,600],  os:"w95",  app:"ns4",    plate:"SVGA COLOR"},
+  1998:{dev:"pc",   res:[800,600],  os:"w98",  app:"ie4",    plate:"SVGA COLOR"},
+  1999:{dev:"pc",   res:[800,600],  os:"w98",  app:"ie5",    plate:"SVGA COLOR"},
+  2000:{dev:"pc2",  res:[1024,768], os:"w98",  app:"ie5",    plate:"17&quot; FLAT SCREEN CRT"},
+  2001:{dev:"pc2",  res:[1024,768], os:"xp",   app:"ie6",    plate:"17&quot; FLAT SCREEN CRT"},
+  2005:{dev:"pc2",  res:[1024,768], os:"xp",   app:"ff1",    plate:"17&quot; FLAT SCREEN CRT"},
+  2006:{dev:"lcd",  res:[1280,1024],os:"xp",   app:"ff1",    plate:"19&quot; LCD"},
+  2007:{dev:"lcd",  res:[1280,1024],os:"vista",app:"ie7",    plate:"19&quot; LCD"},
+  2008:{dev:"lcd",  res:[1280,1024],os:"xp",   app:"ff3",    plate:"19&quot; LCD"},
+  2009:{dev:"wide", res:[1440,900], os:"w7",   app:"chrome", plate:""},
+  2010:{dev:"wide", res:[1440,900], os:"w7",   app:"chrome", plate:"",
+         extras:[{dev:"phone", res:[320,480], os:"ios", app:"iosapp", file:"2010_app"}]},
+  2011:{dev:"wide", res:[1440,900], os:"w7",   app:"chrome", plate:""},
+  2012:{dev:"laptop",res:[1366,768],os:"w8",   app:"metro"},
+  2013:{dev:"wide", res:[1920,1080],os:"w7",   app:"chrome", plate:""},
+  2014:{dev:"air",  res:[1440,900], os:"mac",  app:"safari"},
+  2015:{dev:"phone6",res:[375,667], os:"ios8", app:"ios8app", file:"2015_ios",
+         extras:[{dev:"android", res:[360,640], os:"android", app:"androidapp", file:"2015_android", before:true},
+                 {dev:"lumia", res:[320,533], os:"wp", app:"wpapp", file:"2015_wp"}]},
+  2016:{dev:"air",  res:[1440,900], os:"mac",  app:"safari"},
+  2017:{dev:"air",  res:[1440,900], os:"mac",  app:"safari"},
+  2018:{dev:"phonex",res:[375,812], os:"ios8", app:"msafari"},
+  2019:{dev:"air",  res:[1440,900], os:"mac",  app:"cr18"},
+  2020:{dev:"air",  res:[1440,900], os:"mac",  app:"safari"},
+  2021:{dev:"air",  res:[1440,900], os:"mac",  app:"cr18"},
+  2022:{dev:"phonex",res:[390,844], os:"ios8", app:"msafari",
+         extras:[{dev:"pixel", res:[412,892], os:"android", app:"chromemobile", file:"2022", before:true}]},
+  2023:{dev:"air",  res:[1470,956], os:"mac",  app:"cr18"},
+  2024:{dev:"air",  res:[1470,956], os:"mac",  app:"cr18"},
+  2025:{dev:"air",  res:[1470,956], os:"mac",  app:"safari"},
+  2026:{dev:"air",  res:[1470,956], os:"mac",  app:"safari"}
+};
+const PC_YEARS = Object.keys(PCS).map(Number);
+const pcOf = y => PCS[Math.max(...PC_YEARS.filter(k => k <= y))];
+
+const $ = id => document.getElementById(id);
+const tl=$("tl"), f=$("f"), stage=$("stage"), load=$("load"), dev=$("dev"), rig=$("rig"), screen=$("screen"), view=$("view");
+const snapOf = y => SNAPS.find(s=>s.y===y);
+const nearest = y => SNAPS.reduce((best,s)=>Math.abs(s.y-y)<Math.abs(best.y-y)?s:best);
+const parts = s => { const [d,m,y] = s.date.split(" "); return {d, m, y, mi: MONTHS.indexOf(m)}; };
+const esc = s => String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+let mode = "then";
+try { if (localStorage.getItem("webrewind-mode") === "now") mode = "now"; } catch(e) {}
+
+// Spread each year's captures over its months, the same way on every load,
+// with the shown capture's month always holding one of them.
+function monthly(y){
+  const m = new Array(12).fill(0), c = COUNTS[y] || 0, s = snapOf(y);
+  let rest = c;
+  if (s && c) { m[parts(s).mi]++; rest--; }
+  let seed = y * 7919;
+  while (rest-- > 0) { seed = (seed * 9301 + 49297) % 233280; m[Math.floor(seed / 233280 * 12)]++; }
+  return m;
+}
+
+let cur = null, curFile = null, docTitle = null, shownUrl = null;
+function renderTimeline(){
+  const years = Object.keys(COUNTS).map(Number);
+  const per = Object.fromEntries(years.map(y=>[y, monthly(y)]));
+  const max = Math.max(...years.flatMap(y=>per[y]));
+  const total = Object.values(COUNTS).reduce((a,b)=>a+b,0);
+  // Full years while they fit, then '97, then only every fifth year
+  const colW = (tl.clientWidth || window.innerWidth * .4) / years.length;
+  const lab = y => colW >= 30 ? y : colW >= 15 || y % 5 === 0 ? "’" + String(y).slice(2) : `<span class="hid">’${String(y).slice(2)}</span>`;
+  tl.classList.toggle("dense", colW < 24);
+  tl.style.gridTemplateColumns = `repeat(${years.length},minmax(0,1fr))`;
+  tl.innerHTML = years.map(y=>{
+    const s = snapOf(y);
+    const cls = `yr${s&&s.pre?" pre":""}`;
+    const bars = per[y].map(n=>`<i style="height:${n ? Math.max(2, Math.round(24*n/max)) : 0}px"></i>`).join("");
+    return `<button class="${cls}" data-y="${y}" role="listitem" aria-label="${y}: ${COUNTS[y]} captures">
+      <span class="l">${lab(y)}</span><span class="bars">${bars}</span></button>`;
+  }).join("");
+  $("caps").textContent = `${total.toLocaleString("en-US")} captures`;
+  $("range").textContent = `${SNAPS[0].date.replace(/^0/,"")} - ${SNAPS.at(-1).date.replace(/^0/,"")}`;
+  if (cur) mark(cur);
+}
+function mark(snap){
+  for (const b of tl.children) {
+    const on = +b.dataset.y === snap.y;
+    b.classList.toggle("on", on);
+    b.querySelector(".mark")?.remove();
+    if (on) {
+      const m = document.createElement("span");
+      m.className = "mark";
+      m.style.left = `calc(2px + (100% - 4px) * ${(parts(snap).mi + .5) / 12})`;
+      b.append(m);
+    }
+  }
+}
+
+/* ---------- the computer of the time ---------- */
+function clockOf(snap){
+  const c = parts(snap), h = (+c.d * 7 + snap.y) % 12 + 1, m = (+c.d * 13 + snap.y) % 60;
+  return `${h}:${String(m).padStart(2,"0")} ${(+c.d + snap.y) % 2 ? "PM" : "AM"}`;
+}
+const clock24 = snap => { const c = parts(snap); return `${(+c.d * 7 + snap.y) % 24}:${String((+c.d * 13 + snap.y) % 60).padStart(2,"0")}`; };
+const DAYS = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const dayOf = snap => DAYS[new Date(snap.y, MONTHS.indexOf(parts(snap).m), +parts(snap).d).getDay()];
+const macBar = (snap, app) => `<div class="sfm"><span class="apl"></span><b>${app}</b><span>File</span><span>Edit</span><span>View</span><span>History</span><span>Bookmarks</span><span>Window</span><span>Help</span>`
+  + `<span class="r"><i class="wifi"></i><i class="batt"></i><span>⌕</span><span>${dayOf(snap)} ${clockOf(snap)}</span></span></div>`;
+// Desktop picture of the macOS version of the year: mountains until 2019, colour waves after
+const mtn = (sky1, sky2, back, front) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 100' preserveAspectRatio='none'><defs><linearGradient id='s' x2='0' y2='1'><stop offset='0' stop-color='${sky1}'/><stop offset='1' stop-color='${sky2}'/></linearGradient></defs><rect width='160' height='100' fill='url(#s)'/><path d='M0 70 L22 48 L38 58 L62 30 L80 46 L96 36 L120 56 L140 44 L160 54 V100 H0Z' fill='${back}'/><path d='M0 84 L30 66 L52 76 L78 60 L104 74 L130 64 L160 76 V100 H0Z' fill='${front}'/></svg>`)}") center/cover`;
+const blobs = (base, a, b, c) => `radial-gradient(ellipse at 20% 80%,${a},transparent 55%),radial-gradient(ellipse at 85% 25%,${b},transparent 50%),radial-gradient(ellipse at 60% 110%,${c},transparent 60%),${base}`;
+const WALLS = {
+  2014: mtn("#1b2a4a", "#6f88b8", "#3d4f72", "#1d2a40"),                 // Mavericks / Yosemite dusk
+  2016: mtn("#26264f", "#e59a7a", "#5a4a6e", "#231d33"),                 // El Capitan
+  2017: mtn("#7fb2e0", "#f2c99a", "#6b7d94", "#38465a"),                 // High Sierra
+  2019: blobs("#0b3b66", "#2a9fd6", "#5dd0c8", "#0e5a8a"),               // Catalina sea
+  2020: blobs("#1c2b6e", "#ff8a5c", "#3fa2ff", "#7b3fb8"),               // Big Sur
+  2021: blobs("#2a1458", "#ff5fa2", "#6a5cff", "#ff9a5c"),               // Monterey
+  2022: blobs("#2a1458", "#ff5fa2", "#6a5cff", "#ff9a5c"),
+  2023: blobs("#3a1206", "#ff8a1f", "#ffcf6b", "#c2410c"),               // Ventura
+  2024: blobs("#06281f", "#2fb38a", "#7fd3ff", "#0f6a52"),               // Sequoia
+  2025: blobs("#05203d", "#2f8fff", "#8fe0ff", "#0a4c8c"),               // Tahoe
+};
+const macWall = y => WALLS[Math.max(...Object.keys(WALLS).map(Number).filter(k => k <= y))];
+// Dock with neutral icons: files, browser (running), mail, messages, notes, settings and trash
+const dock = () => `<div class="dock"><i class="finder"><u></u></i><i class="web"><u></u></i>`
+  + `<i class="mail">✉</i><i class="msg"></i><i class="notes"></i><i class="set">⚙</i><span class="sep"></span><i class="trash">🗑</i></div>`;
+const menu = (cls, items) => `<div class="${cls}">${items.map(m=>`<span><u>${m[0]}</u>${m.slice(1)}</span>`).join("")}</div>`;
+const tbs = (list, extra="") => list.map(b => b === "|" ? `<span class="tb sep"></span>` : `<span class="tb${extra}"><i>${b[0]}</i>${b[1]}</span>`).join("");
+const NS_BTNS = [["⇦","Back"],["⇨","Forward"],["⌂","Home"],["↻","Reload"],["▣","Images"],["▤","Open"],["⎙","Print"],["⌕","Find"],["⊗","Stop"]];
+const NS_MENU = ["File","Edit","View","Go","Bookmarks","Options","Directory","Help"];
+const NS_DIRS = ["What's New?","What's Cool?","Handbook","Net Search","Net Directory"];
+const IE_MENU = ["File","Edit","View","Favorites","Tools","Help"];
+
+function w9(title, icon, body, status, snap, task=true){
+  return {
+    top: `<div class="t9"><span class="ai ${icon}"></span><span class="tt">${title}</span><span class="cb rz">_</span><span class="cb rz">□</span><span class="cb rz x">✕</span></div>${body}`,
+    bot: `<div class="sb">${status}</div>`,
+    task: task ? `<div class="tk"><span class="st rz"><span class="flag"></span>Start</span><span class="tbn"><span class="ai ${icon}"></span><span>${title}</span></span><span class="tray sl">${clockOf(snap)}</span></div>` : ""
+  };
+}
+function wxp(title, icon, body, status, snap){
+  return {
+    top: `<div class="txp"><span class="ai ${icon}"></span><span class="tt">${title}</span><span class="cb">_</span><span class="cb">□</span><span class="cb x">✕</span></div>${body}`,
+    bot: `<div class="sxp">${status}</div>`,
+    task: `<div class="tkx"><span class="st"><span class="flag"></span>start</span><span class="tbn"><span class="ai ${icon}"></span><span>${title}</span></span><span class="tray">${clockOf(snap)}</span></div>`
+  };
+}
+
+function pcHTML(snap, pc){
+  const t = esc(docTitle || snap.t), u = esc(shownUrl || snap.url);
+  const loc = (label, thr) => `<div class="loc"><span>${label}</span><span class="fld sk">${u}</span>${thr||""}</div>`;
+  switch (pc.app) {
+    case "telix": return {bot: `<div class="telix"> <b>Alt-Z</b> for Help │ ANSI-BBS │ 2400 N81 │ FDX │ LOG CLOSED │ PRINT OFF │ ON-LINE 00:03:12 </div>`};
+    case "none": return {};
+    case "www": return {
+      desk: `<div class="nxm"><div class="h">WorldWideWeb</div>${["Info","Navigate","Document","Find","Edit","Links","Style"].map(m=>`<div>${m}<b>▸</b></div>`).join("")}<div>Print...<i>p</i></div><div>Page layout...</div><div>Windows<b>▸</b></div><div>Services<b>▸</b></div><div>Hide<i>h</i></div><div>Quit<i>q</i></div></div>
+             <div class="nxd"><span></span><span></span><span></span></div>`,
+      top: `<div class="nxt"><i>▫</i>${t}<i>✕</i></div>`,
+      bot: `<div class="nxr"><span></span><span></span><span></span></div>`};
+    case "mosaic": return {
+      top: `<div class="t31"><span class="ctl"></span><span class="tt">NCSA Mosaic - ${t}</span><span class="mm">▼</span><span class="mm">▲</span></div>`
+         + menu("m31", ["File","Edit","Options","Navigate","Hotlists","Annotate","Starting Points","Help"])
+         + `<div class="bar rz">${tbs([["▤","Open"],["⎙","Print"],["⇦","Back"],["⇨","Fwd"],["↻","Reload"],["⌂","Home"]],"")}<span class="thr ms"><span class="gl"></span></span></div>`
+         + `<div class="loc"><span>Title:</span><span class="fld sk">${t}</span></div>`
+         + `<div class="loc"><span>URL:</span><span class="fld sk">${u}</span></div>`,
+      bot: `<div class="sb"><span class="sl">Transferring data... done</span></div>`};
+    case "ns09": return {
+      top: `<div class="t31"><span class="ctl"></span><span class="tt">Netscape - [${t}]</span><span class="mm">▼</span><span class="mm">▲</span></div>`
+         + menu("m31", NS_MENU)
+         + `<div class="bar">${tbs(NS_BTNS," rz")}<span class="thr"><span class="gl"></span></span></div>`
+         + loc("Location:") + `<div class="drs">${NS_DIRS.map(d=>`<span class="rz">${d}</span>`).join("")}</div>`,
+      bot: `<div class="sb"><span class="sl">Document: Done</span></div>`};
+    case "ns2": case "ns3": return w9(`Netscape - [${t}]`, "ns",
+         menu("mb", NS_MENU.slice(0, -1).concat(["Window", "Help"]))
+         + `<div class="bar">${tbs(NS_BTNS," rz")}<span class="thr"><span class="gl"></span></span></div>`
+         + loc("Location:") + `<div class="drs">${NS_DIRS.concat(["Software"]).map(d=>`<span class="rz">${d}</span>`).join("")}</div>`,
+         `<span class="sl">Document: Done</span><span class="sl">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>`, snap);
+    case "ns4": return w9(`${t} - Netscape`, "ns",
+         menu("mb", ["File","Edit","View","Go","Communicator","Help"])
+         + `<div class="bar">${tbs([["⇦","Back"],["⇨","Forward"],["↻","Reload"],["⌂","Home"],["⌕","Search"],["◈","Netscape"],["⎙","Print"],["◊","Security"],["⊗","Stop"]]," f")}<span class="thr"><span class="gl"></span></span></div>`
+         + `<div class="loc"><span class="rz" style="padding:2px 6px">Bookmarks</span><span>Location:</span><span class="fld sk">${u}</span><span class="rz" style="padding:2px 6px">What's Related</span></div>`
+         + `<div class="drs">${["Instant Message","WebMail","Contact","People","Yellow Pages","Download","Channels"].map(d=>`<span>${d}</span>`).join("")}</div>`,
+         `<span class="sl">Document: Done</span><span class="sl">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>`, snap);
+    case "ie4": case "ie5": {
+      const btns = pc.app === "ie4"
+        ? [["⇦","Back"],["⇨","Forward"],["⊗","Stop"],["↻","Refresh"],["⌂","Home"],"|",["⌕","Search"],["★","Favorites"],["◷","History"],["◉","Channels"],["▭","Fullscreen"],"|",["✉","Mail"],["⎙","Print"]]
+        : [["⇦","Back"],["⇨","Forward"],["⊗","Stop"],["↻","Refresh"],["⌂","Home"],"|",["⌕","Search"],["★","Favorites"],["◷","History"],"|",["✉","Mail"],["⎙","Print"]];
+      return w9(`${t} - Microsoft Internet Explorer`, "ie",
+         menu("mb", pc.app === "ie4" ? ["File","Edit","View","Go","Favorites","Help"] : IE_MENU)
+         + `<div class="bar">${tbs(btns," f")}<span class="thr ms"><span class="ai ie" style="width:22px;height:22px;font-size:20px;line-height:22px"></span></span></div>`
+         + `<div class="loc"><span>Address</span><span class="fld sk">${u}</span>${pc.app === "ie5" ? `<span>→ Go</span>` : ""}<span>Links »</span></div>`,
+         `<span class="sl">Done</span><span class="sl">◍ Internet</span>`, snap);
+    }
+    case "ie6": return wxp(`${t} - Microsoft Internet Explorer`, "ie",
+         `<div class="mxp">${IE_MENU.map(m=>`<span>${m}</span>`).join("")}<span class="logo"><span class="flag"></span></span></div>`
+         + `<div class="bxp"><span class="xb"><span class="rd">◄</span>Back ▾</span><span class="xb"><span class="rd g">►</span>▾</span>`
+         + `<span class="xb"><span class="sq" style="background:#d24726">✕</span></span><span class="xb"><span class="sq" style="background:#3c8f3c">↻</span></span><span class="xb"><span class="sq" style="background:#2f6fd0">⌂</span></span>`
+         + `<span class="xsep"></span><span class="xb">⌕ Search</span><span class="xb">★ Favorites</span><span class="xb">◉ Media</span><span class="xb">◷</span><span class="xsep"></span><span class="xb">✉ ▾</span><span class="xb">⎙</span></div>`
+         + `<div class="axp"><span>Address</span><span class="fld"><span class="ai ie"></span>${u}</span><span class="gob"><i>→</i>Go</span><span>Links »</span></div>`,
+         `<span>◧ Done</span><span>◍ Internet</span>`, snap);
+    case "ff1": return wxp(`${t} - Mozilla Firefox`, "ff",
+         `<div class="mxp">${["File","Edit","View","Go","Bookmarks","Tools","Help"].map(m=>`<span>${m}</span>`).join("")}</div>`
+         + `<div class="bxp"><span class="xb"><span class="rd" style="background:radial-gradient(circle at 40% 30%,#bcd6ff,#3b74d6 60%,#1d4597)">◄</span></span><span class="xb"><span class="rd g">►</span></span>`
+         + `<span class="xb"><span class="sq" style="background:#3c8f3c">↻</span></span><span class="xb"><span class="sq" style="background:#d24726">✕</span></span><span class="xb"><span class="sq" style="background:#d8a21f">⌂</span></span>`
+         + `<span class="fld" style="border:1px solid #7f9db9;background:#fff;margin-left:4px">${u}</span><span class="gob"><i>→</i>Go</span>`
+         + `<span class="fld" style="flex:0 0 150px;border:1px solid #7f9db9;background:#fff;color:#888;margin-left:6px">Search</span></div>`,
+         `<span>Done</span>`, snap);
+    case "ie7": return {
+      top: `<div class="tvs"><span class="tt">${t} - Windows Internet Explorer</span><span class="cbv">—</span><span class="cbv">▢</span><span class="cbv x">✕</span></div>`
+         + `<div class="ie7a"><span class="rb">◄</span><span class="rb sm">►</span><span class="fld"><span class="ai ie"></span>${u}</span><span class="ic7">↻</span><span class="ic7">✕</span><span class="fld srch">Live Search</span></div>`
+         + `<div class="ie7b"><span class="star">☆ ✚</span><span class="tab"><span class="ai ie"></span> ${t}</span><span class="cmd">⌂ ▾ &nbsp; ◫ ▾ &nbsp; ⎙ ▾ &nbsp; Page ▾ &nbsp; Tools ▾</span></div>`,
+      bot: `<div class="sbv"><span>Done</span><span>◍ Internet | Protected Mode: On</span><span>⌕ 100% ▾</span></div>`,
+      task: `<div class="tkv"><span class="orb"></span><span class="tbn"><span class="ai ie"></span><span>${t} - Windows Internet Explorer</span></span><span class="tray">${clockOf(snap)}</span></div>`};
+    case "ff3": return wxp(`${t} - Mozilla Firefox`, "ff",
+         `<div class="mxp">${["File","Edit","View","History","Bookmarks","Tools","Help"].map(m=>`<span>${m}</span>`).join("")}</div>`
+         + `<div class="bxp"><span class="rd big" style="background:radial-gradient(circle at 40% 30%,#d6e6ff,#4f86d8 60%,#2a58a8)">◄</span><span class="rd g">►</span>`
+         + `<span class="xb"><span class="sq" style="background:#3c8f3c">↻</span></span><span class="xb"><span class="sq" style="background:#d24726">✕</span></span><span class="xb"><span class="sq" style="background:#d8a21f">⌂</span></span>`
+         + `<span class="fld" style="border:1px solid #7f9db9;background:#fff;margin-left:4px;display:flex;align-items:center;gap:5px"><span class="ai ff"></span>${u}<span style="margin-left:auto;color:#999">☆ ▾</span></span>`
+         + `<span class="fld" style="flex:0 0 170px;border:1px solid #7f9db9;background:#fff;color:#888;margin-left:6px">Search</span></div>`
+         + `<div class="bmk"><span>★ Most Visited ▾</span><span>Getting Started</span><span>Latest Headlines ▾</span></div>`,
+         `<span>Done</span>`, snap);
+    case "chrome": return {
+      top: `<div class="chf"><span class="tab"><span class="fav"></span>${t}</span><span class="new"></span><span class="wb7"><span class="w7b">—</span><span class="w7b">▢</span><span class="w7b x">✕</span></span></div>`
+         + `<div class="cht"><span>◄</span><span style="opacity:.5">►</span><span>↻</span><span>☆</span><span class="omni">${u.replace(/^http:\/\//,"")}</span><span>▤</span><span>⚙</span></div>`,
+      task: `<div class="tk7"><span class="orb"></span><span class="pin"><i class="p-fold"></i></span><span class="pin on"><i class="p-chrome"></i></span><span class="pin"><i class="p-media"></i></span><span class="tray7">${clockOf(snap)}<br>${MONTHS.indexOf(parts(snap).m)+1}/${parts(snap).d.replace(/^0/,"")}/${snap.y}</span></div>`};
+    case "ios": return {
+      top: `<div class="ios-sb"><span>▮▮▮▮▮ Carrier 3G</span><span>${clockOf(snap)}</span><span>100% ▭</span></div>`
+         + `<div class="ios-ub"><div class="ti">${t}</div><div class="row"><span class="u">${u}</span><span class="s">Search</span></div></div>`,
+      bot: `<div class="ios-tb"><span>◄</span><span style="opacity:.5">►</span><span>＋</span><span>▭</span><span>⧉</span></div>`};
+    case "iosapp": return {top: `<div class="ios-sb"><span>▮▮▮▮▮ Carrier 3G</span><span>${clockOf(snap)}</span><span>100% ▭</span></div>`};
+    case "ios8app": return {top: `<div class="ios8-sb"><span>●●●●○ Carrier</span><span>${clockOf(snap)}</span><span>100% ▭</span></div>`};
+    case "androidapp": return {top: `<div class="and-sb"><span>▼</span><span>◢</span><span>▮</span><span>${clock24(snap)}</span></div>`,
+                               bot: `<div class="and-nb"><span>◁</span><span>○</span><span>□</span></div>`};
+    case "wpapp": return {top: `<div class="wp-sb"><span>▮▮▮▮ ⌔</span><span>${clock24(snap)}</span></div>`};
+    case "safari": return {
+      desk: macBar(snap, "Safari"),
+      top: `<div class="sft"><span class="tl"><i></i><i></i><i></i></span><span class="nb">◀ ▶</span><span class="nb">⇪</span><span class="ad">${u.startsWith("https") ? "🔒 " : ""}${u.replace(/^https?:\/\//,"")}</span><span class="nb">↻</span></div>`,
+      task: dock()};
+    case "cr18": return {
+      top: `<div class="c18t"><span class="sft"><span class="tl"><i></i><i></i><i></i></span></span><span class="tab"><span class="fav"></span>${t}<span class="x">✕</span></span><span class="plus">＋</span></div>`
+         + `<div class="c18a"><span>←</span><span class="off">→</span><span>↻</span><span class="ad">🔒 ${u.replace(/^https?:\/\//,"")}</span><span>☆</span><span class="av"></span><span>⋮</span></div>`,
+      desk: macBar(snap, "Chrome"), task: dock()};
+    case "msafari": return {
+      top: `<div class="ixs"><span>${clockOf(snap).replace(/ ?[AP]M/,"")}</span><span class="notch"></span><span class="r">ııl ⌔ ▭</span></div><div class="ixu">🔒 ${u.replace(/^https?:\/\//,"").replace(/\/$/,"")}</div>`,
+      bot: `<div class="ixb"><span>‹</span><span class="off">›</span><span>⇪</span><span>⊟</span><span>⧉</span></div><div class="ixh"><i></i></div>`};
+    case "chromemobile": return {
+      top: `<div class="pxs"><span>${clock24(snap)}</span><span class="cam"></span><span>▼ ◢ ▮</span></div>`
+         + `<div class="cmu"><span class="ad">${u.replace(/^https?:\/\//,"").replace(/\/$/,"")}</span><span>＋</span><span class="tabs">1</span><span>⋮</span></div>`,
+      bot: `<div class="pxh"><i></i></div>`};
+    case "metro": return {
+      bot: `<div class="m8"><span class="rc">←</span><span class="ad">${u}</span><span class="ic">⟳</span><span class="ic">⌖</span><span class="ic">⚙</span><span class="rc off">→</span></div>`};
+  }
+  return {};
+}
+function plateOf(pc){
+  if (pc.dev === "phone" || pc.dev === "phone6") return `<span class="home"></span>`;
+  if (pc.dev === "android") return `<span class="grill"></span>`;
+  if (pc.dev === "lumia") return `<span>←</span><span>⊞</span><span>⌕</span>`;
+  // University machines carry the institute's inventory sticker
+  const inv = pc.inv ? `<span class="inv"><b>PROPERTY OF NORTHFIELD INST. OF TECH.</b><i></i>INV. NO. ${pc.inv}</span>` : "";
+  return pc.plate != null ? `<span>${pc.plate}</span>${inv}<span class="led"></span>` : "";
+}
+// Other devices of the same year stand next to the main one, each with its own frame
+let extrasKey = "";
+function renderExtras(){
+  const pc = cur && mode === "then" ? pcOf(cur.y) : null;
+  const key = pc && pc.extras ? cur.y + "" : "";
+  if (key === extrasKey) return;
+  extrasKey = key;
+  for (const d of [...rig.querySelectorAll(".dev.extra")]) d.remove();
+  if (!key) return;
+  for (const e of pc.extras) {
+    const c = pcHTML(cur, e), box = document.createElement("div");
+    box.innerHTML = `<div class="dev extra d-${e.dev}"><div class="bezel"><div class="screen os-${e.os}" style="width:${e.res[0]}px;height:${e.res[1]}px">`
+      + `<div class="win"><div class="wtop">${c.top || ""}</div><div class="view"><iframe title="Archived app" src="s/${e.file}.html"></iframe></div><div class="wbot">${c.bot || ""}</div></div>`
+      + `<div class="glass"></div></div><div class="plate">${plateOf(e)}</div></div><div class="stand"></div></div>`;
+    if (e.before) rig.insertBefore(box.firstChild, dev); else rig.append(box.firstChild);
+  }
+}
+function renderPC(){
+  renderExtras();
+  if (mode !== "then" || !cur) {
+    dev.className = "dev"; screen.className = "screen"; screen.style.width = screen.style.height = ""; screen.style.removeProperty("background");
+    for (const id of ["wtop","wbot","task","deskx","plate"]) $(id).innerHTML = "";
+    f.style.filter = "";
+    return;
+  }
+  const pc = pcOf(cur.y), c = pcHTML(cur, pc);
+  dev.className = "dev d-" + pc.dev;
+  screen.className = "screen os-" + pc.os;
+  screen.style.width = pc.res[0] + "px"; screen.style.height = pc.res[1] + "px";
+  $("wtop").innerHTML = c.top || ""; $("wbot").innerHTML = c.bot || "";
+  $("task").innerHTML = c.task || ""; $("deskx").innerHTML = c.desk || "";
+  $("plate").innerHTML = plateOf(pc);
+  f.style.filter = pc.fx || "";
+  if (pc.os === "mac") screen.style.setProperty("background", macWall(cur.y), "important"); else screen.style.removeProperty("background");
+  screen.classList.toggle("bigsur", pc.os === "mac" && cur.y >= 2020);
+}
+
+function fit(){
+  if(!cur) return;
+  const W = stage.clientWidth, H = stage.clientHeight;
+  if (mode === "then") {
+    f.style.transform = "none";
+    for (const fr of rig.querySelectorAll(".view iframe")) {
+      const v = fr.parentElement;
+      fr.style.width = v.clientWidth + "px"; fr.style.height = v.clientHeight + "px";
+    }
+    const dw = rig.offsetWidth, dh = rig.offsetHeight;
+    const s = Math.min((W - 36) / dw, (H - 28) / dh, 1);
+    rig.style.transform = `translate(${Math.max(0, (W - dw*s) / 2)}px,${Math.max(0, (H - dh*s) / 2)}px) scale(${s})`;
+    return;
+  }
+  rig.style.transform = "";
+  let s = 1, w = W;
+  if (W < cur.w) { s = W / cur.w; w = cur.w; }
+  f.style.width = w + "px";
+  f.style.height = (H / s) + "px";
+  f.style.transform = s === 1 ? "none" : `scale(${s})`;
+}
+function setTag(text){
+  $("pretag").hidden = !text; $("pretag").textContent = text || "";
+}
+function paint(snap){
+  $("url").value = shownUrl || snap.url;
+  const i = SNAPS.indexOf(snap), p = SNAPS[i-1], n = SNAPS[i+1], c = parts(snap);
+  $("cm").textContent = c.m.toUpperCase(); $("cd").textContent = c.d; $("cy").textContent = c.y;
+  for (const [id, s, key] of [["pm",p,"m"],["py",p,"y"],["nm",n,"m"],["ny",n,"y"]]) {
+    $(id).textContent = s ? (key === "m" ? parts(s).m.toUpperCase() : s.y) : "";
+    $(id).disabled = !s;
+  }
+  $("prev").disabled = !p; $("next").disabled = !n;
+  setTag(snap.pre);
+  $("ab-when").textContent = `This page was captured on ${c.d.replace(/^0/,"")} ${c.m} ${c.y}.`;
+  $("ab-br").textContent = snap.br;
+  $("chips").replaceChildren(...snap.tech.map(t=>Object.assign(document.createElement("span"), {textContent:t})));
+  mark(snap);
+  renderPC();
+  document.title = `AGENTRON, archived ${snap.y}`;
+}
+const fileOf = snap => (mode === "then" && pcOf(snap.y).file) || String(snap.y);
+function go(snap, push, loaded){
+  const file = fileOf(snap);
+  if (cur === snap && curFile === file && !loaded) return;
+  cur = snap;
+  if (!loaded) { docTitle = null; shownUrl = null; curFile = file; load.classList.add("show"); f.src = `s/${file}.html`; }
+  f.style.background = snap.bg;
+  paint(snap);
+  if (push) { try { history.replaceState(null, "", "#y" + snap.y); } catch(e) {} }
+  fit();
+}
+
+// Keep the bar in step when a link inside a capture leads somewhere else
+f.addEventListener("load", ()=>{
+  load.classList.remove("show");
+  try { docTitle = f.contentDocument.title || null; } catch(e) {}
+  let loc;
+  try { loc = f.contentWindow.location; loc.pathname; } catch(e) { if (cur) { paint(cur); fit(); } return; }
+  try {
+    f.contentWindow.document.addEventListener("keydown", onKey);
+    f.contentWindow.document.addEventListener("pointerdown", ()=>about(false));
+  } catch(e) {}
+  const m = loc.pathname.match(/\/s\/((\d{4})(?:_\w+)?)\.html$/);
+  if (m) { const sn = snapOf(+m[2]); if (sn) { curFile = m[1]; shownUrl = null; go(sn, true, true); } return; }
+  if (/notfound\.html$/.test(loc.pathname)) {
+    const slug = decodeURIComponent(loc.hash.slice(1)).replace(/[^a-z0-9.-]/gi,"");
+    shownUrl = "http://www.agentron.example/" + slug + (slug.includes(".") ? "" : ".html");
+    docTitle = "404 Not Found";
+    paint(cur);
+    setTag("Not archived");
+    $("ab-when").textContent = "This URL has not been archived.";
+    $("chips").replaceChildren(Object.assign(document.createElement("span"), {textContent:"404 · not archived"}));
+  }
+});
+
+// Today or Back then, for every capture
+function setMode(m){
+  mode = m;
+  document.body.classList.toggle("now", m === "now");
+  document.body.classList.toggle("then", m === "then");
+  $("m-now").setAttribute("aria-pressed", m === "now");
+  $("m-then").setAttribute("aria-pressed", m === "then");
+  try { localStorage.setItem("webrewind-mode", m); } catch(e) {}
+  if (!cur) return;
+  if (fileOf(cur) !== curFile) go(cur, true);
+  else { paint(cur); fit(); }
+}
+$("m-now").onclick = () => setMode("now");
+$("m-then").onclick = () => setMode("then");
+
+// About this capture: a light-dismiss dropdown
+function about(open){
+  $("about").hidden = !open;
+  $("aboutbtn").setAttribute("aria-expanded", open);
+}
+$("aboutbtn").addEventListener("click", e=>{ e.stopPropagation(); about($("about").hidden); });
+document.addEventListener("pointerdown", e=>{ if (!$("about").hidden && !e.target.closest("#about,#aboutbtn")) about(false); });
+
+// Hide and bring back the toolbar
+$("close").onclick = () => { about(false); $("wb").hidden = true; $("reopen").hidden = false; };
+$("reopen").onclick = () => { $("wb").hidden = false; $("reopen").hidden = true; };
+
+// The URL box takes a year: type 1997 and press Go
+$("urlform").addEventListener("submit", e=>{
+  e.preventDefault();
+  const y = +($("url").value.match(/\b(19[89]\d|20[0-2]\d)\b/)||[])[1];
+  if (y) { go(nearest(y), true); $("url").blur(); }
+  else paint(cur);
+});
+
+function onKey(e){
+  if (e.key === "Escape") { about(false); return; }
+  const t = e.target;
+  if (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
+  if (e.key === "ArrowLeft") step(-1);
+  if (e.key === "ArrowRight") step(1);
+}
+
+tl.addEventListener("click", e=>{ const b = e.target.closest(".yr"); if (b) go(nearest(+b.dataset.y), true); });
+const step = d => { const i = SNAPS.indexOf(cur) + d; if (SNAPS[i]) go(SNAPS[i], true); };
+for (const id of ["prev","pm","py"]) $(id).onclick = () => step(-1);
+for (const id of ["next","nm","ny"]) $(id).onclick = () => step(1);
+document.addEventListener("keydown", onKey);
+function fromHash(){
+  const y = +(location.hash.match(/^#y(\d{4})$/)||[])[1];
+  go(y ? nearest(y) : SNAPS.at(-1), false);
+}
+window.addEventListener("hashchange", fromHash);
+let rtT; window.addEventListener("resize", ()=>{ clearTimeout(rtT); rtT = setTimeout(renderTimeline, 120); });
+setMode(mode);
+renderTimeline();
+const ro = new ResizeObserver(fit); ro.observe(stage);
+fromHash();
+}
+</script>
+</body>
+</html>
